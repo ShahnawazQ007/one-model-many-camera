@@ -163,3 +163,10 @@ Mean over 7 held-out cameras, ideal (cultivar / fert R2), mean (sd) over 2 folds
 - Both SVCT variants beat the baseline in 2/2 folds on both metrics; drift+radio 0.72–0.73 accuracy. Phone RGB 0.171 → 0.68–0.75.
 - Full 204 bands: baseline 0.781 / 0.812; stem 0.780 / 0.382 (unstable regression); interp 0.688 / 0.646.
 - Folds 0–2 (06a) still running.
+
+## 22 Nov 2026 — Step 9 complete: all 5 folds (06a + 06b)
+Mean (sd) over 5 plot-grouped folds, mean over 7 held-out cameras, ideal: cultivar / fert R2
+- 204-band 0.383 (0.060) / −0.018 (0.242) | SVCT stem 0.722 (0.051) / 0.554 (0.102) | SVCT interp 0.723 (0.040) / 0.530 (0.052)
+- Both variants better in 5/5 folds; paired t-test p ≤ 0.002 (cultivar), ≤ 0.006 (fertilizer), ≤ 0.022 (ΦPSII); grain p ≈ 0.08–0.09.
+- Stem vs interp: no significant difference (p > 0.2); interp more stable (phone 0.737 vs 0.584; baseline 0.253).
+- Full 204 bands: baseline 0.765 / 0.829 best; SVCT lower (stem 0.749 / 0.349, interp 0.674 / 0.669).

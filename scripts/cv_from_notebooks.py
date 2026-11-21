@@ -26,7 +26,10 @@ for f in sys.argv[1:]:
     # 1) full per-camera CSV printed by the summary cell
     m = re.search(r"=== CV_ALL_CAMERAS_CSV ===\n(.*)", text, re.S)
     if m:
-        frames.append(pd.read_csv(io.StringIO(m.group(1).strip()))); found += 1
+        lines = m.group(1).strip().splitlines()
+        n = lines[0].count(",")
+        keep = [lines[0]] + [l for l in lines[1:] if l.count(",") == n]  # drop log lines printed after the CSV
+        frames.append(pd.read_csv(io.StringIO("\n".join(keep)))); found += 1
     # 2) per-run CSVs printed by run_cv.py (newer version) right after each run
     for name, csv in re.findall(r"RESULT_CSV (\S+)\n(.*?)END_CSV", text, re.S):
         mm = re.match(r"(baseline_eval|svct|interp)_s(\d+)_f(\d+)$", name)

@@ -30,12 +30,14 @@ a few bands are enough; the 204-band model simply cannot use them.
 \item \textbf{One SVCT model closes most of the gap} without data from the new cameras: 90\% of the cultivar gap
 (interpolation variant, 0.732) and 84\% of the fertilizer gap (wavelength-stem variant, $R^2$ 0.582); robust to band
 drift and calibration errors.
+\item \textbf{Confirmed by cross-validation.} Over 5 plot-grouped folds, both SVCT variants beat the 204-band model in
+every fold (cultivar 0.72 vs.\ 0.38; fertilizer $R^2$ 0.53--0.55 vs.\ $-0.02$; $p\le0.006$).
 \item \textbf{Real second camera (fruit).} Trained only on the Specim FX10, SVCT predicts sugar content on the real Corning
 camera as well as a model trained on Corning labels ($R^2$ 0.794 vs.\ 0.793).
 \item \textbf{Real drone camera (leaves).} SVCT beats the plain model on all tasks, but a large gap to a model trained on
 real drone labels remains, caused by the uncalibrated drone images.
 \item \textbf{Costs and open points.} SVCT is weaker than the specialised model on the original 204-band camera;
-consistency losses hurt; cross-validation (Step 9) is still running.
+consistency losses hurt.
 \end{enumerate}
 
 \section{Data and splits (Step 3)}
@@ -103,11 +105,13 @@ longer training improved both variants.
 \section{Cross-validation (Step 9)}
 \begin{table}[H]\centering\small\setlength{\tabcolsep}{4pt}
 \caption{Plot-grouped 5-fold cross-validation, mean $\pm$ s.d.\ over folds (mean over the seven held-out cameras).}
-\input{tables/tab_cv}
+\resizebox{\linewidth}{!}{\input{tables/tab_cv}}
 \end{table}
-\noindent\textcolor{orange}{Folds 3 and 4 are complete (notebook 06b); folds 0--2 (notebook 06a) are still running and will
-be added.} On the completed folds both SVCT variants beat the 204-band model on every fold: cultivar accuracy about 0.75
-vs.\ 0.33, fertilizer $R^2$ 0.51--0.54 vs.\ $-0.23$. The phone camera improves from 0.171 to 0.68--0.75.
+All five folds are complete (notebooks 06a and 06b). Both SVCT variants beat the 204-band model in \textbf{every fold}
+on cultivar and fertilizer: cultivar accuracy 0.72 vs.\ 0.38, fertilizer $R^2$ 0.53--0.55 vs.\ $-0.02$ (paired
+$t$-test $p\le0.006$). With drift and calibration errors: 0.70 vs.\ 0.37. The phone camera improves from 0.253 to 0.737
+(interpolation). The two SVCT variants are statistically indistinguishable over five folds; interpolation is more
+stable and simpler, so it is the recommended variant. On the full 204 bands the specialised model remains best.
 
 \section{Real second cameras (Step 8)}
 \begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{4pt}
@@ -131,7 +135,7 @@ released drone images are not radiometrically calibrated.
 
 \section{Limitations and next steps}
 \begin{itemize}
-\item Finish Step 9 (cross-validation) and add paired statistical tests.
+\item Repeat the cross-validation with more seeds and include camera-specific models per fold.
 \item Compare with published camera-agnostic methods (Hyve, CARL).
 \item Replace the approximate phone and RGB+NIR responses with measured ones.
 \item Field drone data with reflectance panels for a calibrated real-camera test.
