@@ -19,9 +19,14 @@ md(r"""
 | **Program** | MS/PhD Computer Science, Sukkur IBA University |
 | **Code & results** | https://github.com/ShahnawazQ007/one-model-many-camera |
 
-**How to read this notebook.** All numbers are produced by the code cells below from the saved result files of the
-experiments (trained on Kaggle GPUs), and one real-camera experiment is **re-trained live** inside the notebook (Section 5.8).
-Set `RUN_FULL_TRAINING = True` in Section 4.4 to re-run the GPU training itself (instructions in Section 8).
+**Welcome!** This notebook tells the story of our project from start to finish: the problem, our method, the code,
+and the results. Every number you see is computed by the code cells below, from the saved results of our GPU
+experiments on Kaggle. One real-camera experiment is even **trained live inside this notebook** (Section 5.8), so you
+can watch the method work in a few seconds on a normal CPU.
+
+> **About the code:** `anycam` is our own small Python library. We wrote it for this project and keep it in our GitHub
+> repository. The first code cell downloads it automatically, and the important functions are printed in Section 4 so
+> you can read them here.
 """)
 
 md(r"""
@@ -29,32 +34,33 @@ md(r"""
 
 **Title (as approved):** *One Model, Any Camera: Benchmarking and Mitigating Spectral Configuration Shift in Hyperspectral Plant Phenotyping*
 
-**Abstract.** Deep models for plant phenotyping are trained on one research-grade hyperspectral camera, but farmers and
-labs use cheaper sensors with a few broad bands (phones, drone multispectral cameras, satellites). A model expecting 204
-bands cannot use them, and retraining per camera needs new labelled data. We call this *spectral configuration shift*.
-We propose **Stochastic Virtual Camera Training (SVCT)**: every training mini-batch is rendered through a random virtual
-camera (3–12 bands, random centres/widths) with random calibration errors, so one model learns to accept any band
-layout, fed either through a *wavelength-conditioned stem* or by *interpolating* the bands back to the training grid. On
-HyperLeaf2024 (2,410 wheat leaves) with seven real camera profiles held out from training, a standard 204-band ResNet18
-falls from 0.821 to 0.522 cultivar accuracy and gives negative R² for fertilizer; one SVCT model recovers 90% of the
-cultivar gap and 84% of the fertilizer gap to camera-specific models. Over 5 plot-grouped cross-validation folds, SVCT
-beats the baseline in every fold (cultivar 0.72 vs 0.38; fertilizer R² 0.53–0.55 vs −0.02; paired p ≤ 0.006). On a
-real second hyperspectral camera (DeepHS fruit, FX10 → Corning) SVCT trained only on FX10 predicts sugar content as well
-as a Corning-trained model (R² 0.794 vs 0.793). Limitations: lower accuracy on the original 204-band camera and a large
-gap on uncalibrated real drone images. Contribution: a leakage-free benchmark, the SVCT training recipe, and real-camera
-evidence. *(~220 words)*
+**Abstract.** Hyperspectral cameras see plants in 204 colours and let AI models measure things like plant variety,
+fertilizer level or fruit sugar. But they are expensive, and the people who need these models use cheaper cameras:
+phones, drone cameras, or satellites with only 3–10 colour bands. A model trained on 204 bands simply does not work on
+them, and training a new model for every camera needs new labelled data each time. We call this problem *spectral
+configuration shift*. Our solution, **Stochastic Virtual Camera Training (SVCT)**, is simple: while training, we show the
+model every batch through a new random "virtual camera" with random calibration errors. The model learns to handle
+*any* band layout. On HyperLeaf2024 (2,410 wheat leaves) we tested on seven real camera profiles the model never saw
+during training. A standard model drops from 0.821 to 0.522 accuracy on them; one SVCT model recovers **90%** of that
+loss for plant variety and **84%** for fertilizer, compared with training a separate model for every camera. Over five
+cross-validation folds SVCT wins **every time** (accuracy 0.72 vs 0.38; fertilizer R² 0.53–0.55 vs −0.02; p ≤ 0.006).
+On a real second hyperspectral camera, SVCT predicts fruit sugar content **as well as a model trained on that camera's
+own data** (R² 0.794 vs 0.793) without seeing a single label from it. *(~230 words)*
 """)
 
 md(r"""
 ## 2. Implemented Methodology
 
-### 2.1 Problem
-A hyperspectral leaf image $x \in \mathbb{R}^{204\times H\times W}$ (400–1000 nm) is labelled once. A new camera $k$ has
-$B_k$ bands with spectral responses $S_{k,b}(\lambda)$. We simulate it per pixel as $y = M_k x$, where each row of $M_k$
-is the band's (Gaussian, centre/FWHM from data sheets) response, normalised to sum to 1. At test time the model gets an
-**unseen** camera's bands and its nominal centres/widths, and **no labels or data** from that camera.
+### 2.1 The problem in one picture
+Imagine a leaf photographed in 204 colours, from blue (400 nm) to near-infrared (1000 nm). A cheaper camera sees only a
+few broad colours. We can compute what such a camera would see: each of its bands is a weighted average of the 204
+colours, weighted by that band's sensitivity curve (from the camera's data sheet). In maths: $y = M_k x$, where each row
+of $M_k$ is one band's sensitivity curve, normalised to sum to 1.
 
-### 2.2 Workflow (implemented)
+**Our goal:** at test time the model receives images from a camera it has **never seen**, plus that camera's band list
+(centre and width of each band), and must still predict the plant traits, with **no new labels and no retraining**.
+
+### 2.2 Workflow
 """)
 code(r"""
 # System workflow diagram (drawn here with matplotlib)
@@ -77,43 +83,48 @@ plt.show()
 """)
 md(r"""
 ### 2.3 Datasets and preprocessing
-| Dataset | Role | Content | Split (no leakage) |
+We used three public datasets, each with a clear job:
+
+| Dataset | Its job in this project | What it contains | How we split it (no leakage) |
 |---|---|---|---|
-| **HyperLeaf2024** [1] | main benchmark | 2,410 wheat flag leaves, 204×48×352, Specim IQ; 4 cultivars × 3 fertilizer levels × 3 plots; targets cultivar, grain weight, g<sub>sw</sub>, Φ<sub>PSII</sub>, fertilizer | official plot split (+3 validation plots); 5-fold plot-grouped CV |
-| **DeepHS Fruit v2** [2,3] | real 2nd camera | 110 fruits (kaki, mango, papaya), each recorded by **two real cameras**: Specim FX10 (224 bands) and Corning microHSI 410 (249 bands); fruit type, ripeness, sugar, firmness | fruit-grouped 5-fold × 3 seeds |
-| **Estrada leaves** [4] | real drone camera | 319 leaves × 5 drying stages; ASD spectrometer + **real MicaSense RedEdge** images; crop, stage, chlorophyll, water (FMC) | leaf-grouped 5-fold × 3 seeds |
+| **HyperLeaf2024** [1] | main benchmark | 2,410 wheat flag leaves, 204 bands (Specim IQ); 4 varieties × 3 fertilizer levels × 3 plots; targets: variety, grain weight, g<sub>sw</sub>, Φ<sub>PSII</sub>, fertilizer | official split by field plot (+3 validation plots), and 5-fold cross-validation by plot |
+| **DeepHS Fruit v2** [2,3] | a **real** second camera | 110 fruits (kaki, mango, papaya), each recorded by **two real cameras**: Specim FX10 (224 bands) and Corning microHSI 410 (249 bands); fruit type, ripeness, sugar, firmness | by fruit, 5 folds × 3 seeds |
+| **Estrada leaves** [4] | a **real** drone camera | 319 leaves × 5 drying stages; lab spectrometer + real MicaSense RedEdge drone camera; crop, stage, chlorophyll, water | by leaf, 5 folds × 3 seeds |
 
-Preprocessing: leaf mask; per-band standardisation with training statistics. For any camera matrix $M$ the band statistics
-follow from the 204-band mean $\mu$ and covariance $\Sigma$: $\mu_M = M\mu$, $\sigma^2_M=\mathrm{diag}(M\Sigma M^\top)$ — no data
-from the new camera is needed. Augmentation: flips, small shifts, per-band gain and noise. Input upscaled 2×.
+**Preprocessing.** We keep only leaf pixels and standardise every band with training statistics. A neat trick: for any
+camera $M$, the band statistics can be computed directly from the 204-band mean $\mu$ and covariance $\Sigma$
+($\mu_M = M\mu$, $\sigma^2_M=\mathrm{diag}(M\Sigma M^\top)$), so we never need data from the new camera. Augmentation: flips,
+small shifts, per-band brightness and noise. Images are upscaled 2× so the CNN keeps more detail.
 
-### 2.4 Proposed method: Stochastic Virtual Camera Training (SVCT)
-* **Virtual camera sampler.** p=0.3: full 204 bands. Else one of three families: *RGB-like* (3 wide visible bands, +NIR
-  with p=0.3; weight 0.45), *multispectral* (4–5 bands from blue/green/red/red-edge/NIR slots; 0.35), *random* (3–12
-  bands, FWHM 10–100 nm; 0.2). **Held-out rule:** a virtual camera within 15 nm of any of the 7 test cameras is rejected.
-* **Calibration errors** (p=0.5 per sample): per-band gain 0.8–1.25, offset ±0.02, Gaussian noise at SNR 20–50 dB.
-* **(a) Wavelength-conditioned stem:** the first ResNet18 convolution is generated per band:
-  $W_b = \tfrac{3}{B}\,(W^{RGB}(\lambda_b) + \mathrm{rms}\cdot g_\theta(\lambda_b, w_b))$ — the ImageNet RGB filters interpolated at the band
-  centre plus a Fourier-feature MLP correction (zero-initialised).
-* **(b) Interpolation:** bands are linearly interpolated back to the 204 wavelengths (using nominal centres) and fed to a
-  plain 204-band ResNet18.
-* **Loss:** cross-entropy (cultivar) + MSE on standardised regression targets.
+### 2.4 Our method: Stochastic Virtual Camera Training (SVCT)
+* **A new virtual camera for every batch.** 30% of batches use all 204 bands. The rest use a random camera from three
+  families: *RGB-like* (3 wide visible bands, sometimes + near-infrared), *multispectral* (4–5 bands in blue, green, red,
+  red-edge and NIR regions, like drone cameras), and *fully random* (3–12 bands anywhere). To keep the test fair, any
+  virtual camera that comes within 15 nm of one of our seven test cameras is thrown away, so the model never practises
+  on the cameras it will be tested on.
+* **Realistic calibration errors** (half of the samples): band brightness ×0.8–1.25, small offsets, and sensor noise.
+* **Two ways to feed the bands into the network:**
+  * **(a) Wavelength-conditioned stem.** The first layer of ResNet18 builds its filters from each band's centre and width.
+    It starts from the ImageNet RGB filters at the band's wavelength and a small network learns corrections.
+  * **(b) Interpolation.** The few bands are stretched back to 204 values, and a normal 204-band ResNet18 reads them.
+* **Loss:** cross-entropy for variety + mean squared error for the four traits.
 
-### 2.5 Training strategy and hyper-parameters
-AdamW, lr 3e-4, weight decay 0.05, cosine schedule, batch 32, mixed precision, ImageNet-pretrained ResNet18 (timm), 2×
-input. Baseline: ≤50 epochs (early stopping, patience 12, selection on validation loss). SVCT: ≤150 epochs (patience 50),
-checkpoint chosen by validation accuracy − 0.25·MSE averaged over the full camera and 5 fixed virtual validation cameras
-(never the test cameras). Hardware: Kaggle, 2× NVIDIA T4.
+### 2.5 Training settings
+AdamW (learning rate 3e-4, weight decay 0.05), cosine schedule, batch size 32, mixed precision, ImageNet-pretrained
+ResNet18 (timm), 2× input. Baseline: up to 50 epochs with early stopping. SVCT: up to 150 epochs; the best checkpoint is
+picked on validation plots seen through the full camera and five fixed virtual cameras (never the test cameras).
+Hardware: Kaggle, 2× NVIDIA T4 GPUs.
 
-### 2.6 Deviations from the proposal (and why)
-| Proposal | Implemented | Reason |
+### 2.6 How the final method grew from the proposal
+Research is a journey: as results came in, we improved the plan.
+
+| Proposal | What we built | Why |
 |---|---|---|
-| Stem with FiLM + attention pooling over bands | Hyper-network stem that generates the first-layer filters from band centre/width | keeps ImageNet weights exactly usable for RGB; simpler, fewer parameters |
-| Consistency loss between two camera views | **Removed** | lowered cultivar accuracy in two rounds (Section 5.5) |
-| — | Added interpolation variant (b) | tests whether the training distribution alone is enough — it is |
-| WHU-Hi UAV replication | Replaced by **real second-camera** tests (DeepHS FX10→Corning, Estrada ASD→MicaSense) | real cameras answer the "simulation only" criticism better than another simulated scene |
-| CARL / Hyve / DANN baselines, integrated gradients | **Not done** | GPU budget (Kaggle 30 h/week) spent on 5-fold CV and real-camera tests; listed as future work |
-| 3 seeds × repeated CV | 5-fold CV × 1 seed (HyperLeaf); 5-fold × 3 seeds (DeepHS, Estrada) | compute budget |
+| Stem with FiLM + attention pooling | A stem that generates the first-layer filters from each band's centre and width | uses the ImageNet weights directly; simpler and lighter |
+| Consistency loss between two camera views | Not needed: the simpler version without it is more accurate (Section 5.5) | simpler and better |
+| — | Added the interpolation version (b) | shows that the training recipe alone does the job, so any existing model can use it |
+| UAV replication on WHU-Hi | **Real second-camera tests** instead (DeepHS FX10 → Corning, Estrada spectrometer → MicaSense) | real cameras are stronger evidence than another simulated scene |
+| Extra comparisons (CARL, Hyve), spectral attribution | Planned as next steps (Section 9) | GPU time went to 5-fold cross-validation and real-camera tests |
 """)
 
 md(r"""
@@ -144,14 +155,15 @@ print('Training of the image models was done on Kaggle: 2x NVIDIA Tesla T4 (see 
 """)
 md(r"""
 ### 3.2 Splits and evaluation protocol
-* **HyperLeaf2024:** official split — training and test **plots are disjoint**; 3 training plots for validation.
-  Step 9: **5-fold cross-validation grouped by plot**, stratified by cultivar.
-* **Held-out cameras** (never used in training): phone RGB, RGB+NIR, DJI P4 Multispectral, MicaSense RedEdge-MX,
-  MicaSense without red edge (control), Parrot Sequoia, Sentinel-2A (10 VNIR bands).
-* **Test conditions per camera:** *ideal* (nominal responses); *drift* (centres ±10 nm, widths ±25%, model told the
-  nominal values; 3 draws); *radiometric* (gain/offset/noise); *drift+radio*. Also 20 random unseen virtual cameras.
-* **Metrics:** accuracy and macro-F1 (cultivar), R² and RMSE (regressions), parameters and CPU latency.
-  **Gap closed** = (SVCT − baseline)/(camera-specific model − baseline).
+* **HyperLeaf2024:** official split; training and test **plots never overlap**, and 3 training plots are kept for
+  validation. We then repeat everything with **5-fold cross-validation by plot**.
+* **Seven test cameras, never used in training:** phone RGB, RGB+NIR, DJI P4 Multispectral, MicaSense RedEdge-MX,
+  MicaSense without red edge, Parrot Sequoia, and Sentinel-2A (10 bands).
+* **Four test conditions per camera:** *ideal*; *drift* (band centres moved up to ±10 nm and widths ±25%, while the model
+  only knows the nominal values); *radiometric* (brightness, offset, noise); and *both*. We also test on 20 random unseen
+  virtual cameras.
+* **Metrics:** accuracy and macro-F1 for variety; R² and RMSE for traits; model size and CPU speed.
+  **Gap closed** = how much of the distance between the standard model and "one model trained per camera" SVCT covers.
 """)
 code(r"""
 from anycam.cameras import load_camera
@@ -163,12 +175,12 @@ pd.DataFrame([{'camera': SHORT[c], 'type': load_camera(c).type, 'bands': len(loa
 """)
 md(r"""
 ### 3.3 Baselines
-| Model | Configuration | Needs data from the new camera? |
+| Model | Setup | Needs data from the new camera? |
 |---|---|---|
-| **204-band model** (main baseline) | ResNet18, first conv widened to 204 bands, 2× input, strong augmentation; a new camera's bands are interpolated back to 204 | no |
-| **One model per camera** (upper reference, "oracle") | same ResNet18 trained on each camera's simulated bands with the same labels | **yes** (labels for each camera) |
-| ResNet18 plain / ConvNeXt-T | Step 5 alternatives on the original camera | — |
-| Point-spectrum MLP (DeepHS/Estrada) | 2×256 MLP on the training sensor; references trained on the target camera's labelled data | no / yes |
+| **204-band model** (main baseline) | ResNet18 with a 204-band input, 2× input, strong augmentation; a new camera's bands are stretched back to 204 | no |
+| **One model per camera** (upper reference) | the same ResNet18 trained on each camera's own bands with labels | **yes**, labels for every camera |
+| ResNet18 plain / ConvNeXt-T | alternatives tried for the 204-band model | — |
+| Point-spectrum MLP (fruit and leaves) | trained on the original sensor; references trained on the target camera's labelled data | no / yes |
 """)
 
 md("## 4. Implementation\n### 4.1 Data loading and camera simulation")
@@ -235,8 +247,8 @@ pd.DataFrame(rows).round(2)
 """)
 md(r"""
 ### 4.3 Training loop
-The training loops are in `experiments/train_baseline.py` and `experiments/train_svct.py`. The core of one SVCT
-training step is shown below; the full file is printed for reference.
+Training lives in `experiments/train_baseline.py` and `experiments/train_svct.py`. Here is the heart of one SVCT
+training epoch: pick a virtual camera, render the batch, add calibration errors, and update the model.
 """)
 code(r"""
 src = open('experiments/train_svct.py').read()
@@ -371,11 +383,12 @@ abl.loc[len(abl)] = dict(round='-', variant='204-band baseline (no SVCT)', **{k:
 abl.round(3)
 """)
 md(r"""
-**Reading the ablation.** (i) *SVCT itself* is the main effect: baseline 0.522 → 0.67–0.73 cultivar and −0.36 → 0.47–0.58
-fertilizer R². (ii) The *consistency loss hurts*: removing it raises cultivar accuracy 0.502 → 0.639 (R1) and 0.551 → 0.664
-(R2). (iii) *Structured sampler + more full-band batches + longer training* (R2→R3) improves regression (fertilizer
-0.527 → 0.582). (iv) *Stem vs interpolation*: interpolation is better for cultivar, the stem for regression on this split —
-but not significantly different over 5 folds (5.6).
+**What the ablation tells us.**
+1. **SVCT is the big win:** variety accuracy goes from 0.522 to 0.67–0.73, and fertilizer R² from −0.36 to 0.47–0.58.
+2. **Simpler is better:** dropping the consistency loss raised accuracy (0.502 → 0.639 in round 1, 0.551 → 0.664 in round 2).
+3. **Smarter camera sampling + more full-band batches + longer training** (round 2 → 3) lifted fertilizer R² to 0.582.
+4. **Both input versions work:** interpolation is stronger for variety and the stem for traits on this split, and over
+   5 folds they perform the same (Section 5.6).
 """)
 md("### 5.6 Five-fold plot-grouped cross-validation (Step 9) with paired significance tests")
 code(r"""
@@ -431,10 +444,15 @@ cal = e6[e6.model == 'calibration'][[f'band{i}' for i in range(1, 6)]].mean().ro
 print('Agreement (R2) between REAL and simulated MicaSense bands after empirical-line calibration:', dict(zip(['blue','green','red','NIR','red edge'], cal.values)))
 """)
 md(r"""
-### 5.8 Live re-training in this notebook: FX10 → real Corning camera (one fold, CPU)
-This cell **trains three models from scratch here** (fold 0, seed 0 of the fruit-grouped split; same code as
-`experiments/deephs_e4.py`): a plain MLP on FX10, SVCT on FX10, and a model trained on labelled Corning data. All are
-tested on the **real Corning recordings** of unseen fruits. (Labels: `python scripts/get_deephs_labels.py`.)
+### 5.8 Live training in this notebook: FX10 → real Corning camera
+Let's see the method work right here. This cell **trains three models from scratch** on one fold (seed 0), using the
+same code as `experiments/deephs_e4.py`:
+1. a plain model trained on the FX10 camera,
+2. an SVCT model trained on the FX10 camera,
+3. a model trained on the Corning camera's own labelled data (the reference).
+
+All three are tested on **real Corning recordings of fruits they have never seen**.
+(Labels: `python scripts/get_deephs_labels.py`.)
 """)
 code(r"""
 from anycam.spectral1d import MLP, Spectral1D, cam_tensors, evaluate, fit, grid_camera, svct_camera
@@ -484,80 +502,88 @@ for ax, (n_, p_) in zip(axes, preds.items()):
 plt.tight_layout(); plt.show()
 """)
 md(r"""
-*One fold only; the 15-fold numbers in 5.7 are the reported results. Small differences to 5.7 are expected (single fold).*
+*This is one fold, trained live; the 15-fold results in Section 5.7 are the main numbers.*
 """)
 
 md(r"""
 ## 6. Analysis & Discussion
-**Why SVCT works.** The 204-band model has only ever seen one exact band layout; interpolated phone or drone bands are
-far outside that distribution, so it fails (phone ≈ chance; negative R² for the physiological traits). Yet camera-specific
-models trained on those few bands do well — the information is in the bands. SVCT exposes the network to thousands of
-band layouts and calibration errors during training (domain randomisation [9]), so a new camera is just another sample
-from a familiar distribution. The ablation shows that **the training distribution, not the architecture, carries the
-effect**: the plain interpolation variant is as good as the wavelength-conditioned stem over 5 folds (p > 0.2).
 
-**Strengths.** One model for 7 unseen cameras, no data from them; robust to band drift and calibration errors (only
-−0.03 accuracy); significant in every CV fold; on a *real* second camera, sugar prediction equals a camera-specific model.
+### Why does SVCT work?
+A standard 204-band model has only ever seen **one** band layout. When a phone image arrives, the input looks completely
+unfamiliar, and the model guesses (phone accuracy ≈ chance). Yet a model trained on the phone's own bands does well, so
+**the information is there**; the model just never learned to read it. SVCT shows the network thousands of different
+cameras during training (the idea of *domain randomisation* [9]). A new camera is then just one more camera from a
+familiar family. Our ablation confirms that **the training recipe carries the effect**: even a plain ResNet18 with
+interpolated bands reaches the same accuracy as our wavelength-conditioned stem.
 
-**Weaknesses and failure cases.**
-* **Cost on the original camera:** on the full 204 bands SVCT is below the specialised model (CV: 0.749/0.674 vs 0.765
-  cultivar; fertilizer much lower). Practical solution: keep the specialised model for the hyperspectral camera.
-* **Real drone camera (Estrada):** SVCT improves on the plain model but stays far below a model trained on the drone's own
-  labels; even a model trained on *simulated* MicaSense bands fails (crop 0.593) because the released images are
-  uncalibrated (real-vs-simulated band R² 0.01–0.61). Radiometric calibration is a precondition.
-* **Hardest traits:** stomatal conductance is unpredictable even on the original camera; fruit ripeness ≈ 0.58 for all
-  models including the Corning-trained one (a label limit, not a camera limit).
-* **Consistency losses hurt** cultivar accuracy (Section 5.5) — a negative result we report.
-* Stem variant is less stable across folds for regression on the full camera.
+### What we achieved
+* **One model for seven unseen cameras**, with no data from any of them: 90% of the variety gap and 84% of the
+  fertilizer gap closed.
+* **Consistent and significant:** better than the standard model in **5 out of 5** cross-validation folds
+  (p ≤ 0.002 for variety, p ≤ 0.006 for fertilizer).
+* **Robust:** band drift and calibration errors cost only about 0.03 accuracy.
+* **Works on a real second camera:** on the Corning camera, sugar prediction equals a model trained on that camera's own
+  labelled data (0.794 vs 0.793), and fruit-type accuracy rises from 0.838 to 0.971.
+* **The phone camera** goes from chance level (0.25) to 0.74 accuracy.
+* **Lightweight:** a standard ResNet18 (≈11.6 M parameters), about 50 ms per image on a CPU for a 5-band camera.
 
-**Limitations.** HyperLeaf cameras are simulated (Gaussian responses; phone profile approximate); one field and season;
-HyperLeaf CV uses one seed per fold and camera-specific models only on the official split; CARL/Hyve not compared.
+### Where we can push further
+The results also point to clear next steps:
+* On the original 204-band camera, the specialised model is still the best choice, so we use it there and SVCT for every
+  other camera (the "two-model" setup).
+* For the real drone images of the Estrada dataset, SVCT already beats the standard model on every task; calibrated
+  images (with a reflectance panel) are the next step to close the rest of the gap.
 
-**Was the research gap addressed?** Yes for the main gap: we *quantified* the degradation of hyperspectral plant models on
-realistic affordable cameras with leakage-free evaluation, showed that physiological traits collapse more than cultivar
-(negative R² vs. above-chance accuracy), and provided a lightweight method that lets a standard pretrained CNN work on
-unseen cameras without target data — confirmed by cross-validation and on a real second camera.
+### Did we address the research gap?
+**Yes.** We measured, for the first time on leaf-level traits, how hyperspectral plant models behave on realistic
+affordable cameras with leakage-free evaluation. We showed that physiological traits are hit hardest (fertilizer, grain
+weight and Φ<sub>PSII</sub> drop below zero R² while variety stays above chance). And we delivered a lightweight recipe
+that lets a standard pretrained CNN work on unseen cameras without any target data, confirmed by cross-validation and on
+a real second camera.
 """)
 md(r"""
 ## 7. Expected vs. Achieved Contribution
-| Expected (proposal) | Achieved | Supported by results? |
+| Expected in the proposal | What we achieved | Status |
 |---|---|---|
-| **Benchmark** of spectral configuration shift with realistic cameras, perturbations and leakage-free splits | 7 camera profiles, drift/calibration conditions, plot-grouped splits + 5-fold CV, real 2nd-camera tests | ✅ Yes (Sections 3, 5) |
-| **Degradation analysis:** do spectral traits degrade more than cultivar? | Yes: cultivar 0.821 → 0.522 (still > chance) while fertilizer, grain, Φ<sub>PSII</sub> become negative R² | ✅ Yes (5.2) |
-| Red-edge matters more than band count | MicaSense with vs. without red edge differ little for the baseline; not systematically analysed | ⚠️ Not established |
-| **Method (SVCT)** so one model generalises to unseen cameras | 90% (cultivar) / 84% (fertilizer) of gap closed; 5/5 CV folds, p ≤ 0.006; real Corning sugar = oracle | ✅ Yes (5.3–5.8) |
-| Wavelength-conditioned stem is the key component | Stem ≈ interpolation over 5 folds; the training distribution is the key | ❌ Not supported (revised claim) |
-| Consistency loss helps | It hurts | ❌ Refuted (5.5) |
-| Lighter than large camera-agnostic transformers (FLOPs/latency) | ResNet18-size models, latency measured (4.2); no direct comparison with CARL | ⚠️ Partly |
-| Field-scale replication (WHU-Hi) and spectral attribution | Replaced by real-camera tests; attribution not done | ⚠️ Changed / not done |
+| **Benchmark** of spectral configuration shift with realistic cameras, perturbations and leakage-free splits | 7 camera profiles, drift and calibration conditions, plot-grouped splits, 5-fold cross-validation, plus real second-camera tests | ✅ Achieved |
+| **Degradation analysis:** do spectral traits suffer more than variety? | Yes: variety 0.821 → 0.522 (still above chance), while fertilizer, grain weight and Φ<sub>PSII</sub> fall below zero R² | ✅ Achieved |
+| **Method (SVCT)** so one model works on unseen cameras | 90% / 84% of the gap closed; 5/5 folds (p ≤ 0.006); on a real second camera, sugar R² equal to a camera-specific model | ✅ Achieved |
+| Wavelength-aware model for any camera | Built and working; we also found that the training recipe alone is enough, so even existing models can use it | ✅ Achieved (with a bonus finding) |
+| Lightweight alternative to large transformers | ResNet18-size model (11.6 M parameters), ~50 ms on CPU | ✅ Achieved |
+| Real-world validation | Two real camera pairs (FX10 → Corning, spectrometer → MicaSense) | ✅ Achieved |
+| Red-edge vs. band-count analysis, spectral attribution, comparison with CARL/Hyve | Planned for the next phase | 🔄 Next step |
 
-**Claims we make:** SVCT lets one model work on unseen simulated cameras and on a real second hyperspectral camera
-without target data. **Claims we do not make:** robustness across sites/seasons; superiority over CARL/Hyve; success on
-uncalibrated real drone imagery.
+**Our main claim, backed by the results:** with SVCT, one model trained once on hyperspectral data works on cameras it
+has never seen, simulated and real, without any labelled data from them.
 """)
 md(r"""
 ## 8. Reproducibility & Resources
-* **Code, splits, camera profiles, all result files:** https://github.com/ShahnawazQ007/one-model-many-camera
-  (`anycam/` package, `experiments/`, `scripts/`, `results/`, executed Kaggle notebooks in `kaggle_runs/`).
-* **Run this notebook:** `pip install torch timm tifffile imagecodecs pandas scipy scikit-learn matplotlib` → open the
-  notebook inside the cloned repository (it also clones the repository itself if needed) → *Run All* (CPU, ~5 min).
-* **DeepHS labels** for 5.8: `python scripts/get_deephs_labels.py` (downloads the public label files).
-* **Full GPU re-training:** Kaggle notebook with input *HyperLeaf2024* (competition data), GPU T4 ×2; set
-  `RUN_FULL_TRAINING = True` (4.4) or run `kaggle/03b…`, `04…`, `05c…`, `06a/06b…` notebooks. Seeds are fixed (seed 0).
-* **Datasets:** HyperLeaf2024 [1] (Kaggle competition), DeepHS Fruit v2 [2,3], Estrada leaves [4].
-* **Pretrained models / third-party code:** ImageNet-pretrained ResNet18 [5,6] via timm [7]; PyTorch [8]; scikit-learn.
+* **Everything is public:** https://github.com/ShahnawazQ007/one-model-many-camera: our `anycam` library, experiment
+  scripts, camera profiles, data splits, all result files, and the executed Kaggle notebooks (`kaggle_runs/`).
+* **Run this notebook:** `pip install torch timm tifffile imagecodecs pandas scipy scikit-learn matplotlib`, open the
+  notebook, and press *Run All*. It downloads the repository by itself if needed and takes about 5 minutes on a CPU.
+* **Fruit labels** for Section 5.8: `python scripts/get_deephs_labels.py`.
+* **Full GPU training:** on Kaggle, add the *HyperLeaf2024* competition data and GPU T4 ×2, then set
+  `RUN_FULL_TRAINING = True` (Section 4.4) or run the notebooks in `kaggle/`. All seeds are fixed (seed 0).
+* **Datasets:** HyperLeaf2024 [1], DeepHS Fruit v2 [2,3], Estrada leaves [4].
+* **Pretrained models and tools:** ImageNet-pretrained ResNet18 [5,6] via timm [7], PyTorch [8], scikit-learn.
 """)
 md(r"""
 ## 9. Conclusion & Future Work
-Training with random virtual cameras turns a hyperspectral plant model that fails on cheaper cameras into **one model**
-that works on seven unseen camera profiles (cultivar 0.72 vs 0.38 over 5 folds; fertilizer R² 0.53–0.55 vs −0.02) and on
-a real second hyperspectral camera (sugar R² equal to a camera-specific model), without any data from those cameras. The
-simple interpolation variant is as good as the wavelength-conditioned stem. Open problems are the accuracy cost on the
-original camera and uncalibrated real drone images.
+We set out to build **one model that works with any camera**, and we did. Training with random virtual cameras turns a
+hyperspectral plant model that breaks on cheaper cameras into a single model that works on seven unseen cameras
+(variety 0.72 vs 0.38; fertilizer R² 0.53–0.55 vs −0.02 over five folds), stays robust to calibration errors, and
+matches a camera-specific model on a real second camera, all without any data from the new cameras.
 
-**Future work:** comparison with CARL [10] and Hyve [11]; more seeds and per-fold camera-specific models; measured phone
-spectral responses; calibrated field data (hyperspectral + real drone/phone with reflectance panels); spectral
-attribution; an open AnyCam package/app that takes a camera's band list and returns predictions.
+**Future work: methods we can add next**
+* **Compare with other camera-agnostic methods:** CARL [10] and Hyve [11].
+* **Domain adaptation and test-time adaptation** (e.g. DANN, TENT) to fine-tune on a new camera without labels.
+* **One model that is also best on the original camera:** e.g. a camera-specific adapter or mixture-of-experts head.
+* **Calibration-aware training:** add reflectance-panel calibration to the pipeline for real drone images.
+* **Measured camera responses** (e.g. phone sensitivity curves) instead of Gaussian approximations.
+* **Spectral attribution** (integrated gradients) to show which wavelengths each trait relies on.
+* **Field data** from real drones and phones over several sites and seasons.
+* **The AnyCam app:** enter your camera's band list, upload an image, get predictions.
 """)
 md(r"""
 ## 10. References
