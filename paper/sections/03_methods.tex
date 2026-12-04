@@ -1,0 +1,176 @@
+% =====================================================================
+\section{Materials and methods}
+
+\subsection{Datasets}
+\label{sec:data}
+Three public datasets are used (Table~\ref{tab:datasets}). HyperLeaf2024 is the main benchmark, with cultivar and four
+regression targets (grain weight, stomatal conductance $g_{sw}$, photosystem II efficiency $\Phi_{PSII}$ and fertilizer
+level). DeepHS Fruit v2 records every fruit with two real hyperspectral cameras; we use the median spectrum of the
+central fruit region of each recording and split by fruit. The Estrada dataset pairs ASD spectrometer measurements
+(400--1000\,nm, averaged to 5\,nm) with images from a real MicaSense RedEdge drone camera.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Datasets. Every split keeps the stated unit (plot, fruit, leaf) entirely in training or in testing.}
+\label{tab:datasets}
+\input{tables/tab_datasets}
+\end{table}
+
+\subsection{Camera simulation}
+\label{sec:sim}
+Let $\mathbf{x}\in\mathbb{R}^{C}$ be the reflectance of one pixel at wavelengths $\lambda_1,\dots,\lambda_C$. A camera
+$k$ with $B_k$ bands has spectral response functions approximated by Gaussians with the published centre $\mu_{k,b}$ and
+full width at half maximum $w_{k,b}$:
+\begin{equation}
+S_{k,b}(\lambda)=\exp\!\left(-4\ln 2\,\frac{(\lambda-\mu_{k,b})^2}{w_{k,b}^2}\right),\qquad
+y_b=\sum_{c}\frac{S_{k,b}(\lambda_c)}{\sum_{c'}S_{k,b}(\lambda_{c'})}\,x_c ,
+\end{equation}
+i.e.\ $\mathbf{y}=\mathbf{M}_k\mathbf{x}$ per pixel with a row-normalised matrix $\mathbf{M}_k\in\mathbb{R}^{B_k\times C}$.
+Seven camera profiles are used only for testing (Table~\ref{tab:cameras}, Fig.~\ref{fig:cameras}). The simulator was
+validated on DeepHS: simulating the same MicaSense bands from the FX10 and from the Corning recordings of the same fruits
+gives Pearson $r$ of 0.94 to 0.998 between the two real cameras, with per-band gain differences of 0.86--1.35
+(Section~\ref{sec:real}); the calibration-error range below was chosen on the scale of these measured inter-camera
+differences.
+
+\begin{table}[t]
+\centering\scriptsize
+\caption{Held-out camera profiles (centre/FWHM in nm). $^\dagger$Gaussian responses from typical values.
+$^\ddagger$MicaSense without its red-edge band.}
+\label{tab:cameras}
+\input{tables/tab_cameras}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig2_cameras.pdf}
+\caption{Spectral responses of the seven held-out camera profiles over a mean leaf reflectance spectrum.}
+\label{fig:cameras}
+\end{figure}
+
+\subsection{Stochastic Virtual Camera Training}
+\label{sec:svct}
+SVCT changes the training distribution and, optionally, the first layer of the network (Algorithm~\ref{alg:svct}).
+
+\textbf{Virtual camera sampler.} With probability $p_{\text{full}}=0.3$ a mini-batch keeps all 204 bands. Otherwise a
+virtual camera is drawn from three families: \emph{RGB-like} (three wide visible bands centred in 430--490, 510--570 and
+580--650\,nm, FWHM 40--100\,nm, plus a near-infrared band with probability 0.3; weight 0.45), \emph{multispectral}
+(4--5 bands from blue, green, red, red-edge and near-infrared slots with jittered centres, FWHM 10--60\,nm; weight 0.35)
+and \emph{random} (3--12 bands anywhere in 400--1000\,nm, FWHM 10--100\,nm; weight 0.2).
+
+\textbf{Held-out rule.} A virtual camera whose band centres all lie within 15\,nm of a test camera with the same number of
+bands is rejected, so test cameras stay unseen.
+
+\textbf{Calibration errors.} With probability 0.5 per sample, each band receives a gain in $[0.8,1.25]$, an offset in
+$[-0.02,0.02]$ and Gaussian noise at a signal-to-noise ratio of 20--50\,dB.
+
+\textbf{Normalisation for any camera.} Each band is standardised with statistics derived in closed form from the
+training mean $\boldsymbol\mu$ and covariance $\boldsymbol\Sigma$ of the 204-band leaf pixels:
+\begin{equation}
+\boldsymbol\mu_{\mathbf M}=\mathbf M\boldsymbol\mu,\qquad
+\boldsymbol\sigma^2_{\mathbf M}=\operatorname{diag}\!\left(\mathbf M\boldsymbol\Sigma\mathbf M^{\top}\right).
+\end{equation}
+
+\textbf{Network input.} (a) \emph{Wavelength-conditioned stem}: the first convolution of an ImageNet-pretrained ResNet18
+\citep{he2016resnet,deng2009imagenet} is generated per band from the pretrained RGB filters interpolated at the band
+centre (blue, green, red anchored at 460, 540 and 610\,nm) plus a correction by a small network on Fourier features
+\citep{tancik2020fourier} of centre and width, initialised to zero (a hypernetwork-style design
+\citep{ha2017hypernetworks}): $\mathbf W_b=\tfrac{3}{B}\big(\mathbf W^{\text{RGB}}(\lambda_b)+\text{rms}\cdot
+g_\theta(\lambda_b,w_b)\big)$, where $\text{rms}$ is the root mean square over all entries of the pretrained
+$64\times3\times7\times7$ RGB convolution kernel, a fixed constant that puts the correction on the scale of the
+pretrained filters. Centre and width are scaled as $(\lambda_b-350)/700$ and $w_b/100$ and each is encoded by its value
+and $\sin$, $\cos$ at 16 frequencies $2^j\pi$ ($j=0,\dots,15$), giving 66 inputs to $g_\theta$, a perceptron with two
+hidden layers of 128 units (GELU) that outputs one $64\times7\times7$ filter per band. (b) \emph{Interpolation}: the $B$ bands are linearly interpolated back to the 204 training
+wavelengths using the nominal band centres and fed to an unchanged 204-band ResNet18.
+
+\textbf{Objective.} Cross-entropy for cultivar plus mean squared error on standardised regression targets.
+
+\begin{algorithm}[t]
+\caption{One SVCT training step}
+\label{alg:svct}
+\begin{algorithmic}[1]
+\Require mini-batch $\{(\mathbf X_i,\mathbf t_i)\}$ of 204-band images and labels; held-out cameras $\mathcal H$
+\State with prob.\ $p_{\text{full}}$: $\mathbf M\gets\mathbf I$; else draw a camera family, then a camera $k$ not within
+15\,nm of any $h\in\mathcal H$
+\State $\mathbf Y_i\gets\mathbf M_k\mathbf X_i$ \Comment{SRF simulation, per pixel}
+\State with prob.\ 0.5 per sample: $\mathbf Y_i\gets\text{gain}\odot\mathbf Y_i+\text{offset}+\text{noise}$
+\State $\mathbf Y_i\gets(\mathbf Y_i-\mathbf M_k\boldsymbol\mu)/\sqrt{\operatorname{diag}(\mathbf M_k\boldsymbol\Sigma\mathbf M_k^\top)}$
+\State $\hat{\mathbf t}_i\gets f_\theta(\mathbf Y_i,\text{centres}_k,\text{widths}_k)$ \Comment{stem, or interpolate to 204}
+\State update $\theta$ on $\text{CE}+\text{MSE}$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Rationale for the design}
+\label{sec:rationale}
+Each component of SVCT answers a specific requirement of deployment on unknown cameras.
+
+\textbf{Randomise during training rather than adapt at test time.} Instrument-to-instrument calibration transfer, the
+established route in spectroscopy, needs transfer samples measured on each new instrument
+\citep{feudale2002transfer,workman2018review}, and unsupervised adaptation still needs target data, for example its
+batch statistics \citep{li2018adabn} or unlabelled images \citep{wang2021tent}. A grower with a new phone has neither.
+Domain randomization removes this requirement: when training covers a broad family of simulated conditions, the real
+condition becomes one more member of the family \citep{tobin2017domainrandomization,tremblay2018training}, and transfer
+can succeed without any target samples under mild conditions \citep{chen2022understanding}. Training over a family of
+transformations also averages the risk over that family, which yields approximate invariance and lower estimator
+variance \citep{chen2020group}. SVCT applies this principle with the camera as the randomised variable.
+
+\textbf{Physically based rather than generic spectral augmentation.} Integrating reflectance over spectral response
+functions is the standard bandpass model used to harmonise operational sensors such as Landsat~8 and Sentinel-2
+\citep{claverie2018hls}. For a linear sensor $\mathbf y=\mathbf M\mathbf x$ is exact given the response, so every
+training input corresponds to a camera that could be built, and the network is never asked to become invariant to
+changes no camera produces. The Gaussian approximation of the response is covered twice: the simulator reproduces a
+real second camera with $r$ of 0.94--0.998 (Section~\ref{sec:sim}), and the drift test evaluates every camera with
+centres off by up to 10\,nm and widths off by up to 25\%.
+
+\textbf{Gain, offset and noise as the calibration model.} Conversion of drone and airborne digital numbers to
+reflectance is a per-band linear fit to reference targets \citep{smith1999elm}, so residual errors appear as per-band
+gain and offset plus sensor noise. The gain range $[0.8,1.25]$, a factor of 1.25 in either direction, was chosen on the
+scale of the gain differences measured between two real cameras (0.86--1.35) and spans the typical inter-camera
+differences.
+
+\textbf{Closed-form normalisation.} Because the camera model is linear, the mean and variance of every band of every
+camera follow exactly from one 204-band mean and covariance. Normalisation therefore needs no data from the target
+camera, in contrast to batch-statistics adaptation \citep{li2018adabn}.
+
+\textbf{Leakage control.} Leaves of one plot share soil, fertilizer and management, so random splits would overstate
+accuracy; blocked cross-validation by plot follows the recommendation for hierarchical data \citep{roberts2017cv} and
+avoids the leakage that inflates many machine-learning results \citep{kapoor2023leakage}. The held-out rule keeps test
+cameras out of training, and checkpoints are selected without the test cameras, as required for an honest estimate of
+generalisation to unseen domains \citep{gulrajani2021search}.
+
+\textbf{A standard pretrained CNN.} In our tests an ImageNet-pretrained ResNet18 gave higher cultivar accuracy than the larger
+ConvNeXt-T (0.821 vs.\ 0.768) at lower computational cost, a sensible choice for 2,410 labelled leaves. Keeping the backbone standard isolates
+the contribution of the training distribution, and the interpolation variant shows that SVCT needs no new layer at all.
+
+\textbf{Statistics that respect cross-validation.} Fold results share training data, so the ordinary paired $t$-test is
+optimistic; the corrected resampled test \citep{nadeau2003inference} accounts for this overlap and gives more replicable
+conclusions \citep{bouckaert2004replicability}.
+
+\subsection{Experimental design}
+\label{sec:protocol}
+\textbf{Models compared.} The \emph{204-band model} is the same ResNet18 trained on all 204 bands and applied to a new
+camera by interpolating its bands back to 204, which is what a user can do without retraining. \emph{One model per
+camera} is trained on the simulated bands of each test camera with the same labels; it needs labelled data for every
+camera and serves as the upper reference. For DeepHS and Estrada, which provide one spectrum per sample, SVCT is applied
+to a perceptron with two hidden layers of 256 units (GELU, dropout 0.1) and to a wavelength-token model (each band a
+token of its value and the Fourier features above with 8 frequencies, a shared two-layer 128-unit encoder, mean and max
+pooling over bands, then a 256-unit layer), trained only on the original sensor; MicaSense digital
+numbers are converted to reflectance by a per-band empirical line fitted on training leaves.
+
+\textbf{Protocol.} HyperLeaf models are evaluated with plot-grouped five-fold cross-validation stratified by cultivar.
+Each held-out camera is tested under four conditions: \emph{ideal}; \emph{drift} (band centres shifted by up to
+$\pm10$\,nm and widths changed by up to $\pm25$\%, while the model is given the nominal values); \emph{calibration
+error}; and both. We also test 20 random unseen virtual cameras per fold. DeepHS and Estrada use fruit- and leaf-grouped
+five-fold cross-validation with three seeds.
+
+\textbf{Metrics and statistics.} Accuracy and macro-F1 for classes, $R^2$ for regression. SVCT and the 204-band model
+are compared fold by fold with a paired $t$-test and with the corrected resampled $t$-test of \citet{nadeau2003inference},
+which accounts for overlapping training sets ($k=5$ folds, test-to-train ratio $n_2/n_1=1/4$); $d_z$ is the paired effect size.
+
+\textbf{Implementation.} PyTorch and timm \citep{wightman2019timm}; AdamW \citep{loshchilov2019adamw} (learning rate
+$3\times10^{-4}$, weight decay 0.05), cosine schedule, batch size 32, mixed precision, input upscaled $2\times$, flips,
+small shifts, per-band gain and noise; NVIDIA T4 GPUs. The 204-band model trains for up to 50 epochs (early stopping
+patience 12); SVCT for up to 150 epochs (patience 50), with the checkpoint selected on validation plots seen through the
+full camera and five fixed virtual cameras, never the test cameras. SVCT settings were fixed on the official split
+(Section~\ref{sec:ablation}) before cross-validation.
+

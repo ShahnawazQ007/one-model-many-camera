@@ -1,0 +1,50 @@
+% =====================================================================
+\section{Introduction}
+Spectral imaging measures how plants reflect light across many wavelengths and enables non-destructive estimation of
+traits such as cultivar, nutrient status, photosynthetic efficiency and fruit quality. Deep learning models for these
+tasks are typically developed on data from one research-grade hyperspectral camera
+\citep{laprade2024hyperleaf,varga2021ripeness}. Their intended users, however, work with different and much cheaper
+sensors: a smartphone with three broad colour bands, a drone multispectral camera with four or five bands, or satellite
+imagery such as Sentinel-2. Drones carrying multispectral and other cameras have become a key remote sensing platform in precision agriculture
+\citep{maes2019uav}, and the red-edge bands of Sentinel-2 support the estimation of crop chlorophyll and nitrogen
+content \citep{clevers2013rededge}.
+
+A model whose input layer expects 204 bands cannot read a five-band image, and interpolating the few bands back to 204
+values produces inputs unlike any seen in training. We call this \emph{spectral configuration shift}: a change in the
+input distribution caused by the number, position, width and calibration of the spectral bands. Sensor and platform
+differences are among the least systematically evaluated sources of degradation in agricultural AI
+\citep{qureshi2026slr}, and the usual remedy, one model per camera, requires new labelled data for every sensor.
+
+This paper shows that one model, trained once on labelled hyperspectral data, can serve cameras it has never seen,
+given only their band specifications. The key is the training distribution. Stochastic Virtual Camera Training (SVCT)
+renders every mini-batch through a new virtual camera, simulated from spectral response functions (SRFs) and perturbed
+with calibration errors, in the spirit of domain randomization \citep{tobin2017domainrandomization}. The network can no
+longer depend on one band layout and learns to read any of them (Fig.~\ref{fig:workflow}).
+
+The contributions are:
+\begin{enumerate}
+\item \textbf{An open benchmark for spectral configuration shift in plant traits, released as code.} Seven real camera
+profiles (phone, RGB+NIR, three drone cameras, a no-red-edge variant and Sentinel-2) are simulated from their SRFs,
+tested under band drift and calibration error, kept out of training, and evaluated with plot-grouped five-fold
+cross-validation (Sections~\ref{sec:data}--\ref{sec:protocol}). The camera profiles, cross-validation splits and
+evaluation scripts are publicly released.
+\item \textbf{SVCT, a lightweight recipe for any spectral model.} It combines SRF-based virtual cameras from realistic
+camera families, calibration errors, a held-out rule and closed-form normalisation for any camera, and works with an
+unchanged ImageNet-pretrained ResNet18 (Section~\ref{sec:svct}).
+\item \textbf{Large and consistent gains on unseen cameras.} Cultivar accuracy rises from 0.38 to 0.72 and fertilizer
+$R^2$ from $-0.02$ to 0.53--0.55, in every fold (Section~\ref{sec:main}).
+\item \textbf{Validation on real second cameras.} Trained on one hyperspectral camera, SVCT matches a camera-specific
+model for fruit sugar on a second real hyperspectral camera, and improves every task on a real drone camera
+(Section~\ref{sec:real}).
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig1_workflow.jpg}
+\caption{One model, any camera. Top: training is done once on labelled hyperspectral data; every mini-batch is seen
+through a new random virtual camera with calibration errors, and bands enter the network through a wavelength-aware
+first layer (a) or after interpolation to the 204 training wavelengths (b). Bottom: at deployment, a phone, drone or
+satellite camera sends its image and band list to the same model, with no retraining and no new labels.}
+\label{fig:workflow}
+\end{figure}
+

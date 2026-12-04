@@ -1,0 +1,52 @@
+% =====================================================================
+\section{Related work}
+\subsection{Spectral deep learning for plant traits}
+HyperLeaf2024 provides 2,410 hyperspectral images of wheat flag leaves with plot-level splits and benchmarks
+convolutional networks, transformers and autoencoders; cultivar classification relies more on spatial information and
+physiological regression more on spectral information \citep{laprade2024hyperleaf}. DeepHS Fruit estimates fruit
+ripeness from laboratory hyperspectral recordings \citep{varga2021ripeness,frank2023benchmark}. These benchmarks train
+and test on the same camera.
+
+\subsection{Transfer between sensors}
+Calibration transfer moves a trait model from one plant phenotyping system to another with adversarial domain adaptation
+\citep{rehman2022calibration,ganin2016dann}; test-time adaptation updates a model on unlabelled target data
+\citep{wang2021tent}. Both need data from each target sensor and address one sensor pair at a time.
+
+\subsection{Sensor-agnostic models}
+Hyve builds convolution kernels from the wavelengths of the input bands \citep{varga2023hyve}. CARL encodes each band
+with its wavelength and learns camera-agnostic representations by self-supervised pre-training on medical, urban and
+satellite images \citep{baumann2025carl}. In Earth observation, Panopticon extends DINOv2 with channel subsampling and
+cross-attention over channels \citep{waldmann2025panopticon}, DOFA generates patch-embedding weights from the
+band wavelengths with a dynamic hypernetwork \citep{xiong2024dofa}, and SMARTIES projects bands into a shared spectrum-aware
+space \citep{sumbul2025smarties}; all three are pre-trained on large multi-sensor collections. OmniCloudMask shows that a
+sensor-agnostic \emph{training approach}, with dynamic normalisation and mixed-resolution training, generalises cloud
+masking across Landsat, Sentinel-2 and PlanetScope \citep{wright2025omnicloudmask}.
+
+\subsection{Domain randomization and sensor simulation}
+Domain randomization trains on many randomised simulations so that the real world appears as one more variation
+\citep{tobin2017domainrandomization}. Simulation of broad-band sensors from hyperspectral data is standard in
+remote sensing and vegetation monitoring: airborne hyperspectral imagery resampled to the Sentinel-2 band settings
+established the value of its red-edge bands for green LAI and chlorophyll content \citep{delegido2011sentinel2}, field
+spectroradiometer measurements showed that the Sentinel-2 and -3 red-edge bands are well positioned for crop and grass
+chlorophyll and nitrogen estimation \citep{clevers2013rededge}, and SRF-based simulation is used to \emph{evaluate}
+any-sensor models \citep{waldmann2025panopticon}.
+
+\subsection{Critical appraisal and research gap}
+Three gaps emerge from this literature (Table~\ref{tab:related}). First, sensor-agnostic models have been built and
+evaluated for medical, urban and satellite imagery, not for agronomic and physiological plant traits. Second, the
+strongest of them depend on large-scale pre-training and transformer encoders, which plant phenotyping groups with a few
+thousand labelled samples and modest hardware cannot easily reproduce. Third, plant trait benchmarks are evaluated on
+their training camera, and cross-sensor transfer methods require target-sensor data. What is missing is a supervised
+recipe that makes a standard model work on unseen cameras from a small labelled plant dataset, evaluated without leakage
+and on real second sensors. SVCT fills this gap by turning SRF simulation from an evaluation tool into the training
+distribution.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Closest related work. ``Target-sensor data'' = data from the new sensor needed before use; -- = not assessed
+here.}
+\label{tab:related}
+\input{tables/tab_related}
+\end{table}
+

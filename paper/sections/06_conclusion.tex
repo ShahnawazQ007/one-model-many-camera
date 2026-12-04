@@ -1,0 +1,25 @@
+% =====================================================================
+\section{Conclusion}
+Training with random, physically simulated virtual cameras turns a hyperspectral plant model into one model that works
+on cameras it has never seen. On seven unseen cameras it raises cultivar accuracy from 0.38 to 0.72 and fertilizer $R^2$
+from $-0.02$ to 0.53--0.55 in every cross-validation fold, it stays robust to band drift and calibration error, and on a
+real second camera it matches a camera-specific model for fruit sugar content, all without data from the new cameras
+and without large-scale pre-training. To adopt it, a user needs only the band centres and widths of the target camera,
+which manufacturers publish. SVCT offers a simple route from research-grade spectral data to the affordable
+cameras that growers already use.
+
+\section*{Data and code availability}
+HyperLeaf2024, DeepHS Fruit and the Estrada leaf dataset are public. Code, camera profiles, data splits and all result
+files: \url{https://github.com/ShahnawazQ007/one-model-many-camera}.
+
+\section*{CRediT authorship contribution statement}
+\textbf{Shahnawaz Qureshi:} Conceptualization, Methodology, Software, Investigation, Formal analysis, Visualization,
+Writing -- original draft.
+
+\section*{Declaration of competing interest}
+The author declares no competing interests.
+
+\section*{Declaration of generative AI use}
+During the preparation of this work the author used an AI assistant for code development, analysis support and language
+editing. The author reviewed and edited the content and takes full responsibility for it.
+

@@ -1,0 +1,66 @@
+% =====================================================================
+\section{Discussion}
+
+\subsection{The training distribution is the key}
+The 204-band model has seen exactly one band layout, so an interpolated phone image lies far outside its training
+distribution. Its failure is a case of shortcut learning \citep{geirhos2020shortcut}: with one camera, exact band
+positions and their joint statistics are a valid shortcut, and nothing in training discourages it. It also illustrates
+underspecification \citep{damour2022underspecification}: the 204-band model and SVCT are close on the original camera
+(cultivar 0.765 vs.\ 0.749 for the stem) but far apart on unseen cameras (0.383 vs.\ 0.722), so in-domain accuracy
+alone cannot tell a camera-bound model from a camera-agnostic one.
+
+Camera-specific models show that the trait information is present in only a few bands. SVCT exposes the network to
+thousands of plausible cameras and calibration errors; a new camera then becomes one more sample from a familiar family.
+Because an unchanged ResNet18 with interpolated bands matches the wavelength-conditioned stem, the effect comes from the
+training distribution rather than from a special architecture, and any existing spectral model can be made
+to work across cameras by retraining it with SVCT.
+
+\subsection{Answers to the main objections}
+\textbf{``Most cameras are simulated, so the evaluation is circular.''} Three facts break the circle. The test cameras
+are excluded from training by the held-out rule, so the model never sees their band layout. The simulator itself is
+validated against a real second camera (Section~\ref{sec:real}). And the strongest evidence uses no simulation at test
+time: on real Corning recordings, SVCT trained on FX10 equals a Corning-trained model for sugar content (0.794 vs.\
+0.793), and on real MicaSense images it improves every task.
+
+\textbf{``The Gaussian responses differ from the true curves.''} The drift condition gives the model nominal band values
+while the image is produced with shifted centres and changed widths. SVCT keeps 0.70 cultivar accuracy under drift and
+calibration error together, and 0.674 on random unseen band layouts, so its accuracy does not hinge
+on exact response curves.
+
+\textbf{``This is only data augmentation.''} It is augmentation by design, and that is its strength. The gains (cultivar
+$+0.34$, fertilizer $R^2$ $+0.55$) come from defining the augmentation family by sensor physics rather than by
+heuristics, and they are obtained with empirical risk minimisation, which remains the method to beat in domain
+generalisation when model selection is done correctly \citep{gulrajani2021search}. A recipe that needs no new
+architecture, no target data and no pre-training is easy to adopt in existing plant phenotyping pipelines.
+
+\textbf{``A wavelength-conditioned encoder already solves this.''} DOFA \citep{xiong2024dofa} and our stem both generate
+input weights from wavelengths. Our ablation shows that such an encoder is not what makes a model camera-independent at
+this data scale: an unchanged CNN with interpolated bands performs equally well once trained with SVCT. The deciding
+factor is the distribution of cameras seen during training.
+
+\textbf{``The gain may be specific to one dataset or one split.''} The same direction appears on three datasets (wheat
+leaves, fruits, leaves of three crops), with two kinds of model (a CNN on images and spectral models on single
+spectra), in every one of five plot-grouped folds, and over three seeds on both real-camera datasets. A finding that
+survives this range of data, models and splits is a property of the training recipe, not of one experiment.
+
+\subsection{Position among sensor-agnostic models}
+Any-sensor foundation models \citep{baumann2025carl,waldmann2025panopticon,xiong2024dofa,sumbul2025smarties} learn general
+representations from very large unlabelled collections with transformer encoders. SVCT serves the setting that is
+typical in agriculture: a few thousand labelled samples, a specific trait, and a standard CNN on modest hardware. The two
+are complementary; SRF-based virtual cameras can serve as augmentation when such models are fine-tuned on plant traits.
+
+\subsection{Practical implications}
+A user needs only the band centres and widths of the camera, which manufacturers publish. Among the tested cameras, the
+drone multispectral cameras (DJI P4M, MicaSense) give the highest cultivar accuracy with SVCT (0.80--0.81 with the
+stem), and a phone camera reaches 0.74 (Table~\ref{tab:cvpc}). The two variants complement each other:
+the stem is strongest on drone cameras, and the interpolation variant on Sentinel-2 (fertilizer $R^2$ 0.689), so the
+variant can be chosen per sensor family, each requiring a single training run. In deployment, hyperspectral users keep
+the specialised 204-band model, and every other camera is served by one SVCT model, so a single training run replaces a
+labelled dataset and a model for each camera. Radiometric calibration of the target camera, for example with a
+reflectance panel, completes the pipeline for drone imagery.
+
+\subsection{Future directions}
+Natural next steps are a direct comparison with any-sensor foundation models on plant traits, measured camera response
+curves, calibrated multi-site field data from drones and phones, image-level tests on the real second cameras, and
+spectral attribution to show which wavelengths each trait uses.
+
