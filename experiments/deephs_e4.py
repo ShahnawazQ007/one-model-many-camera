@@ -26,7 +26,7 @@ from anycam.cameras import list_cameras, load_camera  # noqa: E402
 from anycam.data import deephs  # noqa: E402
 from anycam.data.group_splits import grouped_cv  # noqa: E402
 from anycam.spectral1d import (MLP, Spectral1D, TokenNet, cam_tensors, evaluate, fit, grid_camera,  # noqa: E402
-                               svct_camera)
+                               svct_camera, chansub_camera)
 
 p = argparse.ArgumentParser()
 p.add_argument("--labels", default=str(ROOT / "data/raw/deephs_fruit/labels"))
@@ -36,6 +36,8 @@ p.add_argument("--epochs", type=int, default=300)
 p.add_argument("--seeds", type=int, nargs="*", default=[0, 1, 2])
 p.add_argument("--radio", type=float, default=0.5)
 p.add_argument("--quick", action="store_true")
+p.add_argument("--ablation", action="store_true",
+               help="also train calaug (calibration errors only), chansub / tok_chansub (physics-free channel subsampling), svct_nocal")
 p.add_argument("--save-preds", action="store_true", help="also save class predictions (for confusion matrices)")
 a = p.parse_args()
 if a.quick:
@@ -112,6 +114,37 @@ for spl in splits:
         return f
     models["svct"] = fit(MLP(len(WL_FX), HEADS), batch_from(svct_feats("interp"), tr), len(tr), a.epochs, seed, 2)
     models["svct_tok"] = fit(TokenNet(HEADS), batch_from(svct_feats("tok"), tr), len(tr), a.epochs, seed, 2)
+    if a.ablation:
+        def calaug_feats(r):
+            return S.model_input(S.bands(Xf[r], S.full, radio=a.radio, gen=gen), S.full, "interp"), ()
+
+        def chansub_feats(mode):
+            def f(r):
+                idx, cam = chansub_camera(cam_rng, WL_FX)
+                if idx is None:
+                    cam, y = S.full, S.bands(Xf[r], S.full, radio=a.radio, gen=gen)
+                else:
+                    y = _calib(Xf[r][:, idx])          # native narrow bands, no spectral-response integration
+                return S.model_input(y, cam, mode), (() if mode == "interp" else cam_tensors(cam))
+            return f
+
+        def _calib(y):
+            N, B = y.shape
+            on = (torch.rand(N, 1, generator=gen) < a.radio).float()
+            g = 0.8 + 0.45 * torch.rand(N, B, generator=gen)
+            o = 0.02 * (2 * torch.rand(N, B, generator=gen) - 1)
+            snr = 20 + 30 * torch.rand(N, 1, generator=gen)
+            yp = y * g + o
+            yp = yp + torch.randn(yp.shape, generator=gen) * yp.pow(2).mean(1, keepdim=True).sqrt() / 10 ** (snr / 20)
+            return on * yp + (1 - on) * y
+
+        def nocal_feats(r):
+            cam = svct_camera(cam_rng, S.full, HELD)
+            return S.model_input(S.bands(Xf[r], cam, radio=0.0), cam, "interp"), ()
+        models["calaug"] = fit(MLP(len(WL_FX), HEADS), batch_from(calaug_feats, tr), len(tr), a.epochs, seed, 2)
+        models["chansub"] = fit(MLP(len(WL_FX), HEADS), batch_from(chansub_feats("interp"), tr), len(tr), a.epochs, seed, 2)
+        models["tok_chansub"] = fit(TokenNet(HEADS), batch_from(chansub_feats("tok"), tr), len(tr), a.epochs, seed, 2)
+        models["svct_nocal"] = fit(MLP(len(WL_FX), HEADS), batch_from(nocal_feats, tr), len(tr), a.epochs, seed, 2)
     Sc = Spectral1D(WL_CO, XC[tr])
     co_in = Sc.model_input(Xc, Sc.full, "interp")
     models["corning_oracle"] = fit(MLP(len(WL_CO), HEADS), batch_from(lambda r: (co_in[r], ()), tr), len(tr), a.epochs, seed, 2)
@@ -125,8 +158,8 @@ for spl in splits:
                              for r_, pf_, pr_ in zip(te, o[0].argmax(1).numpy(), o[1].argmax(1).numpy()))
             return evaluate(o, [YF[te], YR[te]], REG[te], rmean, rstd, CLS, REGN)
     base = {"seed": spl["seed"], "fold": spl["fold"]}
-    for name in ("full", "svct", "svct_tok"):
-        mode = "tok" if name == "svct_tok" else "interp"
+    for name in [n for n in models if n != "corning_oracle"]:
+        mode = "tok" if "tok" in name else "interp"
         ex = lambda cam: () if mode == "interp" else cam_tensors(cam)
         rows.append({**base, "model": name, "test": "FX10 (same camera)",
                      **ev(name, S.model_input(Xf[te], S.full, mode), ex(S.full), "FX10 (same camera)")})
@@ -140,7 +173,7 @@ for spl in splits:
             rows.append({**base, "model": name, "test": f"FX10 -> {cn}", **ev(name, S.model_input(y, cam, mode), ex(cam))})
     rows.append({**base, "model": "corning_oracle", "test": "REAL Corning (full)",
                  **ev("corning_oracle", co_in[te], (), "REAL Corning (full)")})
-    r = [x for x in rows[-40:] if x["test"] == "REAL Corning (full)"]
+    r = [x for x in rows[-120:] if x["test"] == "REAL Corning (full)"]
     print(f"seed {spl['seed']} fold {spl['fold']} ({time.time() - t0:.0f}s) | REAL Corning ripeness: "
           + " ".join(f"{x['model']} {x['ripeness_acc']:.2f}" for x in r), flush=True)
 

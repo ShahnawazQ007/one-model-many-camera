@@ -33,6 +33,7 @@ from anycam.simulate import perturb_camera, sample_virtual_camera  # noqa: E402
 from anycam.svct import (distill_loss, sample_structured_camera, GPURenderer, SpectralStats, SVCTNet, camera_tensors, consistency_loss,  # noqa: E402
                          full_camera, geo_aug)
 from anycam.train_utils import classification_metrics, r2_rmse  # noqa: E402
+from anycam.spectral1d import grid_camera  # noqa: E402
 
 p = argparse.ArgumentParser()
 p.add_argument("--data", required=True)
@@ -45,7 +46,9 @@ p.add_argument("--views", type=int, choices=[1, 2], default=2)
 p.add_argument("--cons", type=float, default=1.0, help="weight of the consistency loss (needs --views 2)")
 p.add_argument("--cons-mode", choices=["sym", "teacher"], default="sym",
                help="sym: two random cameras agree (round 1); teacher: view 1 is the full 204 bands and the camera view learns from it")
-p.add_argument("--sampler", choices=["uniform", "mixed"], default="uniform", help="mixed: rgb-like / multispectral / random (round 2)")
+p.add_argument("--sampler", choices=["uniform", "mixed", "chansub", "none"], default="uniform",
+               help="mixed: rgb-like / multispectral / random (round 2); chansub: physics-free baseline that keeps "
+                    "3-12 random native narrow bands (channel subsampling); none: no virtual cameras, calibration errors only")
 p.add_argument("--select", choices=["loss", "acc"], default="loss", help="checkpoint by validation loss or by validation accuracy+R2")
 p.add_argument("--val-cams", type=int, default=5)
 p.add_argument("--family-weights", default="1,1,1", help="mixed sampler: rgb-like,multispectral,random")
@@ -147,13 +150,17 @@ cam_rng = np.random.default_rng(a.seed + 1)
 
 
 def draw_virtual(r):
+    if a.sampler == "chansub":
+        k = int(r.integers(3, 13))
+        idx = np.sort(r.choice(np.arange(1, len(WL) - 1), size=k, replace=False))   # skip the two edge bands
+        return grid_camera(np.asarray(WL)[idx], fwhm=float(np.median(np.diff(WL))))
     if a.sampler == "mixed":
         return sample_structured_camera(r, held_out=HELD, weights=[float(v) for v in a.family_weights.split(',')])
     return sample_virtual_camera(r, held_out=HELD, fwhm_range=(10.0, 100.0), margin_scale=0.6)
 
 
 def draw_camera(r):
-    if r.random() < a.p_full:
+    if a.sampler == "none" or r.random() < a.p_full:
         return FULL
     return draw_virtual(r)
 

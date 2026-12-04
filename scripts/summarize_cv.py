@@ -15,11 +15,12 @@ p.add_argument("--cv", nargs="+", default=["runs/cv"], help="one or more cv fold
 p.add_argument("--out", default="runs/cv_summary")
 a = p.parse_args()
 out = pathlib.Path(a.out); out.mkdir(parents=True, exist_ok=True)
-LABEL = {"baseline_eval": "204-band baseline", "svct": "SVCT (wavelength stem)", "interp": "SVCT (interp)"}
+LABEL = {"baseline_eval": "204-band baseline", "svct": "SVCT (wavelength stem)", "interp": "SVCT (interp)",
+         "chansub": "Channel subsampling (no SRF)", "calaug": "Calibration errors only"}
 frames = []
 for root in a.cv:
     for f in glob.glob(f"{root}/*/camera_eval.csv"):
-        m = re.match(r"(baseline_eval|svct|interp)_s(\d+)_f(\d+)$", pathlib.Path(f).parent.name)
+        m = re.match(r"(baseline_eval|svct|interp|chansub|calaug)_s(\d+)_f(\d+)$", pathlib.Path(f).parent.name)
         if m:
             frames.append(pd.read_csv(f).assign(method=LABEL[m[1]], seed=int(m[2]), fold=int(m[3])))
 df = pd.concat(frames, ignore_index=True)

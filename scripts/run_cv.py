@@ -24,6 +24,8 @@ p.add_argument("--folds", type=int, nargs="+", default=[0, 1, 2, 3, 4])
 p.add_argument("--seed", type=int, default=0)
 p.add_argument("--out", default="runs/cv")
 p.add_argument("--workers", type=int, default=2)
+p.add_argument("--kinds", nargs="+", default=None,
+               help="override the plan, e.g. --kinds chansub calaug (ablation; each kind gets its own GPU stream)")
 p.add_argument("--smoke", action="store_true", help="tiny runs to check the pipeline")
 p.add_argument("--budget-hours", type=float, default=11.0,
                help="do not START a job that would likely end after this (Kaggle kills runs at 12 h and may lose all files)")
@@ -50,11 +52,12 @@ def jobs(kind, fold):
                   "--out", str(out / f"baseline_eval_{tag}")] + (["--limit", "16", "--drift-draws", "1"] if a.smoke else []))]
     stem = "hyper" if kind == "svct" else "interp"
     d = out / f"{kind}_{tag}"
-    return [(d / "camera_eval.csv", [PY, "experiments/train_svct.py", *split, "--stem", stem, *SVCT,
+    extra = {"chansub": ["--sampler", "chansub"], "calaug": ["--sampler", "none"]}.get(kind, [])
+    return [(d / "camera_eval.csv", [PY, "experiments/train_svct.py", *split, "--stem", stem, *SVCT, *extra,
                                      "--workers", str(a.workers), "--out", str(d)])]
 
 
-EXPECTED_MIN = {"baseline": 100, "baseline_eval": 55, "svct": 150, "interp": 200}  # measured on Kaggle T4 x2 (conservative)
+EXPECTED_MIN = {"baseline": 100, "baseline_eval": 55, "svct": 150, "interp": 200, "chansub": 200, "calaug": 200}  # measured on Kaggle T4 x2 (conservative)
 T_START = time.time()
 
 
@@ -100,7 +103,10 @@ def stream(gpu, kinds, status):
 
 import torch  # noqa: E402
 n_gpu = max(torch.cuda.device_count(), 1)
-plan = [(0, ["baseline", "svct"]), (1, ["interp"])] if n_gpu >= 2 else [(0, ["baseline", "svct", "interp"])]
+if a.kinds:
+    plan = [(i % n_gpu, [k]) for i, k in enumerate(a.kinds)] if n_gpu >= len(a.kinds) else [(0, a.kinds)]
+else:
+    plan = [(0, ["baseline", "svct"]), (1, ["interp"])] if n_gpu >= 2 else [(0, ["baseline", "svct", "interp"])]
 print(f"{n_gpu} GPU(s); folds {a.folds} seed {a.seed}; streams: {plan}", flush=True)
 status = {g: "starting" for g, _ in plan}
 threads = [threading.Thread(target=stream, args=(g, k, status)) for g, k in plan]

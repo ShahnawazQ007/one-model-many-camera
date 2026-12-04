@@ -37,6 +37,7 @@ from anycam.data import estrada  # noqa: E402
 from anycam.data.group_splits import grouped_cv  # noqa: E402
 from anycam.simulate import srf_matrix  # noqa: E402
 from anycam.svct import SpectralStats, fourier_features, sample_structured_camera  # noqa: E402
+from anycam.spectral1d import chansub_camera  # noqa: E402
 
 p = argparse.ArgumentParser()
 p.add_argument("--data", required=True)
@@ -47,6 +48,8 @@ p.add_argument("--seeds", type=int, nargs="*", default=[0, 1, 2])
 p.add_argument("--folds", type=int, default=5)
 p.add_argument("--radio", type=float, default=0.5)
 p.add_argument("--quick", action="store_true", help="1 seed, 2 folds, 20 epochs")
+p.add_argument("--ablation", action="store_true",
+               help="also train calaug (calibration errors only), chansub / tok_chansub (physics-free channel subsampling), svct_nocal")
 p.add_argument("--save-preds", action="store_true", help="also save class predictions (for confusion matrices)")
 a = p.parse_args()
 if a.quick:
@@ -144,7 +147,7 @@ def from_bands(y, nominal, stats, mode):
             y = y @ torch.tensor(back_to_full_matrix(nominal, WL), dtype=torch.float32).T
         mean, std = stats.mean, np.sqrt(np.diag(stats.cov))
     else:
-        Mn = np.eye(len(WL)) if nominal is FULL else srf_matrix(WL, nominal)
+        Mn = np.eye(len(WL)) if nominal is FULL else srf_matrix(WL, nominal, min_coverage=0.0)
         mean, std = stats.for_matrix(Mn)
     return (y - torch.tensor(mean, dtype=torch.float32)) / torch.tensor(std, dtype=torch.float32)
 
@@ -226,6 +229,38 @@ for sp in splits:
         return f
     models["svct"] = train(MLP(len(WL)), svct_batch("interp"), len(tr), a.epochs, sp["seed"])
     models["svct_tok"] = train(TokenNet(), svct_batch("tok"), len(tr), a.epochs, sp["seed"])
+    if a.ablation:
+        def calib(y):
+            N, B = y.shape
+            on = (torch.rand(N, 1, generator=gen) < a.radio).float()
+            g = 0.8 + 0.45 * torch.rand(N, B, generator=gen)
+            o = 0.02 * (2 * torch.rand(N, B, generator=gen) - 1)
+            snr = 20 + 30 * torch.rand(N, 1, generator=gen)
+            yp = y * g + o
+            yp = yp + torch.randn(yp.shape, generator=gen) * yp.pow(2).mean(1, keepdim=True).sqrt() / 10 ** (snr / 20)
+            return on * yp + (1 - on) * y
+
+        def calaug_batch(b):
+            return render(Xt[tr[b]], FULL, stats, "interp", gen=gen, radio=a.radio), (), YC[tr[b]], YS[tr[b]], YR[tr[b]]
+
+        def chansub_batch(mode):
+            def f(b):
+                idx, cam = chansub_camera(cam_rng, WL)
+                if idx is None:
+                    x = render(Xt[tr[b]], FULL, stats, mode, gen=gen, radio=a.radio); cam = FULL
+                else:   # native 5-nm bands, no spectral-response integration
+                    x = from_bands(calib(Xt[tr[b]][:, idx]), cam, stats, mode)
+                extra = () if mode == "interp" else (torch.tensor(cam.centers, dtype=torch.float32), torch.tensor(cam.fwhms, dtype=torch.float32))
+                return x, extra, YC[tr[b]], YS[tr[b]], YR[tr[b]]
+            return f
+
+        def nocal_batch(b):
+            cam = FULL if cam_rng.random() < 0.3 else sample_structured_camera(cam_rng, held_out=HELD, weights=(0.45, 0.35, 0.2))
+            return render(Xt[tr[b]], cam, stats, "interp"), (), YC[tr[b]], YS[tr[b]], YR[tr[b]]
+        models["calaug"] = train(MLP(len(WL)), calaug_batch, len(tr), a.epochs, sp["seed"])
+        models["chansub"] = train(MLP(len(WL)), chansub_batch("interp"), len(tr), a.epochs, sp["seed"])
+        models["tok_chansub"] = train(TokenNet(), chansub_batch("tok"), len(tr), a.epochs, sp["seed"])
+        models["svct_nocal"] = train(MLP(len(WL)), nocal_batch, len(tr), a.epochs, sp["seed"])
 
     # one model per camera: simulated MicaSense, and REAL MicaSense (needs labelled drone images)
     ms_mean, ms_std = sim_ms[tr].mean(0), sim_ms[tr].std(0)
@@ -245,8 +280,8 @@ for sp in splits:
                              for r_, pc, ps in zip(rows_, o[0].argmax(1).numpy(), o[1].argmax(1).numpy()))
             return metrics(o, crop[rows_], stage[rows_], REG[rows_], rmean, rstd)
     base = {"seed": sp["seed"], "fold": sp["fold"]}
-    for name in ("full", "svct", "svct_tok"):
-        mode = "tok" if name == "svct_tok" else "interp"
+    for name in [n for n in models if n not in ("sim_ms", "real_ms")]:
+        mode = "tok" if "tok" in name else "interp"
         m = models[name]
         tok = lambda cam: () if mode == "interp" else (torch.tensor(cam.centers, dtype=torch.float32), torch.tensor(cam.fwhms, dtype=torch.float32))
         rows.append({**base, "model": name, "test": "full_spectrum", **ev(m, render(Xt[te], FULL, stats, mode), tok(FULL), te, (name, "full_spectrum"))})
@@ -259,7 +294,7 @@ for sp in splits:
     rows.append({**base, "model": "real_ms", "test": "REAL_micasense", **ev(models["real_ms"], R_in[tem], (), tem, ("real_ms", "REAL_micasense"))})
     rows.append({**base, "model": "calibration", "test": "band_R2_real_vs_sim", **{f"band{b + 1}": cal_r2[b] for b in range(5)}})
     print(f"seed {sp['seed']} fold {sp['fold']} done ({time.time() - t0:.0f}s) | REAL MicaSense crop acc: "
-          + " ".join(f"{r['model']} {r['crop_acc']:.2f}" for r in rows[-8:] if r["test"] == "REAL_micasense"), flush=True)
+          + " ".join(f"{r['model']} {r['crop_acc']:.2f}" for r in rows[-80:] if r["test"] == "REAL_micasense"), flush=True)
 
 df = pd.DataFrame(rows)
 if a.save_preds:
@@ -274,7 +309,7 @@ print("\nMean over folds (std in brackets):")
 summ = key.groupby(["test", "model"])[cols].agg(lambda v: f"{v.mean():.3f} ({v.std():.3f})")
 print(summ.to_string())
 print("\nAll simulated cameras, mean crop acc / stage acc / chlorophyll R2 / water R2:")
-sim = df[df.test.str.startswith("sim_") & df.model.isin(["full", "svct", "svct_tok"])]
+sim = df[df.test.str.startswith("sim_") & ~df.model.isin(["sim_ms", "real_ms", "calibration"])]
 print(sim.groupby(["model"])[cols].mean().round(3).to_string())
 print("\nCalibration quality (R2 real vs simulated band, test leaves):",
       df[df.model == "calibration"][[f"band{b}" for b in range(1, 6)]].mean().round(3).to_dict())

@@ -155,3 +155,15 @@ def svct_camera(rng, full, held_out, p_full=0.3, weights=(0.45, 0.35, 0.2), wl_r
     if rng.random() < p_full:
         return full
     return sample_structured_camera(rng, held_out=held_out, weights=weights, wl_range=wl_range)
+
+
+def chansub_camera(rng, wl, p_full: float = 0.3, k_range=(3, 12)):
+    """Physics-free baseline sampler (channel subsampling, as in any-sensor foundation models such as Panopticon):
+    keep k random NATIVE narrow bands of the training sensor, with no spectral-response integration.
+    Returns (band indices or None for the full spectrum, nominal camera profile)."""
+    wl = np.asarray(wl, float)
+    if rng.random() < p_full:
+        return None, None
+    k = int(rng.integers(k_range[0], k_range[1] + 1))
+    idx = np.sort(rng.choice(len(wl), size=k, replace=False))
+    return idx, grid_camera(wl[idx], fwhm=float(np.median(np.diff(wl))))
