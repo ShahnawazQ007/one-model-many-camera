@@ -1,0 +1,17 @@
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{DeepHS: real Corning $\rightarrow$ 7 profiles} & \multicolumn{3}{c}{Estrada: 7 simulated cameras} & \multicolumn{3}{c}{Estrada: real MicaSense} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Training & Fruit acc. & Sugar $R^2$ & Firmn.\ $R^2$ & Crop acc. & Chl.\ $R^2$ & Water $R^2$ & Crop acc. & Chl.\ $R^2$ & Water $R^2$ \\
+\midrule
+\multicolumn{10}{@{}l}{\textit{Bands interpolated to the training grid (MLP)}} \\
+\quad No augmentation & 0.531 & 0.014 & $-$3.858 & 0.522 & $-$0.366 & $-$0.633 & 0.457 & $-$0.002 & $-$0.154 \\
+\quad Calibration errors only & 0.460 & $-$0.070 & $-$2.206 & 0.519 & 0.107 & $-$0.249 & 0.413 & $-$0.224 & $-$0.958 \\
+\quad Channel subsampling, no SRF & 0.851 & 0.436 & $-$0.142 & 0.778 & 0.660 & 0.489 & \textbf{0.546} & 0.415 & $-$0.023 \\
+\quad SVCT without calibration errors & 0.936 & 0.640 & 0.377 & 0.826 & \textbf{0.737} & \textbf{0.570} & 0.514 & 0.446 & 0.124 \\
+\quad SVCT & 0.934 & \textbf{0.651} & \textbf{0.403} & 0.810 & 0.721 & 0.539 & 0.524 & \textbf{0.465} & 0.149 \\
+\multicolumn{10}{@{}l}{\textit{Wavelength tokens}} \\
+\quad Channel subsampling, no SRF$^\dagger$ & 0.893 & 0.419 & 0.327 & 0.785 & 0.644 & 0.450 & 0.479 & 0.297 & 0.028 \\
+\quad SVCT & \textbf{0.945} & 0.648 & 0.376 & \textbf{0.843} & 0.733 & 0.564 & 0.543 & 0.425 & \textbf{0.192} \\
+\bottomrule
+\end{tabular}

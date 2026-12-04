@@ -6,21 +6,21 @@
 \affiliation{Department of Computer Science, Sukkur IBA University, Sukkur, Pakistan}
 
 \begin{abstract}
-Deep models that estimate plant traits from hyperspectral images are trained on one research-grade camera, while
-farmers, advisors and quality laboratories use affordable sensors with a few broad bands: phones, drone multispectral
-cameras and satellites. A separate model per camera requires new labelled data each time. We address
+Plant trait models are trained on one research-grade hyperspectral camera, while farmers, advisors and laboratories
+use affordable sensors with a few broad bands: phones, drone multispectral cameras and satellites. A separate model per camera requires new labelled data each time. We address
 this \emph{spectral configuration shift} with Stochastic Virtual Camera Training (SVCT), a supervised training recipe
 that renders every mini-batch through a randomly drawn virtual camera, simulated from spectral response functions and
-perturbed with calibration errors, while never sampling cameras close to those used for testing. Band statistics for any
-camera are derived in closed form, so a new camera needs only its band specification. On HyperLeaf2024 (2,410 wheat
+perturbed with calibration errors, excluding cameras close to the test cameras. Band statistics follow in closed form,
+so a new camera needs only its band specification. On HyperLeaf2024 (2,410 wheat
 leaves) with seven real camera profiles held out and plot-grouped five-fold cross-validation, one SVCT model raises
 cultivar accuracy on the unseen cameras from 0.38 to 0.72 and fertilizer $R^2$ from $-0.02$ to 0.53--0.55, improves
 every trait in every fold (corrected $p\le0.023$ for cultivar and fertilizer), and keeps 0.70 accuracy under band drift
-and calibration error. A standard ResNet18 with interpolated bands performs as well as a wavelength-conditioned stem,
-showing that the training distribution carries the effect. On a real second hyperspectral camera (fruit, Specim FX10
+and calibration error. A standard ResNet18 with interpolated bands performs as well as a wavelength-conditioned stem, and
+physically simulated cameras beat physics-free channel subsampling, the training principle of any-sensor foundation
+models, in 15 of 15 paired runs on broad-band cameras. On a real second hyperspectral camera (fruit, Specim FX10
 $\rightarrow$ Corning microHSI 410), SVCT trained only on FX10 predicts sugar content as accurately as a model trained on
-labelled Corning data ($R^2$ 0.794 vs.\ 0.793) and raises fruit-type accuracy from 0.838 to 0.971. SVCT turns a
-standard pretrained CNN into a camera-independent plant trait model without large-scale pre-training.
+labelled Corning data ($R^2$ 0.794 vs.\ 0.793) and raises fruit-type accuracy from 0.838 to 0.971. SVCT makes a
+standard pretrained CNN camera-agnostic without large-scale pre-training.
 \end{abstract}
 
 \begin{keyword}
@@ -31,10 +31,10 @@ spectral configuration shift \sep domain randomization \sep hyperspectral imagin
 
 \section*{Highlights}
 \begin{itemize}
-\item One plant trait model that works with cameras it has never seen.
-\item Random virtual cameras from spectral response functions during training.
+\item Training with random physically simulated cameras: one model for unseen cameras.
 \item Cultivar accuracy 0.72 vs.\ 0.38 on seven unseen cameras, in 5 of 5 CV folds.
 \item On a real second camera, sugar prediction matches a camera-specific model.
+\item Physics-based cameras beat channel subsampling in 15 of 15 paired runs.
 \item Standard ResNet18, no large-scale pre-training; open code and benchmark.
 \end{itemize}
 

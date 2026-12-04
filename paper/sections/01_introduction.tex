@@ -28,7 +28,7 @@ profiles (phone, RGB+NIR, three drone cameras, a no-red-edge variant and Sentine
 tested under band drift and calibration error, kept out of training, and evaluated with plot-grouped five-fold
 cross-validation (Sections~\ref{sec:data}--\ref{sec:protocol}). The camera profiles, cross-validation splits and
 evaluation scripts are publicly released.
-\item \textbf{SVCT, a lightweight recipe for any spectral model.} It combines SRF-based virtual cameras from realistic
+\item \textbf{SVCT, a lightweight, physically grounded recipe for any spectral model.} It combines SRF-based virtual cameras from realistic
 camera families, calibration errors, a held-out rule and closed-form normalisation for any camera, and works with an
 unchanged ImageNet-pretrained ResNet18 (Section~\ref{sec:svct}).
 \item \textbf{Large and consistent gains on unseen cameras.} Cultivar accuracy rises from 0.38 to 0.72 and fertilizer
@@ -36,6 +36,9 @@ $R^2$ from $-0.02$ to 0.53--0.55, in every fold (Section~\ref{sec:main}).
 \item \textbf{Validation on real second cameras.} Trained on one hyperspectral camera, SVCT matches a camera-specific
 model for fruit sugar on a second real hyperspectral camera, and improves every task on a real drone camera
 (Section~\ref{sec:real}).
+\item \textbf{Evidence that the physics matters.} A controlled ablation shows that SRF-simulated cameras outperform
+generic calibration noise and physics-free channel subsampling, the training principle of any-sensor foundation
+models, in 15 of 15 paired runs on broad-band cameras (Section~\ref{sec:ablation1d}).
 \end{enumerate}
 
 \begin{figure}[t]

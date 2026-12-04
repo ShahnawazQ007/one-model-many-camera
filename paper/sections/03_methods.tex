@@ -157,6 +157,15 @@ token of its value and the Fourier features above with 8 frequencies, a shared t
 pooling over bands, then a 256-unit layer), trained only on the original sensor; MicaSense digital
 numbers are converted to reflectance by a per-band empirical line fitted on training leaves.
 
+\textbf{Augmentation baselines.} To test which part of SVCT carries the effect, the two spectral datasets are also
+trained with four alternatives that share every other setting: no augmentation; \emph{calibration errors only}
+(gain, offset and noise on the full spectrum, no virtual cameras); \emph{channel subsampling} (with the same
+$p_{\text{full}}$, 3--12 randomly chosen native narrow bands of the training sensor are kept, without spectral-response
+integration, plus the same calibration errors); and \emph{SVCT without calibration errors}. Channel subsampling is the
+physics-free way of exposing a model to many band layouts and is the training principle of any-sensor foundation models
+such as Panopticon \citep{waldmann2025panopticon}; combined with the wavelength-token model it is a small-scale
+re-implementation of that recipe, so it serves as the sensor-agnostic baseline at our data scale.
+
 \textbf{Protocol.} HyperLeaf models are evaluated with plot-grouped five-fold cross-validation stratified by cultivar.
 Each held-out camera is tested under four conditions: \emph{ideal}; \emph{drift} (band centres shifted by up to
 $\pm10$\,nm and widths changed by up to $\pm25$\%, while the model is given the nominal values); \emph{calibration

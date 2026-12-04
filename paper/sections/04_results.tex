@@ -189,6 +189,40 @@ seeds). $^\S$Trained on simulated MicaSense bands. $^\ast$Trained on labelled re
 \input{tables/tab_estrada}
 \end{table}
 
+\subsection{Physically simulated cameras versus generic augmentation}
+\label{sec:ablation1d}
+Table~\ref{tab:ablation1d} separates the components of SVCT on the two spectral datasets (fruit- and leaf-grouped
+five-fold cross-validation, three seeds, 15 paired runs per comparison). Calibration errors alone do not transfer to
+broad-band cameras (fruit accuracy 0.460, Estrada crop accuracy 0.519): exposure to many band layouts is the
+essential ingredient. Among the ways of providing that exposure, physically simulated cameras are clearly superior to
+physics-free channel subsampling. On broad-band cameras SVCT is better in 15 of 15 paired runs for every task on both
+datasets: fruit accuracy $+0.083$, sugar $R^2$ $+0.215$ and firmness $R^2$ $+0.544$ on DeepHS (corrected
+$p\le0.025$), and crop accuracy $+0.032$, chlorophyll $R^2$ $+0.061$ and water $R^2$ $+0.050$ on Estrada (corrected
+$p\le0.0004$). With wavelength tokens, the configuration of any-sensor foundation models, SVCT beats channel
+subsampling in 15 of 15 runs on all three tasks on the simulated Estrada cameras, and on the real MicaSense camera in
+15 of 15 runs for crop accuracy ($+0.065$) and chlorophyll $R^2$ ($+0.128$; corrected $p\le0.032$) and in 13 of 15
+for water. With the interpolation MLP on real MicaSense images, SVCT is ahead for chlorophyll and water ($+0.049$,
+$+0.172$) and within 0.023 of channel subsampling for crop accuracy. The reason is physical: a broad camera band integrates many narrow
+bands, and only SRF simulation shows the network what such a band looks like. Where both cameras are narrow-band
+hyperspectral (FX10 $\rightarrow$ Corning at full resolution), channel subsampling performs on par with SVCT, as
+expected (sugar $R^2$ 0.761 vs.\ 0.794).
+
+The calibration-error component trades a small cost on ideal simulated cameras (Estrada chlorophyll $R^2$ 0.737
+without vs.\ 0.721 with) for robustness on real sensors, which is the purpose of SVCT: on the real Corning camera it
+raises sugar $R^2$ in 13 of 15 runs ($+0.026$) and on real MicaSense images chlorophyll $R^2$ in 11 of 15 runs
+($+0.019$).
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{What makes SVCT work: training alternatives on the spectral datasets (mean over 3 seeds $\times$ 5 folds).
+DeepHS: trained on FX10, tested on real Corning recordings reduced to the seven camera profiles. Estrada: trained on
+the spectrometer. Bold: best per column. $^\dagger$Wavelength tokens with channel subsampling, the training principle
+of any-sensor foundation models, re-implemented at this data scale.}
+\label{tab:ablation1d}
+\resizebox{\linewidth}{!}{\input{tables/tab_ablation1d}}
+\end{table}
+
 \subsection{Model size and speed}
 The interpolation variant has exactly the architecture of the 204-band ResNet18 (11.81\,M parameters, 164\,ms per leaf on
 a CPU), so SVCT adds no inference cost (Table~\ref{tab:cost}). The stem variant replaces the first convolution with a

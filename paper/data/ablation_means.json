@@ -1,0 +1,165 @@
+{
+ "deephs_bb": {
+  "calaug": {
+   "fruit_acc": 0.46,
+   "sugar_R2": -0.07,
+   "log_firmness_R2": -2.206
+  },
+  "chansub": {
+   "fruit_acc": 0.851,
+   "sugar_R2": 0.436,
+   "log_firmness_R2": -0.142
+  },
+  "full": {
+   "fruit_acc": 0.531,
+   "sugar_R2": 0.014,
+   "log_firmness_R2": -3.858
+  },
+  "svct": {
+   "fruit_acc": 0.934,
+   "sugar_R2": 0.651,
+   "log_firmness_R2": 0.403
+  },
+  "svct_nocal": {
+   "fruit_acc": 0.936,
+   "sugar_R2": 0.64,
+   "log_firmness_R2": 0.377
+  },
+  "svct_tok": {
+   "fruit_acc": 0.945,
+   "sugar_R2": 0.648,
+   "log_firmness_R2": 0.376
+  },
+  "tok_chansub": {
+   "fruit_acc": 0.893,
+   "sugar_R2": 0.419,
+   "log_firmness_R2": 0.327
+  }
+ },
+ "deephs_rc": {
+  "calaug": {
+   "fruit_acc": 0.908,
+   "sugar_R2": 0.703,
+   "log_firmness_R2": -0.019
+  },
+  "chansub": {
+   "fruit_acc": 0.968,
+   "sugar_R2": 0.761,
+   "log_firmness_R2": 0.498
+  },
+  "corning_oracle": {
+   "fruit_acc": 0.995,
+   "sugar_R2": 0.792,
+   "log_firmness_R2": 0.571
+  },
+  "full": {
+   "fruit_acc": 0.838,
+   "sugar_R2": 0.547,
+   "log_firmness_R2": -0.364
+  },
+  "svct": {
+   "fruit_acc": 0.971,
+   "sugar_R2": 0.794,
+   "log_firmness_R2": 0.463
+  },
+  "svct_nocal": {
+   "fruit_acc": 0.968,
+   "sugar_R2": 0.767,
+   "log_firmness_R2": 0.404
+  },
+  "svct_tok": {
+   "fruit_acc": 0.961,
+   "sugar_R2": 0.731,
+   "log_firmness_R2": 0.455
+  },
+  "tok_chansub": {
+   "fruit_acc": 0.952,
+   "sugar_R2": 0.71,
+   "log_firmness_R2": 0.413
+  }
+ },
+ "estrada_sim": {
+  "calaug": {
+   "crop_acc": 0.519,
+   "chlorophyll_R2": 0.107,
+   "water_FMC_R2": -0.249
+  },
+  "chansub": {
+   "crop_acc": 0.778,
+   "chlorophyll_R2": 0.66,
+   "water_FMC_R2": 0.489
+  },
+  "full": {
+   "crop_acc": 0.522,
+   "chlorophyll_R2": -0.366,
+   "water_FMC_R2": -0.633
+  },
+  "svct": {
+   "crop_acc": 0.81,
+   "chlorophyll_R2": 0.721,
+   "water_FMC_R2": 0.539
+  },
+  "svct_nocal": {
+   "crop_acc": 0.826,
+   "chlorophyll_R2": 0.737,
+   "water_FMC_R2": 0.57
+  },
+  "svct_tok": {
+   "crop_acc": 0.843,
+   "chlorophyll_R2": 0.733,
+   "water_FMC_R2": 0.564
+  },
+  "tok_chansub": {
+   "crop_acc": 0.785,
+   "chlorophyll_R2": 0.644,
+   "water_FMC_R2": 0.45
+  }
+ },
+ "estrada_rm": {
+  "calaug": {
+   "crop_acc": 0.413,
+   "chlorophyll_R2": -0.224,
+   "water_FMC_R2": -0.958
+  },
+  "chansub": {
+   "crop_acc": 0.546,
+   "chlorophyll_R2": 0.415,
+   "water_FMC_R2": -0.023
+  },
+  "full": {
+   "crop_acc": 0.457,
+   "chlorophyll_R2": -0.002,
+   "water_FMC_R2": -0.154
+  },
+  "real_ms": {
+   "crop_acc": 0.927,
+   "chlorophyll_R2": 0.8,
+   "water_FMC_R2": 0.514
+  },
+  "sim_ms": {
+   "crop_acc": 0.593,
+   "chlorophyll_R2": 0.351,
+   "water_FMC_R2": -0.112
+  },
+  "svct": {
+   "crop_acc": 0.524,
+   "chlorophyll_R2": 0.465,
+   "water_FMC_R2": 0.149
+  },
+  "svct_nocal": {
+   "crop_acc": 0.514,
+   "chlorophyll_R2": 0.446,
+   "water_FMC_R2": 0.124
+  },
+  "svct_tok": {
+   "crop_acc": 0.543,
+   "chlorophyll_R2": 0.425,
+   "water_FMC_R2": 0.192
+  },
+  "tok_chansub": {
+   "crop_acc": 0.479,
+   "chlorophyll_R2": 0.297,
+   "water_FMC_R2": 0.028
+  }
+ }
+}

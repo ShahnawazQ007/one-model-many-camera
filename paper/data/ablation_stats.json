@@ -1,0 +1,290 @@
+{
+ "deephs_bb svct-chansub fruit_acc": {
+  "mean_gain": 0.083,
+  "wins": "15/15",
+  "p": 0.0,
+  "p_corr": 0.0
+ },
+ "deephs_bb svct-chansub sugar_R2": {
+  "mean_gain": 0.215,
+  "wins": "15/15",
+  "p": 0.0001,
+  "p_corr": 0.0249
+ },
+ "deephs_bb svct-chansub log_firmness_R2": {
+  "mean_gain": 0.544,
+  "wins": "15/15",
+  "p": 0.0,
+  "p_corr": 0.0159
+ },
+ "deephs_realcorning svct-chansub sugar_R2": {
+  "mean_gain": 0.032,
+  "wins": "11/15",
+  "p": 0.0482,
+  "p_corr": 0.3375
+ },
+ "deephs_realcorning svct-chansub log_firmness_R2": {
+  "mean_gain": -0.035,
+  "wins": "7/15",
+  "p": 0.0971,
+  "p_corr": 0.4283
+ },
+ "deephs_realcorning svct-chansub fruit_acc": {
+  "mean_gain": 0.003,
+  "wins": "3/15",
+  "p": 0.3343,
+  "p_corr": 0.6534
+ },
+ "deephs_bb svct_tok-tok_chansub fruit_acc": {
+  "mean_gain": 0.052,
+  "wins": "15/15",
+  "p": 0.0,
+  "p_corr": 0.0142
+ },
+ "deephs_bb svct_tok-tok_chansub sugar_R2": {
+  "mean_gain": 0.23,
+  "wins": "15/15",
+  "p": 0.0,
+  "p_corr": 0.0019
+ },
+ "deephs_bb svct_tok-tok_chansub log_firmness_R2": {
+  "mean_gain": 0.049,
+  "wins": "12/15",
+  "p": 0.2235,
+  "p_corr": 0.5682
+ },
+ "deephs_realcorning svct_tok-tok_chansub sugar_R2": {
+  "mean_gain": 0.021,
+  "wins": "10/15",
+  "p": 0.1036,
+  "p_corr": 0.4377
+ },
+ "deephs_realcorning svct_tok-tok_chansub log_firmness_R2": {
+  "mean_gain": 0.042,
+  "wins": "11/15",
+  "p": 0.0236,
+  "p_corr": 0.2633
+ },
+ "deephs_realcorning svct_tok-tok_chansub fruit_acc": {
+  "mean_gain": 0.009,
+  "wins": "6/15",
+  "p": 0.1643,
+  "p_corr": 0.5117
+ },
+ "deephs_bb svct-calaug fruit_acc": {
+  "mean_gain": 0.474,
+  "wins": "15/15",
+  "p": 0.0,
+  "p_corr": 0.0
+ },
+ "deephs_bb svct-calaug sugar_R2": {
+  "mean_gain": 0.722,
+  "wins": "15/15",
+  "p": 0.0002,
+  "p_corr": 0.0336
+ },
+ "deephs_bb svct-calaug log_firmness_R2": {
+  "mean_gain": 2.609,
+  "wins": "15/15",
+  "p": 0.0,
+  "p_corr": 0.0048
+ },
+ "deephs_realcorning svct-calaug sugar_R2": {
+  "mean_gain": 0.09,
+  "wins": "14/15",
+  "p": 0.0021,
+  "p_corr": 0.1053
+ },
+ "deephs_realcorning svct-calaug log_firmness_R2": {
+  "mean_gain": 0.482,
+  "wins": "14/15",
+  "p": 0.0014,
+  "p_corr": 0.0887
+ },
+ "deephs_realcorning svct-calaug fruit_acc": {
+  "mean_gain": 0.064,
+  "wins": "13/15",
+  "p": 0.0002,
+  "p_corr": 0.0384
+ },
+ "deephs_bb svct-svct_nocal fruit_acc": {
+  "mean_gain": -0.002,
+  "wins": "8/15",
+  "p": 0.7035,
+  "p_corr": 0.8611
+ },
+ "deephs_bb svct-svct_nocal sugar_R2": {
+  "mean_gain": 0.011,
+  "wins": "10/15",
+  "p": 0.2361,
+  "p_corr": 0.579
+ },
+ "deephs_bb svct-svct_nocal log_firmness_R2": {
+  "mean_gain": 0.025,
+  "wins": "11/15",
+  "p": 0.018,
+  "p_corr": 0.2395
+ },
+ "deephs_realcorning svct-svct_nocal sugar_R2": {
+  "mean_gain": 0.026,
+  "wins": "13/15",
+  "p": 0.0014,
+  "p_corr": 0.0909
+ },
+ "deephs_realcorning svct-svct_nocal log_firmness_R2": {
+  "mean_gain": 0.059,
+  "wins": "11/15",
+  "p": 0.0145,
+  "p_corr": 0.2217
+ },
+ "deephs_realcorning svct-svct_nocal fruit_acc": {
+  "mean_gain": 0.003,
+  "wins": "3/15",
+  "p": 0.4985,
+  "p_corr": 0.7546
+ },
+ "estrada_sim svct-chansub crop_acc": {
+  "mean_gain": 0.032,
+  "wins": "15/15",
+  "p": 0.0,
+  "p_corr": 0.0004
+ },
+ "estrada_realms svct-chansub crop_acc": {
+  "mean_gain": -0.023,
+  "wins": "3/15",
+  "p": 0.0072,
+  "p_corr": 0.1714
+ },
+ "estrada_sim svct-chansub chlorophyll_R2": {
+  "mean_gain": 0.061,
+  "wins": "15/15",
+  "p": 0.0,
+  "p_corr": 0.0003
+ },
+ "estrada_realms svct-chansub chlorophyll_R2": {
+  "mean_gain": 0.049,
+  "wins": "13/15",
+  "p": 0.0011,
+  "p_corr": 0.0814
+ },
+ "estrada_sim svct-chansub water_FMC_R2": {
+  "mean_gain": 0.05,
+  "wins": "15/15",
+  "p": 0.0,
+  "p_corr": 0.0
+ },
+ "estrada_realms svct-chansub water_FMC_R2": {
+  "mean_gain": 0.172,
+  "wins": "14/15",
+  "p": 0.0,
+  "p_corr": 0.0027
+ },
+ "estrada_sim svct_tok-tok_chansub crop_acc": {
+  "mean_gain": 0.058,
+  "wins": "15/15",
+  "p": 0.0,
+  "p_corr": 0.0032
+ },
+ "estrada_realms svct_tok-tok_chansub crop_acc": {
+  "mean_gain": 0.065,
+  "wins": "15/15",
+  "p": 0.0001,
+  "p_corr": 0.0319
+ },
+ "estrada_sim svct_tok-tok_chansub chlorophyll_R2": {
+  "mean_gain": 0.089,
+  "wins": "15/15",
+  "p": 0.0,
+  "p_corr": 0.0001
+ },
+ "estrada_realms svct_tok-tok_chansub chlorophyll_R2": {
+  "mean_gain": 0.128,
+  "wins": "15/15",
+  "p": 0.0,
+  "p_corr": 0.0048
+ },
+ "estrada_sim svct_tok-tok_chansub water_FMC_R2": {
+  "mean_gain": 0.114,
+  "wins": "15/15",
+  "p": 0.0,
+  "p_corr": 0.0001
+ },
+ "estrada_realms svct_tok-tok_chansub water_FMC_R2": {
+  "mean_gain": 0.164,
+  "wins": "13/15",
+  "p": 0.0002,
+  "p_corr": 0.0396
+ },
+ "estrada_sim svct-calaug crop_acc": {
+  "mean_gain": 0.292,
+  "wins": "15/15",
+  "p": 0.0,
+  "p_corr": 0.0
+ },
+ "estrada_realms svct-calaug crop_acc": {
+  "mean_gain": 0.111,
+  "wins": "15/15",
+  "p": 0.0,
+  "p_corr": 0.0001
+ },
+ "estrada_sim svct-calaug chlorophyll_R2": {
+  "mean_gain": 0.614,
+  "wins": "15/15",
+  "p": 0.0,
+  "p_corr": 0.0001
+ },
+ "estrada_realms svct-calaug chlorophyll_R2": {
+  "mean_gain": 0.689,
+  "wins": "15/15",
+  "p": 0.0,
+  "p_corr": 0.0007
+ },
+ "estrada_sim svct-calaug water_FMC_R2": {
+  "mean_gain": 0.788,
+  "wins": "15/15",
+  "p": 0.0,
+  "p_corr": 0.0
+ },
+ "estrada_realms svct-calaug water_FMC_R2": {
+  "mean_gain": 1.107,
+  "wins": "15/15",
+  "p": 0.0,
+  "p_corr": 0.0
+ },
+ "estrada_sim svct-svct_nocal crop_acc": {
+  "mean_gain": -0.015,
+  "wins": "0/15",
+  "p": 0.0,
+  "p_corr": 0.0061
+ },
+ "estrada_realms svct-svct_nocal crop_acc": {
+  "mean_gain": 0.01,
+  "wins": "9/15",
+  "p": 0.0875,
+  "p_corr": 0.4134
+ },
+ "estrada_sim svct-svct_nocal chlorophyll_R2": {
+  "mean_gain": -0.016,
+  "wins": "0/15",
+  "p": 0.0,
+  "p_corr": 0.0012
+ },
+ "estrada_realms svct-svct_nocal chlorophyll_R2": {
+  "mean_gain": 0.019,
+  "wins": "11/15",
+  "p": 0.0091,
+  "p_corr": 0.1866
+ },
+ "estrada_sim svct-svct_nocal water_FMC_R2": {
+  "mean_gain": -0.031,
+  "wins": "0/15",
+  "p": 0.0,
+  "p_corr": 0.0004
+ },
+ "estrada_realms svct-svct_nocal water_FMC_R2": {
+  "mean_gain": 0.025,
+  "wins": "11/15",
+  "p": 0.0519,
+  "p_corr": 0.3462
+ }
+}
