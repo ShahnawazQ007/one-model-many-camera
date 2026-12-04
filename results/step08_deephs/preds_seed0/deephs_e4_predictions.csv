@@ -1,0 +1,2201 @@
+seed,fold,model,test,row,fruit_true,fruit_pred,ripe_true,ripe_pred
+0,0,full,FX10 (same camera),1,0,0,2,1
+0,0,full,FX10 (same camera),13,0,0,2,2
+0,0,full,FX10 (same camera),17,0,0,2,1
+0,0,full,FX10 (same camera),33,0,0,0,1
+0,0,full,FX10 (same camera),34,0,0,0,1
+0,0,full,FX10 (same camera),36,0,0,2,1
+0,0,full,FX10 (same camera),38,0,0,1,1
+0,0,full,FX10 (same camera),40,0,0,1,1
+0,0,full,FX10 (same camera),46,0,0,1,1
+0,0,full,FX10 (same camera),52,0,0,1,1
+0,0,full,FX10 (same camera),60,0,0,1,1
+0,0,full,FX10 (same camera),61,0,0,1,2
+0,0,full,FX10 (same camera),73,0,0,1,1
+0,0,full,FX10 (same camera),74,0,0,1,1
+0,0,full,FX10 (same camera),75,0,0,1,1
+0,0,full,FX10 (same camera),76,0,0,1,0
+0,0,full,FX10 (same camera),83,1,1,2,1
+0,0,full,FX10 (same camera),84,1,1,2,1
+0,0,full,FX10 (same camera),88,1,1,0,0
+0,0,full,FX10 (same camera),93,1,1,0,0
+0,0,full,FX10 (same camera),94,1,1,1,1
+0,0,full,FX10 (same camera),100,1,1,0,2
+0,0,full,FX10 (same camera),102,1,1,1,2
+0,0,full,FX10 (same camera),106,1,1,2,2
+0,0,full,FX10 (same camera),109,1,1,1,2
+0,0,full,FX10 (same camera),112,1,1,0,0
+0,0,full,FX10 (same camera),122,1,1,2,1
+0,0,full,FX10 (same camera),123,1,1,2,1
+0,0,full,FX10 (same camera),125,1,1,0,1
+0,0,full,FX10 (same camera),144,1,1,0,0
+0,0,full,FX10 (same camera),148,1,1,1,1
+0,0,full,FX10 (same camera),158,1,1,2,2
+0,0,full,FX10 (same camera),160,2,2,0,0
+0,0,full,FX10 (same camera),161,2,2,0,2
+0,0,full,FX10 (same camera),182,2,2,1,1
+0,0,full,FX10 (same camera),183,2,2,1,0
+0,0,full,FX10 (same camera),194,2,2,1,1
+0,0,full,FX10 (same camera),195,2,2,1,1
+0,0,full,FX10 (same camera),198,2,2,1,1
+0,0,full,FX10 (same camera),199,2,2,1,1
+0,0,full,FX10 (same camera),204,2,2,1,1
+0,0,full,FX10 (same camera),205,2,2,1,1
+0,0,full,FX10 (same camera),216,2,2,1,1
+0,0,full,FX10 (same camera),217,2,2,1,1
+0,0,full,REAL Corning (full),1,0,0,2,1
+0,0,full,REAL Corning (full),13,0,0,2,2
+0,0,full,REAL Corning (full),17,0,0,2,2
+0,0,full,REAL Corning (full),33,0,0,0,1
+0,0,full,REAL Corning (full),34,0,2,0,2
+0,0,full,REAL Corning (full),36,0,0,2,1
+0,0,full,REAL Corning (full),38,0,0,1,1
+0,0,full,REAL Corning (full),40,0,0,1,1
+0,0,full,REAL Corning (full),46,0,0,1,1
+0,0,full,REAL Corning (full),52,0,0,1,1
+0,0,full,REAL Corning (full),60,0,0,1,1
+0,0,full,REAL Corning (full),61,0,0,1,2
+0,0,full,REAL Corning (full),73,0,0,1,1
+0,0,full,REAL Corning (full),74,0,0,1,1
+0,0,full,REAL Corning (full),75,0,0,1,1
+0,0,full,REAL Corning (full),76,0,0,1,1
+0,0,full,REAL Corning (full),83,1,1,2,1
+0,0,full,REAL Corning (full),84,1,2,2,1
+0,0,full,REAL Corning (full),88,1,1,0,1
+0,0,full,REAL Corning (full),93,1,1,0,1
+0,0,full,REAL Corning (full),94,1,1,1,1
+0,0,full,REAL Corning (full),100,1,1,0,1
+0,0,full,REAL Corning (full),102,1,1,1,1
+0,0,full,REAL Corning (full),106,1,1,2,1
+0,0,full,REAL Corning (full),109,1,1,1,1
+0,0,full,REAL Corning (full),112,1,1,0,1
+0,0,full,REAL Corning (full),122,1,1,2,1
+0,0,full,REAL Corning (full),123,1,1,2,1
+0,0,full,REAL Corning (full),125,1,1,0,1
+0,0,full,REAL Corning (full),144,1,1,0,1
+0,0,full,REAL Corning (full),148,1,1,1,1
+0,0,full,REAL Corning (full),158,1,1,2,1
+0,0,full,REAL Corning (full),160,2,2,0,1
+0,0,full,REAL Corning (full),161,2,2,0,1
+0,0,full,REAL Corning (full),182,2,2,1,1
+0,0,full,REAL Corning (full),183,2,2,1,1
+0,0,full,REAL Corning (full),194,2,2,1,1
+0,0,full,REAL Corning (full),195,2,2,1,1
+0,0,full,REAL Corning (full),198,2,2,1,1
+0,0,full,REAL Corning (full),199,2,2,1,1
+0,0,full,REAL Corning (full),204,2,2,1,1
+0,0,full,REAL Corning (full),205,2,2,1,1
+0,0,full,REAL Corning (full),216,2,2,1,1
+0,0,full,REAL Corning (full),217,2,2,1,1
+0,0,full,REAL Corning -> generic_rgb,1,0,2,2,1
+0,0,full,REAL Corning -> generic_rgb,13,0,2,2,2
+0,0,full,REAL Corning -> generic_rgb,17,0,0,2,2
+0,0,full,REAL Corning -> generic_rgb,33,0,2,0,1
+0,0,full,REAL Corning -> generic_rgb,34,0,2,0,2
+0,0,full,REAL Corning -> generic_rgb,36,0,2,2,2
+0,0,full,REAL Corning -> generic_rgb,38,0,2,1,1
+0,0,full,REAL Corning -> generic_rgb,40,0,2,1,1
+0,0,full,REAL Corning -> generic_rgb,46,0,0,1,2
+0,0,full,REAL Corning -> generic_rgb,52,0,0,1,2
+0,0,full,REAL Corning -> generic_rgb,60,0,0,1,2
+0,0,full,REAL Corning -> generic_rgb,61,0,2,1,2
+0,0,full,REAL Corning -> generic_rgb,73,0,2,1,2
+0,0,full,REAL Corning -> generic_rgb,74,0,2,1,1
+0,0,full,REAL Corning -> generic_rgb,75,0,2,1,1
+0,0,full,REAL Corning -> generic_rgb,76,0,2,1,2
+0,0,full,REAL Corning -> generic_rgb,83,1,2,2,2
+0,0,full,REAL Corning -> generic_rgb,84,1,2,2,2
+0,0,full,REAL Corning -> generic_rgb,88,1,2,0,2
+0,0,full,REAL Corning -> generic_rgb,93,1,0,0,2
+0,0,full,REAL Corning -> generic_rgb,94,1,2,1,2
+0,0,full,REAL Corning -> generic_rgb,100,1,2,0,2
+0,0,full,REAL Corning -> generic_rgb,102,1,2,1,2
+0,0,full,REAL Corning -> generic_rgb,106,1,2,2,2
+0,0,full,REAL Corning -> generic_rgb,109,1,2,1,2
+0,0,full,REAL Corning -> generic_rgb,112,1,2,0,2
+0,0,full,REAL Corning -> generic_rgb,122,1,2,2,2
+0,0,full,REAL Corning -> generic_rgb,123,1,2,2,2
+0,0,full,REAL Corning -> generic_rgb,125,1,2,0,2
+0,0,full,REAL Corning -> generic_rgb,144,1,0,0,2
+0,0,full,REAL Corning -> generic_rgb,148,1,2,1,2
+0,0,full,REAL Corning -> generic_rgb,158,1,2,2,2
+0,0,full,REAL Corning -> generic_rgb,160,2,2,0,2
+0,0,full,REAL Corning -> generic_rgb,161,2,2,0,2
+0,0,full,REAL Corning -> generic_rgb,182,2,2,1,2
+0,0,full,REAL Corning -> generic_rgb,183,2,2,1,2
+0,0,full,REAL Corning -> generic_rgb,194,2,2,1,1
+0,0,full,REAL Corning -> generic_rgb,195,2,2,1,1
+0,0,full,REAL Corning -> generic_rgb,198,2,2,1,1
+0,0,full,REAL Corning -> generic_rgb,199,2,2,1,1
+0,0,full,REAL Corning -> generic_rgb,204,2,2,1,1
+0,0,full,REAL Corning -> generic_rgb,205,2,2,1,2
+0,0,full,REAL Corning -> generic_rgb,216,2,2,1,2
+0,0,full,REAL Corning -> generic_rgb,217,2,2,1,2
+0,0,svct,FX10 (same camera),1,0,0,2,1
+0,0,svct,FX10 (same camera),13,0,0,2,2
+0,0,svct,FX10 (same camera),17,0,0,2,1
+0,0,svct,FX10 (same camera),33,0,0,0,1
+0,0,svct,FX10 (same camera),34,0,0,0,1
+0,0,svct,FX10 (same camera),36,0,0,2,1
+0,0,svct,FX10 (same camera),38,0,0,1,1
+0,0,svct,FX10 (same camera),40,0,0,1,1
+0,0,svct,FX10 (same camera),46,0,0,1,1
+0,0,svct,FX10 (same camera),52,0,0,1,1
+0,0,svct,FX10 (same camera),60,0,0,1,1
+0,0,svct,FX10 (same camera),61,0,0,1,2
+0,0,svct,FX10 (same camera),73,0,0,1,1
+0,0,svct,FX10 (same camera),74,0,0,1,1
+0,0,svct,FX10 (same camera),75,0,0,1,1
+0,0,svct,FX10 (same camera),76,0,0,1,1
+0,0,svct,FX10 (same camera),83,1,1,2,1
+0,0,svct,FX10 (same camera),84,1,1,2,1
+0,0,svct,FX10 (same camera),88,1,1,0,1
+0,0,svct,FX10 (same camera),93,1,1,0,1
+0,0,svct,FX10 (same camera),94,1,1,1,1
+0,0,svct,FX10 (same camera),100,1,1,0,1
+0,0,svct,FX10 (same camera),102,1,1,1,1
+0,0,svct,FX10 (same camera),106,1,1,2,1
+0,0,svct,FX10 (same camera),109,1,1,1,1
+0,0,svct,FX10 (same camera),112,1,1,0,1
+0,0,svct,FX10 (same camera),122,1,1,2,1
+0,0,svct,FX10 (same camera),123,1,1,2,1
+0,0,svct,FX10 (same camera),125,1,1,0,1
+0,0,svct,FX10 (same camera),144,1,1,0,1
+0,0,svct,FX10 (same camera),148,1,1,1,1
+0,0,svct,FX10 (same camera),158,1,1,2,1
+0,0,svct,FX10 (same camera),160,2,2,0,0
+0,0,svct,FX10 (same camera),161,2,2,0,1
+0,0,svct,FX10 (same camera),182,2,2,1,1
+0,0,svct,FX10 (same camera),183,2,2,1,1
+0,0,svct,FX10 (same camera),194,2,2,1,1
+0,0,svct,FX10 (same camera),195,2,2,1,1
+0,0,svct,FX10 (same camera),198,2,2,1,1
+0,0,svct,FX10 (same camera),199,2,2,1,1
+0,0,svct,FX10 (same camera),204,2,2,1,1
+0,0,svct,FX10 (same camera),205,2,2,1,1
+0,0,svct,FX10 (same camera),216,2,2,1,1
+0,0,svct,FX10 (same camera),217,2,2,1,1
+0,0,svct,REAL Corning (full),1,0,0,2,1
+0,0,svct,REAL Corning (full),13,0,0,2,2
+0,0,svct,REAL Corning (full),17,0,0,2,1
+0,0,svct,REAL Corning (full),33,0,0,0,1
+0,0,svct,REAL Corning (full),34,0,0,0,1
+0,0,svct,REAL Corning (full),36,0,0,2,1
+0,0,svct,REAL Corning (full),38,0,0,1,1
+0,0,svct,REAL Corning (full),40,0,0,1,1
+0,0,svct,REAL Corning (full),46,0,0,1,1
+0,0,svct,REAL Corning (full),52,0,0,1,1
+0,0,svct,REAL Corning (full),60,0,0,1,1
+0,0,svct,REAL Corning (full),61,0,0,1,2
+0,0,svct,REAL Corning (full),73,0,0,1,1
+0,0,svct,REAL Corning (full),74,0,0,1,1
+0,0,svct,REAL Corning (full),75,0,0,1,1
+0,0,svct,REAL Corning (full),76,0,0,1,1
+0,0,svct,REAL Corning (full),83,1,1,2,1
+0,0,svct,REAL Corning (full),84,1,1,2,1
+0,0,svct,REAL Corning (full),88,1,1,0,1
+0,0,svct,REAL Corning (full),93,1,1,0,1
+0,0,svct,REAL Corning (full),94,1,1,1,1
+0,0,svct,REAL Corning (full),100,1,1,0,1
+0,0,svct,REAL Corning (full),102,1,1,1,1
+0,0,svct,REAL Corning (full),106,1,1,2,1
+0,0,svct,REAL Corning (full),109,1,1,1,1
+0,0,svct,REAL Corning (full),112,1,1,0,1
+0,0,svct,REAL Corning (full),122,1,1,2,1
+0,0,svct,REAL Corning (full),123,1,1,2,1
+0,0,svct,REAL Corning (full),125,1,1,0,1
+0,0,svct,REAL Corning (full),144,1,1,0,1
+0,0,svct,REAL Corning (full),148,1,1,1,1
+0,0,svct,REAL Corning (full),158,1,1,2,1
+0,0,svct,REAL Corning (full),160,2,2,0,0
+0,0,svct,REAL Corning (full),161,2,2,0,1
+0,0,svct,REAL Corning (full),182,2,2,1,1
+0,0,svct,REAL Corning (full),183,2,2,1,1
+0,0,svct,REAL Corning (full),194,2,2,1,1
+0,0,svct,REAL Corning (full),195,2,2,1,1
+0,0,svct,REAL Corning (full),198,2,2,1,1
+0,0,svct,REAL Corning (full),199,2,2,1,1
+0,0,svct,REAL Corning (full),204,2,2,1,1
+0,0,svct,REAL Corning (full),205,2,2,1,1
+0,0,svct,REAL Corning (full),216,2,2,1,1
+0,0,svct,REAL Corning (full),217,2,2,1,1
+0,0,svct,REAL Corning -> generic_rgb,1,0,0,2,1
+0,0,svct,REAL Corning -> generic_rgb,13,0,0,2,1
+0,0,svct,REAL Corning -> generic_rgb,17,0,1,2,1
+0,0,svct,REAL Corning -> generic_rgb,33,0,0,0,1
+0,0,svct,REAL Corning -> generic_rgb,34,0,1,0,1
+0,0,svct,REAL Corning -> generic_rgb,36,0,0,2,2
+0,0,svct,REAL Corning -> generic_rgb,38,0,0,1,1
+0,0,svct,REAL Corning -> generic_rgb,40,0,0,1,1
+0,0,svct,REAL Corning -> generic_rgb,46,0,0,1,1
+0,0,svct,REAL Corning -> generic_rgb,52,0,0,1,2
+0,0,svct,REAL Corning -> generic_rgb,60,0,0,1,2
+0,0,svct,REAL Corning -> generic_rgb,61,0,0,1,1
+0,0,svct,REAL Corning -> generic_rgb,73,0,0,1,2
+0,0,svct,REAL Corning -> generic_rgb,74,0,0,1,1
+0,0,svct,REAL Corning -> generic_rgb,75,0,0,1,1
+0,0,svct,REAL Corning -> generic_rgb,76,0,0,1,1
+0,0,svct,REAL Corning -> generic_rgb,83,1,1,2,1
+0,0,svct,REAL Corning -> generic_rgb,84,1,1,2,1
+0,0,svct,REAL Corning -> generic_rgb,88,1,1,0,1
+0,0,svct,REAL Corning -> generic_rgb,93,1,1,0,1
+0,0,svct,REAL Corning -> generic_rgb,94,1,1,1,1
+0,0,svct,REAL Corning -> generic_rgb,100,1,1,0,1
+0,0,svct,REAL Corning -> generic_rgb,102,1,1,1,1
+0,0,svct,REAL Corning -> generic_rgb,106,1,1,2,1
+0,0,svct,REAL Corning -> generic_rgb,109,1,1,1,1
+0,0,svct,REAL Corning -> generic_rgb,112,1,1,0,1
+0,0,svct,REAL Corning -> generic_rgb,122,1,1,2,1
+0,0,svct,REAL Corning -> generic_rgb,123,1,1,2,1
+0,0,svct,REAL Corning -> generic_rgb,125,1,1,0,1
+0,0,svct,REAL Corning -> generic_rgb,144,1,1,0,1
+0,0,svct,REAL Corning -> generic_rgb,148,1,1,1,1
+0,0,svct,REAL Corning -> generic_rgb,158,1,1,2,1
+0,0,svct,REAL Corning -> generic_rgb,160,2,2,0,1
+0,0,svct,REAL Corning -> generic_rgb,161,2,2,0,1
+0,0,svct,REAL Corning -> generic_rgb,182,2,2,1,1
+0,0,svct,REAL Corning -> generic_rgb,183,2,2,1,1
+0,0,svct,REAL Corning -> generic_rgb,194,2,2,1,1
+0,0,svct,REAL Corning -> generic_rgb,195,2,2,1,1
+0,0,svct,REAL Corning -> generic_rgb,198,2,2,1,1
+0,0,svct,REAL Corning -> generic_rgb,199,2,2,1,1
+0,0,svct,REAL Corning -> generic_rgb,204,2,2,1,1
+0,0,svct,REAL Corning -> generic_rgb,205,2,2,1,1
+0,0,svct,REAL Corning -> generic_rgb,216,2,2,1,1
+0,0,svct,REAL Corning -> generic_rgb,217,2,2,1,1
+0,0,svct_tok,FX10 (same camera),1,0,0,2,1
+0,0,svct_tok,FX10 (same camera),13,0,0,2,2
+0,0,svct_tok,FX10 (same camera),17,0,0,2,2
+0,0,svct_tok,FX10 (same camera),33,0,0,0,1
+0,0,svct_tok,FX10 (same camera),34,0,0,0,1
+0,0,svct_tok,FX10 (same camera),36,0,0,2,1
+0,0,svct_tok,FX10 (same camera),38,0,0,1,1
+0,0,svct_tok,FX10 (same camera),40,0,0,1,1
+0,0,svct_tok,FX10 (same camera),46,0,0,1,1
+0,0,svct_tok,FX10 (same camera),52,0,0,1,1
+0,0,svct_tok,FX10 (same camera),60,0,0,1,1
+0,0,svct_tok,FX10 (same camera),61,0,0,1,2
+0,0,svct_tok,FX10 (same camera),73,0,0,1,1
+0,0,svct_tok,FX10 (same camera),74,0,0,1,1
+0,0,svct_tok,FX10 (same camera),75,0,0,1,1
+0,0,svct_tok,FX10 (same camera),76,0,0,1,1
+0,0,svct_tok,FX10 (same camera),83,1,1,2,1
+0,0,svct_tok,FX10 (same camera),84,1,1,2,1
+0,0,svct_tok,FX10 (same camera),88,1,1,0,1
+0,0,svct_tok,FX10 (same camera),93,1,1,0,0
+0,0,svct_tok,FX10 (same camera),94,1,1,1,1
+0,0,svct_tok,FX10 (same camera),100,1,1,0,1
+0,0,svct_tok,FX10 (same camera),102,1,1,1,0
+0,0,svct_tok,FX10 (same camera),106,1,1,2,1
+0,0,svct_tok,FX10 (same camera),109,1,1,1,0
+0,0,svct_tok,FX10 (same camera),112,1,1,0,1
+0,0,svct_tok,FX10 (same camera),122,1,1,2,1
+0,0,svct_tok,FX10 (same camera),123,1,1,2,1
+0,0,svct_tok,FX10 (same camera),125,1,1,0,1
+0,0,svct_tok,FX10 (same camera),144,1,1,0,0
+0,0,svct_tok,FX10 (same camera),148,1,1,1,1
+0,0,svct_tok,FX10 (same camera),158,1,1,2,1
+0,0,svct_tok,FX10 (same camera),160,2,2,0,0
+0,0,svct_tok,FX10 (same camera),161,2,2,0,1
+0,0,svct_tok,FX10 (same camera),182,2,2,1,1
+0,0,svct_tok,FX10 (same camera),183,2,2,1,1
+0,0,svct_tok,FX10 (same camera),194,2,2,1,1
+0,0,svct_tok,FX10 (same camera),195,2,2,1,1
+0,0,svct_tok,FX10 (same camera),198,2,2,1,1
+0,0,svct_tok,FX10 (same camera),199,2,2,1,1
+0,0,svct_tok,FX10 (same camera),204,2,2,1,1
+0,0,svct_tok,FX10 (same camera),205,2,2,1,1
+0,0,svct_tok,FX10 (same camera),216,2,2,1,1
+0,0,svct_tok,FX10 (same camera),217,2,2,1,1
+0,0,svct_tok,REAL Corning (full),1,0,0,2,1
+0,0,svct_tok,REAL Corning (full),13,0,0,2,2
+0,0,svct_tok,REAL Corning (full),17,0,0,2,2
+0,0,svct_tok,REAL Corning (full),33,0,0,0,1
+0,0,svct_tok,REAL Corning (full),34,0,0,0,1
+0,0,svct_tok,REAL Corning (full),36,0,0,2,1
+0,0,svct_tok,REAL Corning (full),38,0,0,1,1
+0,0,svct_tok,REAL Corning (full),40,0,0,1,1
+0,0,svct_tok,REAL Corning (full),46,0,0,1,2
+0,0,svct_tok,REAL Corning (full),52,0,0,1,2
+0,0,svct_tok,REAL Corning (full),60,0,0,1,1
+0,0,svct_tok,REAL Corning (full),61,0,0,1,2
+0,0,svct_tok,REAL Corning (full),73,0,0,1,1
+0,0,svct_tok,REAL Corning (full),74,0,0,1,1
+0,0,svct_tok,REAL Corning (full),75,0,0,1,1
+0,0,svct_tok,REAL Corning (full),76,0,0,1,1
+0,0,svct_tok,REAL Corning (full),83,1,1,2,1
+0,0,svct_tok,REAL Corning (full),84,1,2,2,1
+0,0,svct_tok,REAL Corning (full),88,1,1,0,1
+0,0,svct_tok,REAL Corning (full),93,1,1,0,1
+0,0,svct_tok,REAL Corning (full),94,1,1,1,1
+0,0,svct_tok,REAL Corning (full),100,1,1,0,1
+0,0,svct_tok,REAL Corning (full),102,1,1,1,1
+0,0,svct_tok,REAL Corning (full),106,1,1,2,1
+0,0,svct_tok,REAL Corning (full),109,1,1,1,1
+0,0,svct_tok,REAL Corning (full),112,1,1,0,1
+0,0,svct_tok,REAL Corning (full),122,1,1,2,1
+0,0,svct_tok,REAL Corning (full),123,1,1,2,1
+0,0,svct_tok,REAL Corning (full),125,1,1,0,1
+0,0,svct_tok,REAL Corning (full),144,1,1,0,1
+0,0,svct_tok,REAL Corning (full),148,1,1,1,1
+0,0,svct_tok,REAL Corning (full),158,1,1,2,1
+0,0,svct_tok,REAL Corning (full),160,2,2,0,0
+0,0,svct_tok,REAL Corning (full),161,2,2,0,1
+0,0,svct_tok,REAL Corning (full),182,2,2,1,1
+0,0,svct_tok,REAL Corning (full),183,2,2,1,1
+0,0,svct_tok,REAL Corning (full),194,2,2,1,1
+0,0,svct_tok,REAL Corning (full),195,2,2,1,1
+0,0,svct_tok,REAL Corning (full),198,2,2,1,1
+0,0,svct_tok,REAL Corning (full),199,2,2,1,1
+0,0,svct_tok,REAL Corning (full),204,2,2,1,1
+0,0,svct_tok,REAL Corning (full),205,2,2,1,1
+0,0,svct_tok,REAL Corning (full),216,2,2,1,1
+0,0,svct_tok,REAL Corning (full),217,2,2,1,1
+0,0,svct_tok,REAL Corning -> generic_rgb,1,0,0,2,1
+0,0,svct_tok,REAL Corning -> generic_rgb,13,0,0,2,1
+0,0,svct_tok,REAL Corning -> generic_rgb,17,0,1,2,1
+0,0,svct_tok,REAL Corning -> generic_rgb,33,0,2,0,1
+0,0,svct_tok,REAL Corning -> generic_rgb,34,0,1,0,1
+0,0,svct_tok,REAL Corning -> generic_rgb,36,0,0,2,1
+0,0,svct_tok,REAL Corning -> generic_rgb,38,0,0,1,1
+0,0,svct_tok,REAL Corning -> generic_rgb,40,0,0,1,1
+0,0,svct_tok,REAL Corning -> generic_rgb,46,0,0,1,1
+0,0,svct_tok,REAL Corning -> generic_rgb,52,0,0,1,1
+0,0,svct_tok,REAL Corning -> generic_rgb,60,0,0,1,1
+0,0,svct_tok,REAL Corning -> generic_rgb,61,0,0,1,1
+0,0,svct_tok,REAL Corning -> generic_rgb,73,0,0,1,1
+0,0,svct_tok,REAL Corning -> generic_rgb,74,0,2,1,1
+0,0,svct_tok,REAL Corning -> generic_rgb,75,0,2,1,1
+0,0,svct_tok,REAL Corning -> generic_rgb,76,0,0,1,1
+0,0,svct_tok,REAL Corning -> generic_rgb,83,1,1,2,1
+0,0,svct_tok,REAL Corning -> generic_rgb,84,1,1,2,1
+0,0,svct_tok,REAL Corning -> generic_rgb,88,1,1,0,1
+0,0,svct_tok,REAL Corning -> generic_rgb,93,1,1,0,1
+0,0,svct_tok,REAL Corning -> generic_rgb,94,1,1,1,1
+0,0,svct_tok,REAL Corning -> generic_rgb,100,1,1,0,1
+0,0,svct_tok,REAL Corning -> generic_rgb,102,1,1,1,1
+0,0,svct_tok,REAL Corning -> generic_rgb,106,1,1,2,1
+0,0,svct_tok,REAL Corning -> generic_rgb,109,1,1,1,1
+0,0,svct_tok,REAL Corning -> generic_rgb,112,1,1,0,1
+0,0,svct_tok,REAL Corning -> generic_rgb,122,1,1,2,1
+0,0,svct_tok,REAL Corning -> generic_rgb,123,1,1,2,1
+0,0,svct_tok,REAL Corning -> generic_rgb,125,1,1,0,1
+0,0,svct_tok,REAL Corning -> generic_rgb,144,1,1,0,2
+0,0,svct_tok,REAL Corning -> generic_rgb,148,1,1,1,1
+0,0,svct_tok,REAL Corning -> generic_rgb,158,1,1,2,1
+0,0,svct_tok,REAL Corning -> generic_rgb,160,2,2,0,0
+0,0,svct_tok,REAL Corning -> generic_rgb,161,2,2,0,1
+0,0,svct_tok,REAL Corning -> generic_rgb,182,2,2,1,1
+0,0,svct_tok,REAL Corning -> generic_rgb,183,2,2,1,1
+0,0,svct_tok,REAL Corning -> generic_rgb,194,2,2,1,1
+0,0,svct_tok,REAL Corning -> generic_rgb,195,2,2,1,0
+0,0,svct_tok,REAL Corning -> generic_rgb,198,2,2,1,1
+0,0,svct_tok,REAL Corning -> generic_rgb,199,2,2,1,1
+0,0,svct_tok,REAL Corning -> generic_rgb,204,2,2,1,1
+0,0,svct_tok,REAL Corning -> generic_rgb,205,2,2,1,0
+0,0,svct_tok,REAL Corning -> generic_rgb,216,2,2,1,1
+0,0,svct_tok,REAL Corning -> generic_rgb,217,2,2,1,1
+0,0,corning_oracle,REAL Corning (full),1,0,0,2,1
+0,0,corning_oracle,REAL Corning (full),13,0,0,2,2
+0,0,corning_oracle,REAL Corning (full),17,0,0,2,1
+0,0,corning_oracle,REAL Corning (full),33,0,0,0,1
+0,0,corning_oracle,REAL Corning (full),34,0,0,0,1
+0,0,corning_oracle,REAL Corning (full),36,0,0,2,1
+0,0,corning_oracle,REAL Corning (full),38,0,0,1,1
+0,0,corning_oracle,REAL Corning (full),40,0,0,1,1
+0,0,corning_oracle,REAL Corning (full),46,0,0,1,1
+0,0,corning_oracle,REAL Corning (full),52,0,0,1,1
+0,0,corning_oracle,REAL Corning (full),60,0,0,1,1
+0,0,corning_oracle,REAL Corning (full),61,0,0,1,2
+0,0,corning_oracle,REAL Corning (full),73,0,0,1,1
+0,0,corning_oracle,REAL Corning (full),74,0,0,1,1
+0,0,corning_oracle,REAL Corning (full),75,0,0,1,0
+0,0,corning_oracle,REAL Corning (full),76,0,0,1,0
+0,0,corning_oracle,REAL Corning (full),83,1,1,2,1
+0,0,corning_oracle,REAL Corning (full),84,1,1,2,1
+0,0,corning_oracle,REAL Corning (full),88,1,1,0,1
+0,0,corning_oracle,REAL Corning (full),93,1,1,0,2
+0,0,corning_oracle,REAL Corning (full),94,1,1,1,2
+0,0,corning_oracle,REAL Corning (full),100,1,1,0,1
+0,0,corning_oracle,REAL Corning (full),102,1,1,1,1
+0,0,corning_oracle,REAL Corning (full),106,1,1,2,1
+0,0,corning_oracle,REAL Corning (full),109,1,1,1,2
+0,0,corning_oracle,REAL Corning (full),112,1,1,0,1
+0,0,corning_oracle,REAL Corning (full),122,1,1,2,1
+0,0,corning_oracle,REAL Corning (full),123,1,1,2,2
+0,0,corning_oracle,REAL Corning (full),125,1,1,0,1
+0,0,corning_oracle,REAL Corning (full),144,1,1,0,2
+0,0,corning_oracle,REAL Corning (full),148,1,1,1,1
+0,0,corning_oracle,REAL Corning (full),158,1,1,2,2
+0,0,corning_oracle,REAL Corning (full),160,2,2,0,2
+0,0,corning_oracle,REAL Corning (full),161,2,2,0,0
+0,0,corning_oracle,REAL Corning (full),182,2,2,1,1
+0,0,corning_oracle,REAL Corning (full),183,2,2,1,1
+0,0,corning_oracle,REAL Corning (full),194,2,2,1,1
+0,0,corning_oracle,REAL Corning (full),195,2,2,1,1
+0,0,corning_oracle,REAL Corning (full),198,2,2,1,1
+0,0,corning_oracle,REAL Corning (full),199,2,2,1,1
+0,0,corning_oracle,REAL Corning (full),204,2,2,1,1
+0,0,corning_oracle,REAL Corning (full),205,2,2,1,1
+0,0,corning_oracle,REAL Corning (full),216,2,2,1,1
+0,0,corning_oracle,REAL Corning (full),217,2,2,1,1
+0,1,full,FX10 (same camera),2,0,0,1,1
+0,1,full,FX10 (same camera),4,0,0,1,1
+0,1,full,FX10 (same camera),11,0,0,1,2
+0,1,full,FX10 (same camera),12,0,0,1,1
+0,1,full,FX10 (same camera),14,0,0,1,2
+0,1,full,FX10 (same camera),15,0,0,1,1
+0,1,full,FX10 (same camera),19,0,0,2,2
+0,1,full,FX10 (same camera),21,0,0,1,2
+0,1,full,FX10 (same camera),25,0,0,2,2
+0,1,full,FX10 (same camera),26,0,0,0,1
+0,1,full,FX10 (same camera),30,0,0,1,1
+0,1,full,FX10 (same camera),41,0,0,1,1
+0,1,full,FX10 (same camera),42,0,0,1,1
+0,1,full,FX10 (same camera),43,0,0,1,1
+0,1,full,FX10 (same camera),54,0,0,0,1
+0,1,full,FX10 (same camera),55,0,0,2,2
+0,1,full,FX10 (same camera),65,0,0,1,1
+0,1,full,FX10 (same camera),66,0,0,1,1
+0,1,full,FX10 (same camera),68,0,0,2,2
+0,1,full,FX10 (same camera),71,0,0,2,2
+0,1,full,FX10 (same camera),72,0,0,2,2
+0,1,full,FX10 (same camera),78,0,0,1,1
+0,1,full,FX10 (same camera),85,1,1,1,1
+0,1,full,FX10 (same camera),90,1,1,2,2
+0,1,full,FX10 (same camera),91,1,1,2,2
+0,1,full,FX10 (same camera),99,1,1,0,1
+0,1,full,FX10 (same camera),108,1,1,1,0
+0,1,full,FX10 (same camera),129,1,1,0,0
+0,1,full,FX10 (same camera),133,1,1,1,1
+0,1,full,FX10 (same camera),134,1,1,1,1
+0,1,full,FX10 (same camera),150,1,1,0,0
+0,1,full,FX10 (same camera),151,1,1,0,0
+0,1,full,FX10 (same camera),154,1,1,2,0
+0,1,full,FX10 (same camera),155,1,1,2,2
+0,1,full,FX10 (same camera),165,2,2,1,1
+0,1,full,FX10 (same camera),166,2,2,1,1
+0,1,full,FX10 (same camera),169,2,2,1,1
+0,1,full,FX10 (same camera),170,2,2,1,1
+0,1,full,FX10 (same camera),173,2,2,1,1
+0,1,full,FX10 (same camera),178,2,2,0,1
+0,1,full,FX10 (same camera),184,2,2,0,1
+0,1,full,FX10 (same camera),187,2,2,1,1
+0,1,full,FX10 (same camera),190,2,2,1,1
+0,1,full,FX10 (same camera),210,2,2,1,1
+0,1,full,REAL Corning (full),2,0,0,1,1
+0,1,full,REAL Corning (full),4,0,0,1,2
+0,1,full,REAL Corning (full),11,0,0,1,1
+0,1,full,REAL Corning (full),12,0,2,1,1
+0,1,full,REAL Corning (full),14,0,0,1,1
+0,1,full,REAL Corning (full),15,0,0,1,1
+0,1,full,REAL Corning (full),19,0,0,2,2
+0,1,full,REAL Corning (full),21,0,0,1,2
+0,1,full,REAL Corning (full),25,0,0,2,1
+0,1,full,REAL Corning (full),26,0,0,0,1
+0,1,full,REAL Corning (full),30,0,0,1,2
+0,1,full,REAL Corning (full),41,0,0,1,2
+0,1,full,REAL Corning (full),42,0,0,1,1
+0,1,full,REAL Corning (full),43,0,0,1,1
+0,1,full,REAL Corning (full),54,0,0,0,1
+0,1,full,REAL Corning (full),55,0,0,2,1
+0,1,full,REAL Corning (full),65,0,2,1,1
+0,1,full,REAL Corning (full),66,0,2,1,1
+0,1,full,REAL Corning (full),68,0,0,2,2
+0,1,full,REAL Corning (full),71,0,0,2,1
+0,1,full,REAL Corning (full),72,0,0,2,1
+0,1,full,REAL Corning (full),78,0,0,1,1
+0,1,full,REAL Corning (full),85,1,1,1,1
+0,1,full,REAL Corning (full),90,1,1,2,1
+0,1,full,REAL Corning (full),91,1,2,2,1
+0,1,full,REAL Corning (full),99,1,1,0,1
+0,1,full,REAL Corning (full),108,1,1,1,1
+0,1,full,REAL Corning (full),129,1,1,0,1
+0,1,full,REAL Corning (full),133,1,1,1,1
+0,1,full,REAL Corning (full),134,1,1,1,1
+0,1,full,REAL Corning (full),150,1,1,0,1
+0,1,full,REAL Corning (full),151,1,2,0,1
+0,1,full,REAL Corning (full),154,1,1,2,1
+0,1,full,REAL Corning (full),155,1,1,2,1
+0,1,full,REAL Corning (full),165,2,2,1,1
+0,1,full,REAL Corning (full),166,2,2,1,1
+0,1,full,REAL Corning (full),169,2,2,1,1
+0,1,full,REAL Corning (full),170,2,2,1,1
+0,1,full,REAL Corning (full),173,2,2,1,1
+0,1,full,REAL Corning (full),178,2,2,0,1
+0,1,full,REAL Corning (full),184,2,2,0,1
+0,1,full,REAL Corning (full),187,2,2,1,1
+0,1,full,REAL Corning (full),190,2,2,1,1
+0,1,full,REAL Corning (full),210,2,2,1,1
+0,1,full,REAL Corning -> generic_rgb,2,0,0,1,1
+0,1,full,REAL Corning -> generic_rgb,4,0,0,1,2
+0,1,full,REAL Corning -> generic_rgb,11,0,0,1,1
+0,1,full,REAL Corning -> generic_rgb,12,0,2,1,1
+0,1,full,REAL Corning -> generic_rgb,14,0,0,1,1
+0,1,full,REAL Corning -> generic_rgb,15,0,2,1,1
+0,1,full,REAL Corning -> generic_rgb,19,0,0,2,2
+0,1,full,REAL Corning -> generic_rgb,21,0,0,1,2
+0,1,full,REAL Corning -> generic_rgb,25,0,0,2,1
+0,1,full,REAL Corning -> generic_rgb,26,0,0,0,1
+0,1,full,REAL Corning -> generic_rgb,30,0,0,1,1
+0,1,full,REAL Corning -> generic_rgb,41,0,0,1,1
+0,1,full,REAL Corning -> generic_rgb,42,0,0,1,1
+0,1,full,REAL Corning -> generic_rgb,43,0,0,1,1
+0,1,full,REAL Corning -> generic_rgb,54,0,0,0,1
+0,1,full,REAL Corning -> generic_rgb,55,0,0,2,1
+0,1,full,REAL Corning -> generic_rgb,65,0,2,1,1
+0,1,full,REAL Corning -> generic_rgb,66,0,2,1,1
+0,1,full,REAL Corning -> generic_rgb,68,0,0,2,2
+0,1,full,REAL Corning -> generic_rgb,71,0,0,2,1
+0,1,full,REAL Corning -> generic_rgb,72,0,0,2,1
+0,1,full,REAL Corning -> generic_rgb,78,0,2,1,1
+0,1,full,REAL Corning -> generic_rgb,85,1,0,1,2
+0,1,full,REAL Corning -> generic_rgb,90,1,2,2,1
+0,1,full,REAL Corning -> generic_rgb,91,1,2,2,1
+0,1,full,REAL Corning -> generic_rgb,99,1,2,0,2
+0,1,full,REAL Corning -> generic_rgb,108,1,0,1,2
+0,1,full,REAL Corning -> generic_rgb,129,1,0,0,2
+0,1,full,REAL Corning -> generic_rgb,133,1,2,1,1
+0,1,full,REAL Corning -> generic_rgb,134,1,2,1,1
+0,1,full,REAL Corning -> generic_rgb,150,1,2,0,1
+0,1,full,REAL Corning -> generic_rgb,151,1,2,0,1
+0,1,full,REAL Corning -> generic_rgb,154,1,0,2,2
+0,1,full,REAL Corning -> generic_rgb,155,1,2,2,1
+0,1,full,REAL Corning -> generic_rgb,165,2,2,1,1
+0,1,full,REAL Corning -> generic_rgb,166,2,2,1,1
+0,1,full,REAL Corning -> generic_rgb,169,2,2,1,1
+0,1,full,REAL Corning -> generic_rgb,170,2,2,1,1
+0,1,full,REAL Corning -> generic_rgb,173,2,2,1,1
+0,1,full,REAL Corning -> generic_rgb,178,2,2,0,1
+0,1,full,REAL Corning -> generic_rgb,184,2,2,0,1
+0,1,full,REAL Corning -> generic_rgb,187,2,2,1,1
+0,1,full,REAL Corning -> generic_rgb,190,2,2,1,1
+0,1,full,REAL Corning -> generic_rgb,210,2,2,1,1
+0,1,svct,FX10 (same camera),2,0,0,1,1
+0,1,svct,FX10 (same camera),4,0,0,1,1
+0,1,svct,FX10 (same camera),11,0,0,1,1
+0,1,svct,FX10 (same camera),12,0,0,1,1
+0,1,svct,FX10 (same camera),14,0,0,1,1
+0,1,svct,FX10 (same camera),15,0,0,1,1
+0,1,svct,FX10 (same camera),19,0,0,2,1
+0,1,svct,FX10 (same camera),21,0,0,1,1
+0,1,svct,FX10 (same camera),25,0,0,2,1
+0,1,svct,FX10 (same camera),26,0,0,0,1
+0,1,svct,FX10 (same camera),30,0,0,1,1
+0,1,svct,FX10 (same camera),41,0,0,1,1
+0,1,svct,FX10 (same camera),42,0,0,1,1
+0,1,svct,FX10 (same camera),43,0,0,1,1
+0,1,svct,FX10 (same camera),54,0,0,0,1
+0,1,svct,FX10 (same camera),55,0,0,2,2
+0,1,svct,FX10 (same camera),65,0,0,1,1
+0,1,svct,FX10 (same camera),66,0,0,1,1
+0,1,svct,FX10 (same camera),68,0,0,2,1
+0,1,svct,FX10 (same camera),71,0,0,2,1
+0,1,svct,FX10 (same camera),72,0,0,2,2
+0,1,svct,FX10 (same camera),78,0,0,1,1
+0,1,svct,FX10 (same camera),85,1,1,1,1
+0,1,svct,FX10 (same camera),90,1,1,2,1
+0,1,svct,FX10 (same camera),91,1,1,2,1
+0,1,svct,FX10 (same camera),99,1,1,0,1
+0,1,svct,FX10 (same camera),108,1,1,1,1
+0,1,svct,FX10 (same camera),129,1,1,0,1
+0,1,svct,FX10 (same camera),133,1,1,1,1
+0,1,svct,FX10 (same camera),134,1,1,1,1
+0,1,svct,FX10 (same camera),150,1,1,0,1
+0,1,svct,FX10 (same camera),151,1,1,0,1
+0,1,svct,FX10 (same camera),154,1,1,2,1
+0,1,svct,FX10 (same camera),155,1,1,2,0
+0,1,svct,FX10 (same camera),165,2,2,1,1
+0,1,svct,FX10 (same camera),166,2,2,1,1
+0,1,svct,FX10 (same camera),169,2,2,1,1
+0,1,svct,FX10 (same camera),170,2,2,1,1
+0,1,svct,FX10 (same camera),173,2,2,1,1
+0,1,svct,FX10 (same camera),178,2,2,0,1
+0,1,svct,FX10 (same camera),184,2,2,0,1
+0,1,svct,FX10 (same camera),187,2,2,1,1
+0,1,svct,FX10 (same camera),190,2,2,1,1
+0,1,svct,FX10 (same camera),210,2,2,1,1
+0,1,svct,REAL Corning (full),2,0,0,1,1
+0,1,svct,REAL Corning (full),4,0,0,1,1
+0,1,svct,REAL Corning (full),11,0,0,1,1
+0,1,svct,REAL Corning (full),12,0,0,1,1
+0,1,svct,REAL Corning (full),14,0,0,1,1
+0,1,svct,REAL Corning (full),15,0,0,1,1
+0,1,svct,REAL Corning (full),19,0,0,2,1
+0,1,svct,REAL Corning (full),21,0,0,1,1
+0,1,svct,REAL Corning (full),25,0,0,2,1
+0,1,svct,REAL Corning (full),26,0,0,0,1
+0,1,svct,REAL Corning (full),30,0,0,1,1
+0,1,svct,REAL Corning (full),41,0,0,1,1
+0,1,svct,REAL Corning (full),42,0,0,1,1
+0,1,svct,REAL Corning (full),43,0,0,1,1
+0,1,svct,REAL Corning (full),54,0,0,0,1
+0,1,svct,REAL Corning (full),55,0,0,2,1
+0,1,svct,REAL Corning (full),65,0,0,1,1
+0,1,svct,REAL Corning (full),66,0,0,1,1
+0,1,svct,REAL Corning (full),68,0,0,2,1
+0,1,svct,REAL Corning (full),71,0,0,2,1
+0,1,svct,REAL Corning (full),72,0,0,2,1
+0,1,svct,REAL Corning (full),78,0,0,1,1
+0,1,svct,REAL Corning (full),85,1,1,1,1
+0,1,svct,REAL Corning (full),90,1,1,2,1
+0,1,svct,REAL Corning (full),91,1,1,2,1
+0,1,svct,REAL Corning (full),99,1,1,0,1
+0,1,svct,REAL Corning (full),108,1,1,1,1
+0,1,svct,REAL Corning (full),129,1,1,0,1
+0,1,svct,REAL Corning (full),133,1,1,1,1
+0,1,svct,REAL Corning (full),134,1,1,1,1
+0,1,svct,REAL Corning (full),150,1,1,0,1
+0,1,svct,REAL Corning (full),151,1,1,0,1
+0,1,svct,REAL Corning (full),154,1,1,2,1
+0,1,svct,REAL Corning (full),155,1,1,2,1
+0,1,svct,REAL Corning (full),165,2,2,1,1
+0,1,svct,REAL Corning (full),166,2,2,1,1
+0,1,svct,REAL Corning (full),169,2,2,1,1
+0,1,svct,REAL Corning (full),170,2,2,1,1
+0,1,svct,REAL Corning (full),173,2,2,1,1
+0,1,svct,REAL Corning (full),178,2,2,0,1
+0,1,svct,REAL Corning (full),184,2,2,0,1
+0,1,svct,REAL Corning (full),187,2,2,1,1
+0,1,svct,REAL Corning (full),190,2,2,1,1
+0,1,svct,REAL Corning (full),210,2,2,1,1
+0,1,svct,REAL Corning -> generic_rgb,2,0,0,1,1
+0,1,svct,REAL Corning -> generic_rgb,4,0,0,1,1
+0,1,svct,REAL Corning -> generic_rgb,11,0,1,1,1
+0,1,svct,REAL Corning -> generic_rgb,12,0,0,1,1
+0,1,svct,REAL Corning -> generic_rgb,14,0,0,1,1
+0,1,svct,REAL Corning -> generic_rgb,15,0,0,1,1
+0,1,svct,REAL Corning -> generic_rgb,19,0,1,2,1
+0,1,svct,REAL Corning -> generic_rgb,21,0,0,1,1
+0,1,svct,REAL Corning -> generic_rgb,25,0,1,2,1
+0,1,svct,REAL Corning -> generic_rgb,26,0,0,0,1
+0,1,svct,REAL Corning -> generic_rgb,30,0,0,1,1
+0,1,svct,REAL Corning -> generic_rgb,41,0,0,1,1
+0,1,svct,REAL Corning -> generic_rgb,42,0,0,1,1
+0,1,svct,REAL Corning -> generic_rgb,43,0,0,1,1
+0,1,svct,REAL Corning -> generic_rgb,54,0,0,0,1
+0,1,svct,REAL Corning -> generic_rgb,55,0,0,2,1
+0,1,svct,REAL Corning -> generic_rgb,65,0,0,1,1
+0,1,svct,REAL Corning -> generic_rgb,66,0,2,1,1
+0,1,svct,REAL Corning -> generic_rgb,68,0,1,2,1
+0,1,svct,REAL Corning -> generic_rgb,71,0,0,2,1
+0,1,svct,REAL Corning -> generic_rgb,72,0,0,2,1
+0,1,svct,REAL Corning -> generic_rgb,78,0,0,1,1
+0,1,svct,REAL Corning -> generic_rgb,85,1,1,1,1
+0,1,svct,REAL Corning -> generic_rgb,90,1,1,2,1
+0,1,svct,REAL Corning -> generic_rgb,91,1,1,2,1
+0,1,svct,REAL Corning -> generic_rgb,99,1,1,0,1
+0,1,svct,REAL Corning -> generic_rgb,108,1,1,1,1
+0,1,svct,REAL Corning -> generic_rgb,129,1,1,0,1
+0,1,svct,REAL Corning -> generic_rgb,133,1,1,1,1
+0,1,svct,REAL Corning -> generic_rgb,134,1,1,1,1
+0,1,svct,REAL Corning -> generic_rgb,150,1,1,0,1
+0,1,svct,REAL Corning -> generic_rgb,151,1,1,0,1
+0,1,svct,REAL Corning -> generic_rgb,154,1,1,2,1
+0,1,svct,REAL Corning -> generic_rgb,155,1,1,2,1
+0,1,svct,REAL Corning -> generic_rgb,165,2,2,1,1
+0,1,svct,REAL Corning -> generic_rgb,166,2,2,1,1
+0,1,svct,REAL Corning -> generic_rgb,169,2,2,1,1
+0,1,svct,REAL Corning -> generic_rgb,170,2,2,1,1
+0,1,svct,REAL Corning -> generic_rgb,173,2,1,1,1
+0,1,svct,REAL Corning -> generic_rgb,178,2,1,0,1
+0,1,svct,REAL Corning -> generic_rgb,184,2,1,0,1
+0,1,svct,REAL Corning -> generic_rgb,187,2,2,1,1
+0,1,svct,REAL Corning -> generic_rgb,190,2,2,1,1
+0,1,svct,REAL Corning -> generic_rgb,210,2,2,1,1
+0,1,svct_tok,FX10 (same camera),2,0,0,1,1
+0,1,svct_tok,FX10 (same camera),4,0,0,1,1
+0,1,svct_tok,FX10 (same camera),11,0,0,1,1
+0,1,svct_tok,FX10 (same camera),12,0,0,1,1
+0,1,svct_tok,FX10 (same camera),14,0,0,1,1
+0,1,svct_tok,FX10 (same camera),15,0,0,1,1
+0,1,svct_tok,FX10 (same camera),19,0,0,2,2
+0,1,svct_tok,FX10 (same camera),21,0,0,1,1
+0,1,svct_tok,FX10 (same camera),25,0,0,2,2
+0,1,svct_tok,FX10 (same camera),26,0,0,0,1
+0,1,svct_tok,FX10 (same camera),30,0,0,1,1
+0,1,svct_tok,FX10 (same camera),41,0,0,1,1
+0,1,svct_tok,FX10 (same camera),42,0,0,1,1
+0,1,svct_tok,FX10 (same camera),43,0,0,1,1
+0,1,svct_tok,FX10 (same camera),54,0,0,0,1
+0,1,svct_tok,FX10 (same camera),55,0,0,2,2
+0,1,svct_tok,FX10 (same camera),65,0,0,1,1
+0,1,svct_tok,FX10 (same camera),66,0,0,1,1
+0,1,svct_tok,FX10 (same camera),68,0,0,2,2
+0,1,svct_tok,FX10 (same camera),71,0,0,2,2
+0,1,svct_tok,FX10 (same camera),72,0,0,2,2
+0,1,svct_tok,FX10 (same camera),78,0,0,1,1
+0,1,svct_tok,FX10 (same camera),85,1,1,1,0
+0,1,svct_tok,FX10 (same camera),90,1,1,2,1
+0,1,svct_tok,FX10 (same camera),91,1,1,2,1
+0,1,svct_tok,FX10 (same camera),99,1,1,0,1
+0,1,svct_tok,FX10 (same camera),108,1,1,1,1
+0,1,svct_tok,FX10 (same camera),129,1,1,0,1
+0,1,svct_tok,FX10 (same camera),133,1,1,1,1
+0,1,svct_tok,FX10 (same camera),134,1,1,1,0
+0,1,svct_tok,FX10 (same camera),150,1,1,0,1
+0,1,svct_tok,FX10 (same camera),151,1,1,0,0
+0,1,svct_tok,FX10 (same camera),154,1,1,2,0
+0,1,svct_tok,FX10 (same camera),155,1,1,2,0
+0,1,svct_tok,FX10 (same camera),165,2,2,1,1
+0,1,svct_tok,FX10 (same camera),166,2,2,1,1
+0,1,svct_tok,FX10 (same camera),169,2,2,1,1
+0,1,svct_tok,FX10 (same camera),170,2,2,1,1
+0,1,svct_tok,FX10 (same camera),173,2,2,1,1
+0,1,svct_tok,FX10 (same camera),178,2,2,0,1
+0,1,svct_tok,FX10 (same camera),184,2,2,0,1
+0,1,svct_tok,FX10 (same camera),187,2,2,1,1
+0,1,svct_tok,FX10 (same camera),190,2,2,1,1
+0,1,svct_tok,FX10 (same camera),210,2,2,1,1
+0,1,svct_tok,REAL Corning (full),2,0,0,1,1
+0,1,svct_tok,REAL Corning (full),4,0,0,1,1
+0,1,svct_tok,REAL Corning (full),11,0,0,1,1
+0,1,svct_tok,REAL Corning (full),12,0,0,1,1
+0,1,svct_tok,REAL Corning (full),14,0,0,1,1
+0,1,svct_tok,REAL Corning (full),15,0,0,1,1
+0,1,svct_tok,REAL Corning (full),19,0,0,2,2
+0,1,svct_tok,REAL Corning (full),21,0,0,1,1
+0,1,svct_tok,REAL Corning (full),25,0,0,2,2
+0,1,svct_tok,REAL Corning (full),26,0,0,0,1
+0,1,svct_tok,REAL Corning (full),30,0,0,1,1
+0,1,svct_tok,REAL Corning (full),41,0,0,1,1
+0,1,svct_tok,REAL Corning (full),42,0,0,1,1
+0,1,svct_tok,REAL Corning (full),43,0,0,1,1
+0,1,svct_tok,REAL Corning (full),54,0,0,0,1
+0,1,svct_tok,REAL Corning (full),55,0,0,2,2
+0,1,svct_tok,REAL Corning (full),65,0,0,1,1
+0,1,svct_tok,REAL Corning (full),66,0,0,1,1
+0,1,svct_tok,REAL Corning (full),68,0,0,2,2
+0,1,svct_tok,REAL Corning (full),71,0,0,2,2
+0,1,svct_tok,REAL Corning (full),72,0,0,2,2
+0,1,svct_tok,REAL Corning (full),78,0,0,1,1
+0,1,svct_tok,REAL Corning (full),85,1,1,1,1
+0,1,svct_tok,REAL Corning (full),90,1,1,2,1
+0,1,svct_tok,REAL Corning (full),91,1,1,2,1
+0,1,svct_tok,REAL Corning (full),99,1,1,0,1
+0,1,svct_tok,REAL Corning (full),108,1,1,1,1
+0,1,svct_tok,REAL Corning (full),129,1,1,0,1
+0,1,svct_tok,REAL Corning (full),133,1,1,1,1
+0,1,svct_tok,REAL Corning (full),134,1,1,1,1
+0,1,svct_tok,REAL Corning (full),150,1,1,0,1
+0,1,svct_tok,REAL Corning (full),151,1,1,0,1
+0,1,svct_tok,REAL Corning (full),154,1,1,2,1
+0,1,svct_tok,REAL Corning (full),155,1,1,2,1
+0,1,svct_tok,REAL Corning (full),165,2,2,1,1
+0,1,svct_tok,REAL Corning (full),166,2,2,1,1
+0,1,svct_tok,REAL Corning (full),169,2,2,1,1
+0,1,svct_tok,REAL Corning (full),170,2,2,1,1
+0,1,svct_tok,REAL Corning (full),173,2,2,1,1
+0,1,svct_tok,REAL Corning (full),178,2,2,0,1
+0,1,svct_tok,REAL Corning (full),184,2,2,0,1
+0,1,svct_tok,REAL Corning (full),187,2,2,1,1
+0,1,svct_tok,REAL Corning (full),190,2,2,1,1
+0,1,svct_tok,REAL Corning (full),210,2,2,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,2,0,0,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,4,0,0,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,11,0,0,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,12,0,0,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,14,0,0,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,15,0,0,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,19,0,0,2,1
+0,1,svct_tok,REAL Corning -> generic_rgb,21,0,0,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,25,0,1,2,1
+0,1,svct_tok,REAL Corning -> generic_rgb,26,0,0,0,1
+0,1,svct_tok,REAL Corning -> generic_rgb,30,0,0,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,41,0,0,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,42,0,0,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,43,0,0,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,54,0,0,0,1
+0,1,svct_tok,REAL Corning -> generic_rgb,55,0,0,2,1
+0,1,svct_tok,REAL Corning -> generic_rgb,65,0,0,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,66,0,2,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,68,0,0,2,1
+0,1,svct_tok,REAL Corning -> generic_rgb,71,0,0,2,1
+0,1,svct_tok,REAL Corning -> generic_rgb,72,0,0,2,1
+0,1,svct_tok,REAL Corning -> generic_rgb,78,0,0,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,85,1,1,1,0
+0,1,svct_tok,REAL Corning -> generic_rgb,90,1,1,2,1
+0,1,svct_tok,REAL Corning -> generic_rgb,91,1,1,2,1
+0,1,svct_tok,REAL Corning -> generic_rgb,99,1,1,0,1
+0,1,svct_tok,REAL Corning -> generic_rgb,108,1,1,1,0
+0,1,svct_tok,REAL Corning -> generic_rgb,129,1,1,0,0
+0,1,svct_tok,REAL Corning -> generic_rgb,133,1,1,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,134,1,1,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,150,1,1,0,1
+0,1,svct_tok,REAL Corning -> generic_rgb,151,1,1,0,1
+0,1,svct_tok,REAL Corning -> generic_rgb,154,1,1,2,0
+0,1,svct_tok,REAL Corning -> generic_rgb,155,1,1,2,1
+0,1,svct_tok,REAL Corning -> generic_rgb,165,2,2,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,166,2,2,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,169,2,2,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,170,2,2,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,173,2,1,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,178,2,1,0,1
+0,1,svct_tok,REAL Corning -> generic_rgb,184,2,1,0,1
+0,1,svct_tok,REAL Corning -> generic_rgb,187,2,2,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,190,2,2,1,1
+0,1,svct_tok,REAL Corning -> generic_rgb,210,2,2,1,1
+0,1,corning_oracle,REAL Corning (full),2,0,0,1,1
+0,1,corning_oracle,REAL Corning (full),4,0,0,1,1
+0,1,corning_oracle,REAL Corning (full),11,0,0,1,2
+0,1,corning_oracle,REAL Corning (full),12,0,0,1,1
+0,1,corning_oracle,REAL Corning (full),14,0,0,1,1
+0,1,corning_oracle,REAL Corning (full),15,0,0,1,1
+0,1,corning_oracle,REAL Corning (full),19,0,0,2,2
+0,1,corning_oracle,REAL Corning (full),21,0,0,1,2
+0,1,corning_oracle,REAL Corning (full),25,0,0,2,2
+0,1,corning_oracle,REAL Corning (full),26,0,0,0,1
+0,1,corning_oracle,REAL Corning (full),30,0,0,1,1
+0,1,corning_oracle,REAL Corning (full),41,0,0,1,1
+0,1,corning_oracle,REAL Corning (full),42,0,0,1,1
+0,1,corning_oracle,REAL Corning (full),43,0,0,1,1
+0,1,corning_oracle,REAL Corning (full),54,0,0,0,0
+0,1,corning_oracle,REAL Corning (full),55,0,0,2,2
+0,1,corning_oracle,REAL Corning (full),65,0,0,1,2
+0,1,corning_oracle,REAL Corning (full),66,0,0,1,1
+0,1,corning_oracle,REAL Corning (full),68,0,0,2,2
+0,1,corning_oracle,REAL Corning (full),71,0,0,2,2
+0,1,corning_oracle,REAL Corning (full),72,0,0,2,2
+0,1,corning_oracle,REAL Corning (full),78,0,0,1,1
+0,1,corning_oracle,REAL Corning (full),85,1,1,1,0
+0,1,corning_oracle,REAL Corning (full),90,1,1,2,2
+0,1,corning_oracle,REAL Corning (full),91,1,1,2,2
+0,1,corning_oracle,REAL Corning (full),99,1,1,0,1
+0,1,corning_oracle,REAL Corning (full),108,1,1,1,0
+0,1,corning_oracle,REAL Corning (full),129,1,1,0,0
+0,1,corning_oracle,REAL Corning (full),133,1,1,1,1
+0,1,corning_oracle,REAL Corning (full),134,1,1,1,1
+0,1,corning_oracle,REAL Corning (full),150,1,1,0,1
+0,1,corning_oracle,REAL Corning (full),151,1,1,0,0
+0,1,corning_oracle,REAL Corning (full),154,1,1,2,1
+0,1,corning_oracle,REAL Corning (full),155,1,1,2,0
+0,1,corning_oracle,REAL Corning (full),165,2,2,1,1
+0,1,corning_oracle,REAL Corning (full),166,2,2,1,1
+0,1,corning_oracle,REAL Corning (full),169,2,2,1,1
+0,1,corning_oracle,REAL Corning (full),170,2,2,1,1
+0,1,corning_oracle,REAL Corning (full),173,2,2,1,1
+0,1,corning_oracle,REAL Corning (full),178,2,2,0,1
+0,1,corning_oracle,REAL Corning (full),184,2,2,0,1
+0,1,corning_oracle,REAL Corning (full),187,2,2,1,1
+0,1,corning_oracle,REAL Corning (full),190,2,2,1,1
+0,1,corning_oracle,REAL Corning (full),210,2,2,1,1
+0,2,full,FX10 (same camera),5,0,0,1,1
+0,2,full,FX10 (same camera),7,0,0,1,1
+0,2,full,FX10 (same camera),10,0,0,1,1
+0,2,full,FX10 (same camera),16,0,0,1,1
+0,2,full,FX10 (same camera),24,0,0,0,0
+0,2,full,FX10 (same camera),28,0,0,2,2
+0,2,full,FX10 (same camera),29,0,0,0,0
+0,2,full,FX10 (same camera),44,0,2,1,1
+0,2,full,FX10 (same camera),45,0,2,1,1
+0,2,full,FX10 (same camera),53,0,0,1,1
+0,2,full,FX10 (same camera),58,0,0,2,2
+0,2,full,FX10 (same camera),62,0,0,1,1
+0,2,full,FX10 (same camera),63,0,0,1,1
+0,2,full,FX10 (same camera),64,0,2,1,1
+0,2,full,FX10 (same camera),69,0,0,1,1
+0,2,full,FX10 (same camera),70,0,0,1,0
+0,2,full,FX10 (same camera),81,1,1,1,1
+0,2,full,FX10 (same camera),86,1,1,1,0
+0,2,full,FX10 (same camera),101,1,1,2,0
+0,2,full,FX10 (same camera),103,1,1,2,0
+0,2,full,FX10 (same camera),104,1,1,2,0
+0,2,full,FX10 (same camera),110,1,1,0,2
+0,2,full,FX10 (same camera),111,1,1,0,0
+0,2,full,FX10 (same camera),117,1,1,1,2
+0,2,full,FX10 (same camera),118,1,1,1,0
+0,2,full,FX10 (same camera),131,1,1,1,2
+0,2,full,FX10 (same camera),132,1,1,1,2
+0,2,full,FX10 (same camera),137,1,1,1,1
+0,2,full,FX10 (same camera),143,1,1,1,2
+0,2,full,FX10 (same camera),145,1,1,1,1
+0,2,full,FX10 (same camera),149,1,1,1,1
+0,2,full,FX10 (same camera),159,1,1,2,2
+0,2,full,FX10 (same camera),175,2,2,0,0
+0,2,full,FX10 (same camera),180,2,2,2,1
+0,2,full,FX10 (same camera),185,2,2,0,0
+0,2,full,FX10 (same camera),191,2,2,1,1
+0,2,full,FX10 (same camera),192,2,2,1,1
+0,2,full,FX10 (same camera),196,2,2,2,1
+0,2,full,FX10 (same camera),208,2,2,2,2
+0,2,full,FX10 (same camera),211,2,2,0,0
+0,2,full,FX10 (same camera),213,2,2,0,0
+0,2,full,FX10 (same camera),214,2,2,1,1
+0,2,full,FX10 (same camera),215,2,2,1,1
+0,2,full,FX10 (same camera),219,2,2,2,1
+0,2,full,REAL Corning (full),5,0,0,1,1
+0,2,full,REAL Corning (full),7,0,0,1,1
+0,2,full,REAL Corning (full),10,0,0,1,1
+0,2,full,REAL Corning (full),16,0,0,1,1
+0,2,full,REAL Corning (full),24,0,0,0,1
+0,2,full,REAL Corning (full),28,0,0,2,2
+0,2,full,REAL Corning (full),29,0,2,0,1
+0,2,full,REAL Corning (full),44,0,2,1,1
+0,2,full,REAL Corning (full),45,0,2,1,1
+0,2,full,REAL Corning (full),53,0,2,1,1
+0,2,full,REAL Corning (full),58,0,2,2,1
+0,2,full,REAL Corning (full),62,0,0,1,1
+0,2,full,REAL Corning (full),63,0,0,1,1
+0,2,full,REAL Corning (full),64,0,2,1,1
+0,2,full,REAL Corning (full),69,0,2,1,1
+0,2,full,REAL Corning (full),70,0,0,1,1
+0,2,full,REAL Corning (full),81,1,1,1,1
+0,2,full,REAL Corning (full),86,1,1,1,0
+0,2,full,REAL Corning (full),101,1,2,2,0
+0,2,full,REAL Corning (full),103,1,1,2,1
+0,2,full,REAL Corning (full),104,1,2,2,1
+0,2,full,REAL Corning (full),110,1,1,0,1
+0,2,full,REAL Corning (full),111,1,2,0,1
+0,2,full,REAL Corning (full),117,1,1,1,1
+0,2,full,REAL Corning (full),118,1,1,1,1
+0,2,full,REAL Corning (full),131,1,2,1,1
+0,2,full,REAL Corning (full),132,1,1,1,1
+0,2,full,REAL Corning (full),137,1,2,1,1
+0,2,full,REAL Corning (full),143,1,1,1,0
+0,2,full,REAL Corning (full),145,1,1,1,1
+0,2,full,REAL Corning (full),149,1,1,1,1
+0,2,full,REAL Corning (full),159,1,0,2,1
+0,2,full,REAL Corning (full),175,2,2,0,1
+0,2,full,REAL Corning (full),180,2,2,2,1
+0,2,full,REAL Corning (full),185,2,2,0,1
+0,2,full,REAL Corning (full),191,2,2,1,1
+0,2,full,REAL Corning (full),192,2,2,1,1
+0,2,full,REAL Corning (full),196,2,2,2,1
+0,2,full,REAL Corning (full),208,2,2,2,1
+0,2,full,REAL Corning (full),211,2,2,0,1
+0,2,full,REAL Corning (full),213,2,2,0,2
+0,2,full,REAL Corning (full),214,2,2,1,1
+0,2,full,REAL Corning (full),215,2,2,1,1
+0,2,full,REAL Corning (full),219,2,2,2,1
+0,2,full,REAL Corning -> generic_rgb,5,0,2,1,1
+0,2,full,REAL Corning -> generic_rgb,7,0,2,1,1
+0,2,full,REAL Corning -> generic_rgb,10,0,2,1,2
+0,2,full,REAL Corning -> generic_rgb,16,0,2,1,2
+0,2,full,REAL Corning -> generic_rgb,24,0,2,0,1
+0,2,full,REAL Corning -> generic_rgb,28,0,2,2,2
+0,2,full,REAL Corning -> generic_rgb,29,0,2,0,1
+0,2,full,REAL Corning -> generic_rgb,44,0,2,1,2
+0,2,full,REAL Corning -> generic_rgb,45,0,2,1,1
+0,2,full,REAL Corning -> generic_rgb,53,0,2,1,1
+0,2,full,REAL Corning -> generic_rgb,58,0,2,2,2
+0,2,full,REAL Corning -> generic_rgb,62,0,2,1,2
+0,2,full,REAL Corning -> generic_rgb,63,0,2,1,1
+0,2,full,REAL Corning -> generic_rgb,64,0,2,1,2
+0,2,full,REAL Corning -> generic_rgb,69,0,2,1,1
+0,2,full,REAL Corning -> generic_rgb,70,0,2,1,2
+0,2,full,REAL Corning -> generic_rgb,81,1,2,1,2
+0,2,full,REAL Corning -> generic_rgb,86,1,2,1,2
+0,2,full,REAL Corning -> generic_rgb,101,1,2,2,2
+0,2,full,REAL Corning -> generic_rgb,103,1,2,2,2
+0,2,full,REAL Corning -> generic_rgb,104,1,2,2,2
+0,2,full,REAL Corning -> generic_rgb,110,1,2,0,2
+0,2,full,REAL Corning -> generic_rgb,111,1,2,0,2
+0,2,full,REAL Corning -> generic_rgb,117,1,2,1,2
+0,2,full,REAL Corning -> generic_rgb,118,1,0,1,2
+0,2,full,REAL Corning -> generic_rgb,131,1,2,1,2
+0,2,full,REAL Corning -> generic_rgb,132,1,2,1,2
+0,2,full,REAL Corning -> generic_rgb,137,1,2,1,2
+0,2,full,REAL Corning -> generic_rgb,143,1,2,1,2
+0,2,full,REAL Corning -> generic_rgb,145,1,2,1,2
+0,2,full,REAL Corning -> generic_rgb,149,1,2,1,2
+0,2,full,REAL Corning -> generic_rgb,159,1,2,2,2
+0,2,full,REAL Corning -> generic_rgb,175,2,2,0,2
+0,2,full,REAL Corning -> generic_rgb,180,2,2,2,2
+0,2,full,REAL Corning -> generic_rgb,185,2,2,0,2
+0,2,full,REAL Corning -> generic_rgb,191,2,2,1,2
+0,2,full,REAL Corning -> generic_rgb,192,2,2,1,2
+0,2,full,REAL Corning -> generic_rgb,196,2,2,2,2
+0,2,full,REAL Corning -> generic_rgb,208,2,2,2,2
+0,2,full,REAL Corning -> generic_rgb,211,2,2,0,2
+0,2,full,REAL Corning -> generic_rgb,213,2,2,0,2
+0,2,full,REAL Corning -> generic_rgb,214,2,2,1,2
+0,2,full,REAL Corning -> generic_rgb,215,2,2,1,2
+0,2,full,REAL Corning -> generic_rgb,219,2,2,2,2
+0,2,svct,FX10 (same camera),5,0,0,1,1
+0,2,svct,FX10 (same camera),7,0,0,1,1
+0,2,svct,FX10 (same camera),10,0,0,1,1
+0,2,svct,FX10 (same camera),16,0,0,1,1
+0,2,svct,FX10 (same camera),24,0,0,0,1
+0,2,svct,FX10 (same camera),28,0,0,2,1
+0,2,svct,FX10 (same camera),29,0,0,0,1
+0,2,svct,FX10 (same camera),44,0,0,1,1
+0,2,svct,FX10 (same camera),45,0,2,1,1
+0,2,svct,FX10 (same camera),53,0,0,1,1
+0,2,svct,FX10 (same camera),58,0,0,2,2
+0,2,svct,FX10 (same camera),62,0,0,1,1
+0,2,svct,FX10 (same camera),63,0,0,1,1
+0,2,svct,FX10 (same camera),64,0,0,1,1
+0,2,svct,FX10 (same camera),69,0,0,1,1
+0,2,svct,FX10 (same camera),70,0,0,1,1
+0,2,svct,FX10 (same camera),81,1,1,1,1
+0,2,svct,FX10 (same camera),86,1,1,1,0
+0,2,svct,FX10 (same camera),101,1,1,2,0
+0,2,svct,FX10 (same camera),103,1,1,2,0
+0,2,svct,FX10 (same camera),104,1,1,2,0
+0,2,svct,FX10 (same camera),110,1,1,0,0
+0,2,svct,FX10 (same camera),111,1,1,0,0
+0,2,svct,FX10 (same camera),117,1,1,1,0
+0,2,svct,FX10 (same camera),118,1,1,1,0
+0,2,svct,FX10 (same camera),131,1,1,1,0
+0,2,svct,FX10 (same camera),132,1,1,1,1
+0,2,svct,FX10 (same camera),137,1,1,1,1
+0,2,svct,FX10 (same camera),143,1,1,1,2
+0,2,svct,FX10 (same camera),145,1,1,1,1
+0,2,svct,FX10 (same camera),149,1,1,1,1
+0,2,svct,FX10 (same camera),159,1,1,2,1
+0,2,svct,FX10 (same camera),175,2,2,0,1
+0,2,svct,FX10 (same camera),180,2,0,2,1
+0,2,svct,FX10 (same camera),185,2,2,0,0
+0,2,svct,FX10 (same camera),191,2,2,1,1
+0,2,svct,FX10 (same camera),192,2,2,1,1
+0,2,svct,FX10 (same camera),196,2,2,2,1
+0,2,svct,FX10 (same camera),208,2,2,2,1
+0,2,svct,FX10 (same camera),211,2,2,0,0
+0,2,svct,FX10 (same camera),213,2,2,0,0
+0,2,svct,FX10 (same camera),214,2,2,1,1
+0,2,svct,FX10 (same camera),215,2,2,1,1
+0,2,svct,FX10 (same camera),219,2,2,2,1
+0,2,svct,REAL Corning (full),5,0,0,1,1
+0,2,svct,REAL Corning (full),7,0,0,1,1
+0,2,svct,REAL Corning (full),10,0,0,1,1
+0,2,svct,REAL Corning (full),16,0,0,1,1
+0,2,svct,REAL Corning (full),24,0,0,0,1
+0,2,svct,REAL Corning (full),28,0,0,2,1
+0,2,svct,REAL Corning (full),29,0,0,0,1
+0,2,svct,REAL Corning (full),44,0,0,1,1
+0,2,svct,REAL Corning (full),45,0,2,1,1
+0,2,svct,REAL Corning (full),53,0,0,1,1
+0,2,svct,REAL Corning (full),58,0,0,2,2
+0,2,svct,REAL Corning (full),62,0,0,1,1
+0,2,svct,REAL Corning (full),63,0,0,1,1
+0,2,svct,REAL Corning (full),64,0,0,1,1
+0,2,svct,REAL Corning (full),69,0,0,1,1
+0,2,svct,REAL Corning (full),70,0,0,1,1
+0,2,svct,REAL Corning (full),81,1,1,1,1
+0,2,svct,REAL Corning (full),86,1,1,1,0
+0,2,svct,REAL Corning (full),101,1,1,2,0
+0,2,svct,REAL Corning (full),103,1,1,2,1
+0,2,svct,REAL Corning (full),104,1,1,2,0
+0,2,svct,REAL Corning (full),110,1,1,0,0
+0,2,svct,REAL Corning (full),111,1,1,0,0
+0,2,svct,REAL Corning (full),117,1,1,1,1
+0,2,svct,REAL Corning (full),118,1,1,1,1
+0,2,svct,REAL Corning (full),131,1,1,1,0
+0,2,svct,REAL Corning (full),132,1,1,1,1
+0,2,svct,REAL Corning (full),137,1,1,1,1
+0,2,svct,REAL Corning (full),143,1,1,1,0
+0,2,svct,REAL Corning (full),145,1,1,1,1
+0,2,svct,REAL Corning (full),149,1,1,1,1
+0,2,svct,REAL Corning (full),159,1,1,2,1
+0,2,svct,REAL Corning (full),175,2,2,0,1
+0,2,svct,REAL Corning (full),180,2,2,2,1
+0,2,svct,REAL Corning (full),185,2,2,0,0
+0,2,svct,REAL Corning (full),191,2,2,1,1
+0,2,svct,REAL Corning (full),192,2,2,1,1
+0,2,svct,REAL Corning (full),196,2,2,2,1
+0,2,svct,REAL Corning (full),208,2,2,2,1
+0,2,svct,REAL Corning (full),211,2,2,0,0
+0,2,svct,REAL Corning (full),213,2,2,0,0
+0,2,svct,REAL Corning (full),214,2,2,1,1
+0,2,svct,REAL Corning (full),215,2,2,1,1
+0,2,svct,REAL Corning (full),219,2,2,2,1
+0,2,svct,REAL Corning -> generic_rgb,5,0,0,1,1
+0,2,svct,REAL Corning -> generic_rgb,7,0,0,1,1
+0,2,svct,REAL Corning -> generic_rgb,10,0,0,1,1
+0,2,svct,REAL Corning -> generic_rgb,16,0,0,1,1
+0,2,svct,REAL Corning -> generic_rgb,24,0,0,0,1
+0,2,svct,REAL Corning -> generic_rgb,28,0,0,2,1
+0,2,svct,REAL Corning -> generic_rgb,29,0,0,0,1
+0,2,svct,REAL Corning -> generic_rgb,44,0,0,1,1
+0,2,svct,REAL Corning -> generic_rgb,45,0,2,1,1
+0,2,svct,REAL Corning -> generic_rgb,53,0,0,1,1
+0,2,svct,REAL Corning -> generic_rgb,58,0,0,2,1
+0,2,svct,REAL Corning -> generic_rgb,62,0,0,1,1
+0,2,svct,REAL Corning -> generic_rgb,63,0,0,1,1
+0,2,svct,REAL Corning -> generic_rgb,64,0,1,1,1
+0,2,svct,REAL Corning -> generic_rgb,69,0,0,1,1
+0,2,svct,REAL Corning -> generic_rgb,70,0,0,1,1
+0,2,svct,REAL Corning -> generic_rgb,81,1,1,1,1
+0,2,svct,REAL Corning -> generic_rgb,86,1,1,1,0
+0,2,svct,REAL Corning -> generic_rgb,101,1,1,2,1
+0,2,svct,REAL Corning -> generic_rgb,103,1,1,2,1
+0,2,svct,REAL Corning -> generic_rgb,104,1,1,2,0
+0,2,svct,REAL Corning -> generic_rgb,110,1,1,0,1
+0,2,svct,REAL Corning -> generic_rgb,111,1,1,0,1
+0,2,svct,REAL Corning -> generic_rgb,117,1,1,1,1
+0,2,svct,REAL Corning -> generic_rgb,118,1,1,1,1
+0,2,svct,REAL Corning -> generic_rgb,131,1,1,1,1
+0,2,svct,REAL Corning -> generic_rgb,132,1,1,1,1
+0,2,svct,REAL Corning -> generic_rgb,137,1,1,1,1
+0,2,svct,REAL Corning -> generic_rgb,143,1,1,1,0
+0,2,svct,REAL Corning -> generic_rgb,145,1,1,1,1
+0,2,svct,REAL Corning -> generic_rgb,149,1,1,1,1
+0,2,svct,REAL Corning -> generic_rgb,159,1,1,2,1
+0,2,svct,REAL Corning -> generic_rgb,175,2,2,0,1
+0,2,svct,REAL Corning -> generic_rgb,180,2,2,2,1
+0,2,svct,REAL Corning -> generic_rgb,185,2,2,0,1
+0,2,svct,REAL Corning -> generic_rgb,191,2,2,1,1
+0,2,svct,REAL Corning -> generic_rgb,192,2,2,1,1
+0,2,svct,REAL Corning -> generic_rgb,196,2,2,2,1
+0,2,svct,REAL Corning -> generic_rgb,208,2,2,2,1
+0,2,svct,REAL Corning -> generic_rgb,211,2,2,0,1
+0,2,svct,REAL Corning -> generic_rgb,213,2,2,0,1
+0,2,svct,REAL Corning -> generic_rgb,214,2,2,1,1
+0,2,svct,REAL Corning -> generic_rgb,215,2,1,1,1
+0,2,svct,REAL Corning -> generic_rgb,219,2,2,2,1
+0,2,svct_tok,FX10 (same camera),5,0,0,1,1
+0,2,svct_tok,FX10 (same camera),7,0,0,1,1
+0,2,svct_tok,FX10 (same camera),10,0,0,1,1
+0,2,svct_tok,FX10 (same camera),16,0,0,1,1
+0,2,svct_tok,FX10 (same camera),24,0,0,0,1
+0,2,svct_tok,FX10 (same camera),28,0,0,2,2
+0,2,svct_tok,FX10 (same camera),29,0,0,0,1
+0,2,svct_tok,FX10 (same camera),44,0,0,1,1
+0,2,svct_tok,FX10 (same camera),45,0,0,1,1
+0,2,svct_tok,FX10 (same camera),53,0,0,1,1
+0,2,svct_tok,FX10 (same camera),58,0,0,2,2
+0,2,svct_tok,FX10 (same camera),62,0,0,1,1
+0,2,svct_tok,FX10 (same camera),63,0,0,1,1
+0,2,svct_tok,FX10 (same camera),64,0,0,1,1
+0,2,svct_tok,FX10 (same camera),69,0,0,1,1
+0,2,svct_tok,FX10 (same camera),70,0,0,1,1
+0,2,svct_tok,FX10 (same camera),81,1,1,1,1
+0,2,svct_tok,FX10 (same camera),86,1,1,1,0
+0,2,svct_tok,FX10 (same camera),101,1,1,2,1
+0,2,svct_tok,FX10 (same camera),103,1,1,2,0
+0,2,svct_tok,FX10 (same camera),104,1,1,2,0
+0,2,svct_tok,FX10 (same camera),110,1,1,0,0
+0,2,svct_tok,FX10 (same camera),111,1,1,0,0
+0,2,svct_tok,FX10 (same camera),117,1,1,1,0
+0,2,svct_tok,FX10 (same camera),118,1,1,1,0
+0,2,svct_tok,FX10 (same camera),131,1,1,1,1
+0,2,svct_tok,FX10 (same camera),132,1,1,1,0
+0,2,svct_tok,FX10 (same camera),137,1,1,1,1
+0,2,svct_tok,FX10 (same camera),143,1,1,1,1
+0,2,svct_tok,FX10 (same camera),145,1,1,1,0
+0,2,svct_tok,FX10 (same camera),149,1,1,1,0
+0,2,svct_tok,FX10 (same camera),159,1,1,2,0
+0,2,svct_tok,FX10 (same camera),175,2,2,0,1
+0,2,svct_tok,FX10 (same camera),180,2,2,2,1
+0,2,svct_tok,FX10 (same camera),185,2,2,0,1
+0,2,svct_tok,FX10 (same camera),191,2,2,1,1
+0,2,svct_tok,FX10 (same camera),192,2,2,1,1
+0,2,svct_tok,FX10 (same camera),196,2,2,2,1
+0,2,svct_tok,FX10 (same camera),208,2,2,2,1
+0,2,svct_tok,FX10 (same camera),211,2,2,0,1
+0,2,svct_tok,FX10 (same camera),213,2,2,0,0
+0,2,svct_tok,FX10 (same camera),214,2,2,1,1
+0,2,svct_tok,FX10 (same camera),215,2,2,1,1
+0,2,svct_tok,FX10 (same camera),219,2,2,2,1
+0,2,svct_tok,REAL Corning (full),5,0,0,1,1
+0,2,svct_tok,REAL Corning (full),7,0,0,1,1
+0,2,svct_tok,REAL Corning (full),10,0,0,1,1
+0,2,svct_tok,REAL Corning (full),16,0,0,1,1
+0,2,svct_tok,REAL Corning (full),24,0,0,0,1
+0,2,svct_tok,REAL Corning (full),28,0,0,2,2
+0,2,svct_tok,REAL Corning (full),29,0,0,0,1
+0,2,svct_tok,REAL Corning (full),44,0,0,1,1
+0,2,svct_tok,REAL Corning (full),45,0,0,1,1
+0,2,svct_tok,REAL Corning (full),53,0,0,1,1
+0,2,svct_tok,REAL Corning (full),58,0,0,2,2
+0,2,svct_tok,REAL Corning (full),62,0,0,1,1
+0,2,svct_tok,REAL Corning (full),63,0,0,1,1
+0,2,svct_tok,REAL Corning (full),64,0,0,1,1
+0,2,svct_tok,REAL Corning (full),69,0,0,1,1
+0,2,svct_tok,REAL Corning (full),70,0,0,1,1
+0,2,svct_tok,REAL Corning (full),81,1,1,1,1
+0,2,svct_tok,REAL Corning (full),86,1,1,1,1
+0,2,svct_tok,REAL Corning (full),101,1,1,2,1
+0,2,svct_tok,REAL Corning (full),103,1,1,2,1
+0,2,svct_tok,REAL Corning (full),104,1,1,2,1
+0,2,svct_tok,REAL Corning (full),110,1,1,0,1
+0,2,svct_tok,REAL Corning (full),111,1,1,0,1
+0,2,svct_tok,REAL Corning (full),117,1,1,1,1
+0,2,svct_tok,REAL Corning (full),118,1,1,1,1
+0,2,svct_tok,REAL Corning (full),131,1,1,1,1
+0,2,svct_tok,REAL Corning (full),132,1,1,1,1
+0,2,svct_tok,REAL Corning (full),137,1,1,1,1
+0,2,svct_tok,REAL Corning (full),143,1,1,1,1
+0,2,svct_tok,REAL Corning (full),145,1,1,1,1
+0,2,svct_tok,REAL Corning (full),149,1,1,1,1
+0,2,svct_tok,REAL Corning (full),159,1,1,2,1
+0,2,svct_tok,REAL Corning (full),175,2,2,0,1
+0,2,svct_tok,REAL Corning (full),180,2,2,2,1
+0,2,svct_tok,REAL Corning (full),185,2,2,0,1
+0,2,svct_tok,REAL Corning (full),191,2,2,1,1
+0,2,svct_tok,REAL Corning (full),192,2,2,1,1
+0,2,svct_tok,REAL Corning (full),196,2,2,2,1
+0,2,svct_tok,REAL Corning (full),208,2,2,2,1
+0,2,svct_tok,REAL Corning (full),211,2,2,0,0
+0,2,svct_tok,REAL Corning (full),213,2,2,0,0
+0,2,svct_tok,REAL Corning (full),214,2,2,1,1
+0,2,svct_tok,REAL Corning (full),215,2,2,1,1
+0,2,svct_tok,REAL Corning (full),219,2,2,2,1
+0,2,svct_tok,REAL Corning -> generic_rgb,5,0,0,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,7,0,0,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,10,0,0,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,16,0,0,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,24,0,0,0,1
+0,2,svct_tok,REAL Corning -> generic_rgb,28,0,0,2,1
+0,2,svct_tok,REAL Corning -> generic_rgb,29,0,0,0,1
+0,2,svct_tok,REAL Corning -> generic_rgb,44,0,0,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,45,0,2,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,53,0,0,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,58,0,0,2,1
+0,2,svct_tok,REAL Corning -> generic_rgb,62,0,0,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,63,0,0,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,64,0,1,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,69,0,0,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,70,0,0,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,81,1,0,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,86,1,1,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,101,1,1,2,1
+0,2,svct_tok,REAL Corning -> generic_rgb,103,1,1,2,1
+0,2,svct_tok,REAL Corning -> generic_rgb,104,1,1,2,1
+0,2,svct_tok,REAL Corning -> generic_rgb,110,1,1,0,1
+0,2,svct_tok,REAL Corning -> generic_rgb,111,1,1,0,1
+0,2,svct_tok,REAL Corning -> generic_rgb,117,1,1,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,118,1,1,1,2
+0,2,svct_tok,REAL Corning -> generic_rgb,131,1,1,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,132,1,1,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,137,1,0,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,143,1,1,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,145,1,1,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,149,1,1,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,159,1,1,2,2
+0,2,svct_tok,REAL Corning -> generic_rgb,175,2,2,0,1
+0,2,svct_tok,REAL Corning -> generic_rgb,180,2,0,2,1
+0,2,svct_tok,REAL Corning -> generic_rgb,185,2,2,0,0
+0,2,svct_tok,REAL Corning -> generic_rgb,191,2,2,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,192,2,2,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,196,2,2,2,1
+0,2,svct_tok,REAL Corning -> generic_rgb,208,2,2,2,1
+0,2,svct_tok,REAL Corning -> generic_rgb,211,2,2,0,0
+0,2,svct_tok,REAL Corning -> generic_rgb,213,2,2,0,0
+0,2,svct_tok,REAL Corning -> generic_rgb,214,2,2,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,215,2,1,1,1
+0,2,svct_tok,REAL Corning -> generic_rgb,219,2,0,2,1
+0,2,corning_oracle,REAL Corning (full),5,0,0,1,1
+0,2,corning_oracle,REAL Corning (full),7,0,0,1,1
+0,2,corning_oracle,REAL Corning (full),10,0,0,1,0
+0,2,corning_oracle,REAL Corning (full),16,0,0,1,1
+0,2,corning_oracle,REAL Corning (full),24,0,0,0,0
+0,2,corning_oracle,REAL Corning (full),28,0,0,2,2
+0,2,corning_oracle,REAL Corning (full),29,0,0,0,0
+0,2,corning_oracle,REAL Corning (full),44,0,0,1,1
+0,2,corning_oracle,REAL Corning (full),45,0,0,1,1
+0,2,corning_oracle,REAL Corning (full),53,0,0,1,1
+0,2,corning_oracle,REAL Corning (full),58,0,0,2,2
+0,2,corning_oracle,REAL Corning (full),62,0,0,1,1
+0,2,corning_oracle,REAL Corning (full),63,0,0,1,1
+0,2,corning_oracle,REAL Corning (full),64,0,0,1,1
+0,2,corning_oracle,REAL Corning (full),69,0,0,1,1
+0,2,corning_oracle,REAL Corning (full),70,0,0,1,1
+0,2,corning_oracle,REAL Corning (full),81,1,1,1,1
+0,2,corning_oracle,REAL Corning (full),86,1,1,1,2
+0,2,corning_oracle,REAL Corning (full),101,1,1,2,0
+0,2,corning_oracle,REAL Corning (full),103,1,1,2,0
+0,2,corning_oracle,REAL Corning (full),104,1,1,2,0
+0,2,corning_oracle,REAL Corning (full),110,1,1,0,0
+0,2,corning_oracle,REAL Corning (full),111,1,1,0,0
+0,2,corning_oracle,REAL Corning (full),117,1,1,1,1
+0,2,corning_oracle,REAL Corning (full),118,1,1,1,0
+0,2,corning_oracle,REAL Corning (full),131,1,1,1,2
+0,2,corning_oracle,REAL Corning (full),132,1,1,1,1
+0,2,corning_oracle,REAL Corning (full),137,1,1,1,0
+0,2,corning_oracle,REAL Corning (full),143,1,1,1,2
+0,2,corning_oracle,REAL Corning (full),145,1,1,1,1
+0,2,corning_oracle,REAL Corning (full),149,1,1,1,1
+0,2,corning_oracle,REAL Corning (full),159,1,1,2,1
+0,2,corning_oracle,REAL Corning (full),175,2,2,0,0
+0,2,corning_oracle,REAL Corning (full),180,2,2,2,1
+0,2,corning_oracle,REAL Corning (full),185,2,2,0,0
+0,2,corning_oracle,REAL Corning (full),191,2,2,1,1
+0,2,corning_oracle,REAL Corning (full),192,2,2,1,1
+0,2,corning_oracle,REAL Corning (full),196,2,2,2,1
+0,2,corning_oracle,REAL Corning (full),208,2,2,2,2
+0,2,corning_oracle,REAL Corning (full),211,2,2,0,0
+0,2,corning_oracle,REAL Corning (full),213,2,2,0,0
+0,2,corning_oracle,REAL Corning (full),214,2,2,1,1
+0,2,corning_oracle,REAL Corning (full),215,2,2,1,1
+0,2,corning_oracle,REAL Corning (full),219,2,2,2,1
+0,3,full,FX10 (same camera),3,0,0,2,1
+0,3,full,FX10 (same camera),8,0,0,1,1
+0,3,full,FX10 (same camera),9,0,0,1,1
+0,3,full,FX10 (same camera),23,0,0,2,1
+0,3,full,FX10 (same camera),27,0,0,0,0
+0,3,full,FX10 (same camera),31,0,0,2,1
+0,3,full,FX10 (same camera),32,0,0,2,1
+0,3,full,FX10 (same camera),35,0,0,0,1
+0,3,full,FX10 (same camera),39,0,0,2,1
+0,3,full,FX10 (same camera),48,0,0,1,1
+0,3,full,FX10 (same camera),49,0,0,1,1
+0,3,full,FX10 (same camera),50,0,0,1,1
+0,3,full,FX10 (same camera),51,0,0,1,1
+0,3,full,FX10 (same camera),56,0,0,1,1
+0,3,full,FX10 (same camera),57,0,0,1,1
+0,3,full,FX10 (same camera),59,0,0,2,1
+0,3,full,FX10 (same camera),67,0,0,2,1
+0,3,full,FX10 (same camera),79,0,0,2,1
+0,3,full,FX10 (same camera),80,1,1,0,1
+0,3,full,FX10 (same camera),87,1,1,1,2
+0,3,full,FX10 (same camera),92,1,1,0,2
+0,3,full,FX10 (same camera),96,1,1,1,0
+0,3,full,FX10 (same camera),126,1,1,1,2
+0,3,full,FX10 (same camera),128,1,1,1,1
+0,3,full,FX10 (same camera),130,1,1,0,2
+0,3,full,FX10 (same camera),135,1,1,0,1
+0,3,full,FX10 (same camera),136,1,1,0,1
+0,3,full,FX10 (same camera),140,1,1,0,2
+0,3,full,FX10 (same camera),156,1,1,0,1
+0,3,full,FX10 (same camera),157,1,1,0,0
+0,3,full,FX10 (same camera),162,2,2,1,1
+0,3,full,FX10 (same camera),171,2,2,1,1
+0,3,full,FX10 (same camera),172,2,2,1,1
+0,3,full,FX10 (same camera),174,2,2,1,1
+0,3,full,FX10 (same camera),177,2,2,1,1
+0,3,full,FX10 (same camera),186,2,2,1,1
+0,3,full,FX10 (same camera),188,2,2,1,1
+0,3,full,FX10 (same camera),189,2,2,1,1
+0,3,full,FX10 (same camera),193,2,2,2,1
+0,3,full,FX10 (same camera),202,2,2,1,1
+0,3,full,FX10 (same camera),203,2,2,1,1
+0,3,full,FX10 (same camera),207,2,0,1,1
+0,3,full,FX10 (same camera),209,2,2,2,0
+0,3,full,FX10 (same camera),218,2,2,1,1
+0,3,full,REAL Corning (full),3,0,0,2,1
+0,3,full,REAL Corning (full),8,0,0,1,1
+0,3,full,REAL Corning (full),9,0,0,1,1
+0,3,full,REAL Corning (full),23,0,0,2,1
+0,3,full,REAL Corning (full),27,0,0,0,1
+0,3,full,REAL Corning (full),31,0,0,2,1
+0,3,full,REAL Corning (full),32,0,0,2,1
+0,3,full,REAL Corning (full),35,0,0,0,1
+0,3,full,REAL Corning (full),39,0,0,2,1
+0,3,full,REAL Corning (full),48,0,0,1,1
+0,3,full,REAL Corning (full),49,0,0,1,1
+0,3,full,REAL Corning (full),50,0,0,1,1
+0,3,full,REAL Corning (full),51,0,0,1,1
+0,3,full,REAL Corning (full),56,0,0,1,2
+0,3,full,REAL Corning (full),57,0,0,1,1
+0,3,full,REAL Corning (full),59,0,0,2,1
+0,3,full,REAL Corning (full),67,0,0,2,1
+0,3,full,REAL Corning (full),79,0,0,2,1
+0,3,full,REAL Corning (full),80,1,1,0,1
+0,3,full,REAL Corning (full),87,1,0,1,1
+0,3,full,REAL Corning (full),92,1,1,0,1
+0,3,full,REAL Corning (full),96,1,0,1,1
+0,3,full,REAL Corning (full),126,1,1,1,1
+0,3,full,REAL Corning (full),128,1,1,1,1
+0,3,full,REAL Corning (full),130,1,1,0,1
+0,3,full,REAL Corning (full),135,1,1,0,1
+0,3,full,REAL Corning (full),136,1,0,0,1
+0,3,full,REAL Corning (full),140,1,1,0,1
+0,3,full,REAL Corning (full),156,1,1,0,1
+0,3,full,REAL Corning (full),157,1,1,0,1
+0,3,full,REAL Corning (full),162,2,2,1,1
+0,3,full,REAL Corning (full),171,2,2,1,1
+0,3,full,REAL Corning (full),172,2,2,1,1
+0,3,full,REAL Corning (full),174,2,2,1,1
+0,3,full,REAL Corning (full),177,2,2,1,1
+0,3,full,REAL Corning (full),186,2,2,1,1
+0,3,full,REAL Corning (full),188,2,2,1,1
+0,3,full,REAL Corning (full),189,2,2,1,1
+0,3,full,REAL Corning (full),193,2,2,2,1
+0,3,full,REAL Corning (full),202,2,2,1,1
+0,3,full,REAL Corning (full),203,2,2,1,1
+0,3,full,REAL Corning (full),207,2,0,1,1
+0,3,full,REAL Corning (full),209,2,2,2,1
+0,3,full,REAL Corning (full),218,2,2,1,1
+0,3,full,REAL Corning -> generic_rgb,3,0,0,2,2
+0,3,full,REAL Corning -> generic_rgb,8,0,2,1,2
+0,3,full,REAL Corning -> generic_rgb,9,0,2,1,2
+0,3,full,REAL Corning -> generic_rgb,23,0,0,2,2
+0,3,full,REAL Corning -> generic_rgb,27,0,2,0,2
+0,3,full,REAL Corning -> generic_rgb,31,0,2,2,2
+0,3,full,REAL Corning -> generic_rgb,32,0,2,2,2
+0,3,full,REAL Corning -> generic_rgb,35,0,2,0,2
+0,3,full,REAL Corning -> generic_rgb,39,0,2,2,2
+0,3,full,REAL Corning -> generic_rgb,48,0,2,1,2
+0,3,full,REAL Corning -> generic_rgb,49,0,2,1,2
+0,3,full,REAL Corning -> generic_rgb,50,0,2,1,2
+0,3,full,REAL Corning -> generic_rgb,51,0,2,1,2
+0,3,full,REAL Corning -> generic_rgb,56,0,0,1,2
+0,3,full,REAL Corning -> generic_rgb,57,0,2,1,1
+0,3,full,REAL Corning -> generic_rgb,59,0,2,2,2
+0,3,full,REAL Corning -> generic_rgb,67,0,2,2,2
+0,3,full,REAL Corning -> generic_rgb,79,0,2,2,2
+0,3,full,REAL Corning -> generic_rgb,80,1,0,0,2
+0,3,full,REAL Corning -> generic_rgb,87,1,0,1,2
+0,3,full,REAL Corning -> generic_rgb,92,1,2,0,2
+0,3,full,REAL Corning -> generic_rgb,96,1,0,1,2
+0,3,full,REAL Corning -> generic_rgb,126,1,2,1,2
+0,3,full,REAL Corning -> generic_rgb,128,1,2,1,2
+0,3,full,REAL Corning -> generic_rgb,130,1,2,0,2
+0,3,full,REAL Corning -> generic_rgb,135,1,2,0,2
+0,3,full,REAL Corning -> generic_rgb,136,1,0,0,2
+0,3,full,REAL Corning -> generic_rgb,140,1,2,0,2
+0,3,full,REAL Corning -> generic_rgb,156,1,0,0,2
+0,3,full,REAL Corning -> generic_rgb,157,1,0,0,2
+0,3,full,REAL Corning -> generic_rgb,162,2,2,1,2
+0,3,full,REAL Corning -> generic_rgb,171,2,2,1,2
+0,3,full,REAL Corning -> generic_rgb,172,2,2,1,2
+0,3,full,REAL Corning -> generic_rgb,174,2,2,1,2
+0,3,full,REAL Corning -> generic_rgb,177,2,2,1,2
+0,3,full,REAL Corning -> generic_rgb,186,2,2,1,2
+0,3,full,REAL Corning -> generic_rgb,188,2,2,1,2
+0,3,full,REAL Corning -> generic_rgb,189,2,2,1,2
+0,3,full,REAL Corning -> generic_rgb,193,2,2,2,2
+0,3,full,REAL Corning -> generic_rgb,202,2,2,1,2
+0,3,full,REAL Corning -> generic_rgb,203,2,2,1,2
+0,3,full,REAL Corning -> generic_rgb,207,2,2,1,2
+0,3,full,REAL Corning -> generic_rgb,209,2,2,2,2
+0,3,full,REAL Corning -> generic_rgb,218,2,2,1,2
+0,3,svct,FX10 (same camera),3,0,0,2,1
+0,3,svct,FX10 (same camera),8,0,0,1,1
+0,3,svct,FX10 (same camera),9,0,0,1,1
+0,3,svct,FX10 (same camera),23,0,0,2,1
+0,3,svct,FX10 (same camera),27,0,0,0,1
+0,3,svct,FX10 (same camera),31,0,0,2,1
+0,3,svct,FX10 (same camera),32,0,0,2,1
+0,3,svct,FX10 (same camera),35,0,0,0,1
+0,3,svct,FX10 (same camera),39,0,0,2,1
+0,3,svct,FX10 (same camera),48,0,0,1,1
+0,3,svct,FX10 (same camera),49,0,0,1,1
+0,3,svct,FX10 (same camera),50,0,0,1,1
+0,3,svct,FX10 (same camera),51,0,0,1,1
+0,3,svct,FX10 (same camera),56,0,0,1,1
+0,3,svct,FX10 (same camera),57,0,0,1,1
+0,3,svct,FX10 (same camera),59,0,0,2,1
+0,3,svct,FX10 (same camera),67,0,0,2,1
+0,3,svct,FX10 (same camera),79,0,0,2,1
+0,3,svct,FX10 (same camera),80,1,1,0,1
+0,3,svct,FX10 (same camera),87,1,1,1,1
+0,3,svct,FX10 (same camera),92,1,1,0,0
+0,3,svct,FX10 (same camera),96,1,1,1,1
+0,3,svct,FX10 (same camera),126,1,1,1,2
+0,3,svct,FX10 (same camera),128,1,1,1,1
+0,3,svct,FX10 (same camera),130,1,1,0,1
+0,3,svct,FX10 (same camera),135,1,1,0,1
+0,3,svct,FX10 (same camera),136,1,1,0,1
+0,3,svct,FX10 (same camera),140,1,1,0,1
+0,3,svct,FX10 (same camera),156,1,1,0,1
+0,3,svct,FX10 (same camera),157,1,1,0,0
+0,3,svct,FX10 (same camera),162,2,2,1,1
+0,3,svct,FX10 (same camera),171,2,1,1,1
+0,3,svct,FX10 (same camera),172,2,2,1,1
+0,3,svct,FX10 (same camera),174,2,2,1,1
+0,3,svct,FX10 (same camera),177,2,2,1,1
+0,3,svct,FX10 (same camera),186,2,2,1,1
+0,3,svct,FX10 (same camera),188,2,2,1,1
+0,3,svct,FX10 (same camera),189,2,2,1,1
+0,3,svct,FX10 (same camera),193,2,2,2,1
+0,3,svct,FX10 (same camera),202,2,2,1,1
+0,3,svct,FX10 (same camera),203,2,2,1,1
+0,3,svct,FX10 (same camera),207,2,0,1,1
+0,3,svct,FX10 (same camera),209,2,2,2,0
+0,3,svct,FX10 (same camera),218,2,2,1,1
+0,3,svct,REAL Corning (full),3,0,0,2,1
+0,3,svct,REAL Corning (full),8,0,0,1,1
+0,3,svct,REAL Corning (full),9,0,0,1,1
+0,3,svct,REAL Corning (full),23,0,0,2,1
+0,3,svct,REAL Corning (full),27,0,0,0,1
+0,3,svct,REAL Corning (full),31,0,0,2,1
+0,3,svct,REAL Corning (full),32,0,0,2,1
+0,3,svct,REAL Corning (full),35,0,0,0,1
+0,3,svct,REAL Corning (full),39,0,0,2,1
+0,3,svct,REAL Corning (full),48,0,0,1,1
+0,3,svct,REAL Corning (full),49,0,0,1,1
+0,3,svct,REAL Corning (full),50,0,0,1,1
+0,3,svct,REAL Corning (full),51,0,0,1,1
+0,3,svct,REAL Corning (full),56,0,0,1,1
+0,3,svct,REAL Corning (full),57,0,0,1,1
+0,3,svct,REAL Corning (full),59,0,0,2,1
+0,3,svct,REAL Corning (full),67,0,0,2,1
+0,3,svct,REAL Corning (full),79,0,0,2,1
+0,3,svct,REAL Corning (full),80,1,1,0,1
+0,3,svct,REAL Corning (full),87,1,1,1,1
+0,3,svct,REAL Corning (full),92,1,1,0,1
+0,3,svct,REAL Corning (full),96,1,1,1,1
+0,3,svct,REAL Corning (full),126,1,1,1,1
+0,3,svct,REAL Corning (full),128,1,1,1,1
+0,3,svct,REAL Corning (full),130,1,1,0,1
+0,3,svct,REAL Corning (full),135,1,1,0,1
+0,3,svct,REAL Corning (full),136,1,1,0,1
+0,3,svct,REAL Corning (full),140,1,1,0,1
+0,3,svct,REAL Corning (full),156,1,1,0,1
+0,3,svct,REAL Corning (full),157,1,1,0,1
+0,3,svct,REAL Corning (full),162,2,2,1,1
+0,3,svct,REAL Corning (full),171,2,2,1,1
+0,3,svct,REAL Corning (full),172,2,2,1,1
+0,3,svct,REAL Corning (full),174,2,2,1,1
+0,3,svct,REAL Corning (full),177,2,2,1,1
+0,3,svct,REAL Corning (full),186,2,2,1,1
+0,3,svct,REAL Corning (full),188,2,2,1,1
+0,3,svct,REAL Corning (full),189,2,2,1,1
+0,3,svct,REAL Corning (full),193,2,2,2,1
+0,3,svct,REAL Corning (full),202,2,2,1,1
+0,3,svct,REAL Corning (full),203,2,0,1,1
+0,3,svct,REAL Corning (full),207,2,0,1,1
+0,3,svct,REAL Corning (full),209,2,2,2,0
+0,3,svct,REAL Corning (full),218,2,2,1,1
+0,3,svct,REAL Corning -> generic_rgb,3,0,0,2,2
+0,3,svct,REAL Corning -> generic_rgb,8,0,0,1,2
+0,3,svct,REAL Corning -> generic_rgb,9,0,0,1,1
+0,3,svct,REAL Corning -> generic_rgb,23,0,0,2,2
+0,3,svct,REAL Corning -> generic_rgb,27,0,0,0,1
+0,3,svct,REAL Corning -> generic_rgb,31,0,0,2,1
+0,3,svct,REAL Corning -> generic_rgb,32,0,0,2,1
+0,3,svct,REAL Corning -> generic_rgb,35,0,0,0,1
+0,3,svct,REAL Corning -> generic_rgb,39,0,0,2,1
+0,3,svct,REAL Corning -> generic_rgb,48,0,1,1,1
+0,3,svct,REAL Corning -> generic_rgb,49,0,0,1,1
+0,3,svct,REAL Corning -> generic_rgb,50,0,0,1,1
+0,3,svct,REAL Corning -> generic_rgb,51,0,0,1,1
+0,3,svct,REAL Corning -> generic_rgb,56,0,1,1,1
+0,3,svct,REAL Corning -> generic_rgb,57,0,0,1,1
+0,3,svct,REAL Corning -> generic_rgb,59,0,0,2,1
+0,3,svct,REAL Corning -> generic_rgb,67,0,0,2,1
+0,3,svct,REAL Corning -> generic_rgb,79,0,0,2,1
+0,3,svct,REAL Corning -> generic_rgb,80,1,1,0,1
+0,3,svct,REAL Corning -> generic_rgb,87,1,1,1,1
+0,3,svct,REAL Corning -> generic_rgb,92,1,1,0,1
+0,3,svct,REAL Corning -> generic_rgb,96,1,1,1,1
+0,3,svct,REAL Corning -> generic_rgb,126,1,1,1,1
+0,3,svct,REAL Corning -> generic_rgb,128,1,1,1,1
+0,3,svct,REAL Corning -> generic_rgb,130,1,1,0,1
+0,3,svct,REAL Corning -> generic_rgb,135,1,1,0,1
+0,3,svct,REAL Corning -> generic_rgb,136,1,1,0,1
+0,3,svct,REAL Corning -> generic_rgb,140,1,1,0,1
+0,3,svct,REAL Corning -> generic_rgb,156,1,1,0,1
+0,3,svct,REAL Corning -> generic_rgb,157,1,1,0,1
+0,3,svct,REAL Corning -> generic_rgb,162,2,2,1,1
+0,3,svct,REAL Corning -> generic_rgb,171,2,1,1,1
+0,3,svct,REAL Corning -> generic_rgb,172,2,2,1,1
+0,3,svct,REAL Corning -> generic_rgb,174,2,2,1,1
+0,3,svct,REAL Corning -> generic_rgb,177,2,2,1,1
+0,3,svct,REAL Corning -> generic_rgb,186,2,2,1,1
+0,3,svct,REAL Corning -> generic_rgb,188,2,2,1,1
+0,3,svct,REAL Corning -> generic_rgb,189,2,2,1,1
+0,3,svct,REAL Corning -> generic_rgb,193,2,2,2,1
+0,3,svct,REAL Corning -> generic_rgb,202,2,2,1,1
+0,3,svct,REAL Corning -> generic_rgb,203,2,2,1,1
+0,3,svct,REAL Corning -> generic_rgb,207,2,1,1,1
+0,3,svct,REAL Corning -> generic_rgb,209,2,2,2,1
+0,3,svct,REAL Corning -> generic_rgb,218,2,2,1,1
+0,3,svct_tok,FX10 (same camera),3,0,0,2,1
+0,3,svct_tok,FX10 (same camera),8,0,0,1,1
+0,3,svct_tok,FX10 (same camera),9,0,0,1,1
+0,3,svct_tok,FX10 (same camera),23,0,0,2,1
+0,3,svct_tok,FX10 (same camera),27,0,0,0,1
+0,3,svct_tok,FX10 (same camera),31,0,0,2,1
+0,3,svct_tok,FX10 (same camera),32,0,0,2,1
+0,3,svct_tok,FX10 (same camera),35,0,0,0,1
+0,3,svct_tok,FX10 (same camera),39,0,0,2,1
+0,3,svct_tok,FX10 (same camera),48,0,0,1,1
+0,3,svct_tok,FX10 (same camera),49,0,0,1,1
+0,3,svct_tok,FX10 (same camera),50,0,0,1,1
+0,3,svct_tok,FX10 (same camera),51,0,0,1,1
+0,3,svct_tok,FX10 (same camera),56,0,0,1,1
+0,3,svct_tok,FX10 (same camera),57,0,0,1,1
+0,3,svct_tok,FX10 (same camera),59,0,0,2,1
+0,3,svct_tok,FX10 (same camera),67,0,0,2,1
+0,3,svct_tok,FX10 (same camera),79,0,0,2,1
+0,3,svct_tok,FX10 (same camera),80,1,1,0,2
+0,3,svct_tok,FX10 (same camera),87,1,1,1,1
+0,3,svct_tok,FX10 (same camera),92,1,1,0,2
+0,3,svct_tok,FX10 (same camera),96,1,1,1,1
+0,3,svct_tok,FX10 (same camera),126,1,1,1,1
+0,3,svct_tok,FX10 (same camera),128,1,1,1,1
+0,3,svct_tok,FX10 (same camera),130,1,1,0,2
+0,3,svct_tok,FX10 (same camera),135,1,1,0,1
+0,3,svct_tok,FX10 (same camera),136,1,1,0,1
+0,3,svct_tok,FX10 (same camera),140,1,1,0,2
+0,3,svct_tok,FX10 (same camera),156,1,1,0,2
+0,3,svct_tok,FX10 (same camera),157,1,1,0,1
+0,3,svct_tok,FX10 (same camera),162,2,2,1,1
+0,3,svct_tok,FX10 (same camera),171,2,2,1,1
+0,3,svct_tok,FX10 (same camera),172,2,2,1,1
+0,3,svct_tok,FX10 (same camera),174,2,2,1,1
+0,3,svct_tok,FX10 (same camera),177,2,2,1,1
+0,3,svct_tok,FX10 (same camera),186,2,2,1,1
+0,3,svct_tok,FX10 (same camera),188,2,2,1,1
+0,3,svct_tok,FX10 (same camera),189,2,2,1,1
+0,3,svct_tok,FX10 (same camera),193,2,2,2,1
+0,3,svct_tok,FX10 (same camera),202,2,2,1,1
+0,3,svct_tok,FX10 (same camera),203,2,2,1,1
+0,3,svct_tok,FX10 (same camera),207,2,0,1,1
+0,3,svct_tok,FX10 (same camera),209,2,2,2,0
+0,3,svct_tok,FX10 (same camera),218,2,2,1,1
+0,3,svct_tok,REAL Corning (full),3,0,0,2,1
+0,3,svct_tok,REAL Corning (full),8,0,0,1,1
+0,3,svct_tok,REAL Corning (full),9,0,0,1,1
+0,3,svct_tok,REAL Corning (full),23,0,0,2,2
+0,3,svct_tok,REAL Corning (full),27,0,0,0,1
+0,3,svct_tok,REAL Corning (full),31,0,0,2,1
+0,3,svct_tok,REAL Corning (full),32,0,0,2,1
+0,3,svct_tok,REAL Corning (full),35,0,0,0,1
+0,3,svct_tok,REAL Corning (full),39,0,0,2,1
+0,3,svct_tok,REAL Corning (full),48,0,0,1,1
+0,3,svct_tok,REAL Corning (full),49,0,0,1,1
+0,3,svct_tok,REAL Corning (full),50,0,0,1,1
+0,3,svct_tok,REAL Corning (full),51,0,0,1,1
+0,3,svct_tok,REAL Corning (full),56,0,0,1,2
+0,3,svct_tok,REAL Corning (full),57,0,0,1,1
+0,3,svct_tok,REAL Corning (full),59,0,0,2,1
+0,3,svct_tok,REAL Corning (full),67,0,0,2,1
+0,3,svct_tok,REAL Corning (full),79,0,0,2,1
+0,3,svct_tok,REAL Corning (full),80,1,1,0,1
+0,3,svct_tok,REAL Corning (full),87,1,1,1,1
+0,3,svct_tok,REAL Corning (full),92,1,1,0,1
+0,3,svct_tok,REAL Corning (full),96,1,1,1,1
+0,3,svct_tok,REAL Corning (full),126,1,1,1,1
+0,3,svct_tok,REAL Corning (full),128,1,1,1,1
+0,3,svct_tok,REAL Corning (full),130,1,1,0,1
+0,3,svct_tok,REAL Corning (full),135,1,1,0,1
+0,3,svct_tok,REAL Corning (full),136,1,1,0,1
+0,3,svct_tok,REAL Corning (full),140,1,1,0,1
+0,3,svct_tok,REAL Corning (full),156,1,1,0,1
+0,3,svct_tok,REAL Corning (full),157,1,1,0,1
+0,3,svct_tok,REAL Corning (full),162,2,2,1,1
+0,3,svct_tok,REAL Corning (full),171,2,2,1,1
+0,3,svct_tok,REAL Corning (full),172,2,2,1,1
+0,3,svct_tok,REAL Corning (full),174,2,2,1,1
+0,3,svct_tok,REAL Corning (full),177,2,2,1,1
+0,3,svct_tok,REAL Corning (full),186,2,2,1,1
+0,3,svct_tok,REAL Corning (full),188,2,2,1,1
+0,3,svct_tok,REAL Corning (full),189,2,2,1,1
+0,3,svct_tok,REAL Corning (full),193,2,2,2,1
+0,3,svct_tok,REAL Corning (full),202,2,2,1,1
+0,3,svct_tok,REAL Corning (full),203,2,2,1,1
+0,3,svct_tok,REAL Corning (full),207,2,0,1,1
+0,3,svct_tok,REAL Corning (full),209,2,2,2,0
+0,3,svct_tok,REAL Corning (full),218,2,2,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,3,0,0,2,1
+0,3,svct_tok,REAL Corning -> generic_rgb,8,0,0,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,9,0,0,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,23,0,0,2,1
+0,3,svct_tok,REAL Corning -> generic_rgb,27,0,0,0,1
+0,3,svct_tok,REAL Corning -> generic_rgb,31,0,0,2,1
+0,3,svct_tok,REAL Corning -> generic_rgb,32,0,0,2,1
+0,3,svct_tok,REAL Corning -> generic_rgb,35,0,0,0,1
+0,3,svct_tok,REAL Corning -> generic_rgb,39,0,0,2,1
+0,3,svct_tok,REAL Corning -> generic_rgb,48,0,0,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,49,0,0,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,50,0,0,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,51,0,0,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,56,0,1,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,57,0,0,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,59,0,0,2,1
+0,3,svct_tok,REAL Corning -> generic_rgb,67,0,0,2,1
+0,3,svct_tok,REAL Corning -> generic_rgb,79,0,0,2,1
+0,3,svct_tok,REAL Corning -> generic_rgb,80,1,1,0,1
+0,3,svct_tok,REAL Corning -> generic_rgb,87,1,0,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,92,1,1,0,1
+0,3,svct_tok,REAL Corning -> generic_rgb,96,1,1,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,126,1,1,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,128,1,1,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,130,1,1,0,1
+0,3,svct_tok,REAL Corning -> generic_rgb,135,1,1,0,1
+0,3,svct_tok,REAL Corning -> generic_rgb,136,1,1,0,1
+0,3,svct_tok,REAL Corning -> generic_rgb,140,1,1,0,1
+0,3,svct_tok,REAL Corning -> generic_rgb,156,1,1,0,1
+0,3,svct_tok,REAL Corning -> generic_rgb,157,1,1,0,2
+0,3,svct_tok,REAL Corning -> generic_rgb,162,2,2,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,171,2,1,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,172,2,2,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,174,2,2,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,177,2,2,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,186,2,2,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,188,2,2,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,189,2,2,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,193,2,2,2,1
+0,3,svct_tok,REAL Corning -> generic_rgb,202,2,2,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,203,2,2,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,207,2,0,1,1
+0,3,svct_tok,REAL Corning -> generic_rgb,209,2,2,2,0
+0,3,svct_tok,REAL Corning -> generic_rgb,218,2,2,1,1
+0,3,corning_oracle,REAL Corning (full),3,0,0,2,1
+0,3,corning_oracle,REAL Corning (full),8,0,0,1,1
+0,3,corning_oracle,REAL Corning (full),9,0,0,1,1
+0,3,corning_oracle,REAL Corning (full),23,0,0,2,1
+0,3,corning_oracle,REAL Corning (full),27,0,0,0,1
+0,3,corning_oracle,REAL Corning (full),31,0,0,2,1
+0,3,corning_oracle,REAL Corning (full),32,0,0,2,1
+0,3,corning_oracle,REAL Corning (full),35,0,0,0,1
+0,3,corning_oracle,REAL Corning (full),39,0,0,2,1
+0,3,corning_oracle,REAL Corning (full),48,0,0,1,1
+0,3,corning_oracle,REAL Corning (full),49,0,0,1,1
+0,3,corning_oracle,REAL Corning (full),50,0,0,1,1
+0,3,corning_oracle,REAL Corning (full),51,0,0,1,1
+0,3,corning_oracle,REAL Corning (full),56,0,0,1,1
+0,3,corning_oracle,REAL Corning (full),57,0,0,1,1
+0,3,corning_oracle,REAL Corning (full),59,0,0,2,1
+0,3,corning_oracle,REAL Corning (full),67,0,0,2,1
+0,3,corning_oracle,REAL Corning (full),79,0,0,2,1
+0,3,corning_oracle,REAL Corning (full),80,1,1,0,2
+0,3,corning_oracle,REAL Corning (full),87,1,1,1,1
+0,3,corning_oracle,REAL Corning (full),92,1,1,0,2
+0,3,corning_oracle,REAL Corning (full),96,1,1,1,0
+0,3,corning_oracle,REAL Corning (full),126,1,1,1,2
+0,3,corning_oracle,REAL Corning (full),128,1,1,1,2
+0,3,corning_oracle,REAL Corning (full),130,1,1,0,1
+0,3,corning_oracle,REAL Corning (full),135,1,1,0,1
+0,3,corning_oracle,REAL Corning (full),136,1,1,0,1
+0,3,corning_oracle,REAL Corning (full),140,1,1,0,1
+0,3,corning_oracle,REAL Corning (full),156,1,1,0,1
+0,3,corning_oracle,REAL Corning (full),157,1,1,0,0
+0,3,corning_oracle,REAL Corning (full),162,2,2,1,1
+0,3,corning_oracle,REAL Corning (full),171,2,2,1,1
+0,3,corning_oracle,REAL Corning (full),172,2,2,1,1
+0,3,corning_oracle,REAL Corning (full),174,2,2,1,1
+0,3,corning_oracle,REAL Corning (full),177,2,2,1,1
+0,3,corning_oracle,REAL Corning (full),186,2,2,1,1
+0,3,corning_oracle,REAL Corning (full),188,2,2,1,1
+0,3,corning_oracle,REAL Corning (full),189,2,2,1,1
+0,3,corning_oracle,REAL Corning (full),193,2,2,2,1
+0,3,corning_oracle,REAL Corning (full),202,2,2,1,1
+0,3,corning_oracle,REAL Corning (full),203,2,2,1,1
+0,3,corning_oracle,REAL Corning (full),207,2,0,1,1
+0,3,corning_oracle,REAL Corning (full),209,2,2,2,0
+0,3,corning_oracle,REAL Corning (full),218,2,2,1,1
+0,4,full,FX10 (same camera),0,0,0,1,0
+0,4,full,FX10 (same camera),6,0,0,1,1
+0,4,full,FX10 (same camera),18,0,0,0,1
+0,4,full,FX10 (same camera),20,0,0,1,1
+0,4,full,FX10 (same camera),22,0,0,1,2
+0,4,full,FX10 (same camera),37,0,0,1,1
+0,4,full,FX10 (same camera),47,0,0,1,2
+0,4,full,FX10 (same camera),77,0,0,0,1
+0,4,full,FX10 (same camera),82,1,1,2,1
+0,4,full,FX10 (same camera),89,1,1,2,2
+0,4,full,FX10 (same camera),95,1,1,0,1
+0,4,full,FX10 (same camera),97,1,1,1,1
+0,4,full,FX10 (same camera),98,1,1,1,1
+0,4,full,FX10 (same camera),105,1,1,0,0
+0,4,full,FX10 (same camera),107,1,1,0,2
+0,4,full,FX10 (same camera),113,1,1,2,0
+0,4,full,FX10 (same camera),114,1,1,2,1
+0,4,full,FX10 (same camera),115,1,1,1,0
+0,4,full,FX10 (same camera),116,1,1,1,1
+0,4,full,FX10 (same camera),119,1,1,1,1
+0,4,full,FX10 (same camera),120,1,1,1,1
+0,4,full,FX10 (same camera),121,1,1,1,2
+0,4,full,FX10 (same camera),124,1,1,2,1
+0,4,full,FX10 (same camera),127,1,1,1,1
+0,4,full,FX10 (same camera),138,1,1,0,1
+0,4,full,FX10 (same camera),139,1,1,0,1
+0,4,full,FX10 (same camera),141,1,1,1,1
+0,4,full,FX10 (same camera),142,1,1,1,1
+0,4,full,FX10 (same camera),146,1,1,2,2
+0,4,full,FX10 (same camera),147,1,1,0,0
+0,4,full,FX10 (same camera),152,1,1,2,1
+0,4,full,FX10 (same camera),153,1,1,2,0
+0,4,full,FX10 (same camera),163,2,2,1,1
+0,4,full,FX10 (same camera),164,2,2,1,1
+0,4,full,FX10 (same camera),167,2,2,1,1
+0,4,full,FX10 (same camera),168,2,2,1,1
+0,4,full,FX10 (same camera),176,2,2,0,1
+0,4,full,FX10 (same camera),179,2,2,1,1
+0,4,full,FX10 (same camera),181,2,2,2,1
+0,4,full,FX10 (same camera),197,2,2,1,1
+0,4,full,FX10 (same camera),200,2,2,1,1
+0,4,full,FX10 (same camera),201,2,2,1,1
+0,4,full,FX10 (same camera),206,2,0,2,0
+0,4,full,FX10 (same camera),212,2,2,0,1
+0,4,full,REAL Corning (full),0,0,2,1,1
+0,4,full,REAL Corning (full),6,0,0,1,1
+0,4,full,REAL Corning (full),18,0,0,0,1
+0,4,full,REAL Corning (full),20,0,0,1,1
+0,4,full,REAL Corning (full),22,0,0,1,2
+0,4,full,REAL Corning (full),37,0,0,1,1
+0,4,full,REAL Corning (full),47,0,2,1,1
+0,4,full,REAL Corning (full),77,0,0,0,1
+0,4,full,REAL Corning (full),82,1,2,2,1
+0,4,full,REAL Corning (full),89,1,2,2,1
+0,4,full,REAL Corning (full),95,1,1,0,1
+0,4,full,REAL Corning (full),97,1,2,1,1
+0,4,full,REAL Corning (full),98,1,1,1,1
+0,4,full,REAL Corning (full),105,1,1,0,1
+0,4,full,REAL Corning (full),107,1,1,0,1
+0,4,full,REAL Corning (full),113,1,1,2,1
+0,4,full,REAL Corning (full),114,1,1,2,1
+0,4,full,REAL Corning (full),115,1,1,1,1
+0,4,full,REAL Corning (full),116,1,1,1,1
+0,4,full,REAL Corning (full),119,1,1,1,1
+0,4,full,REAL Corning (full),120,1,1,1,1
+0,4,full,REAL Corning (full),121,1,1,1,1
+0,4,full,REAL Corning (full),124,1,1,2,1
+0,4,full,REAL Corning (full),127,1,1,1,1
+0,4,full,REAL Corning (full),138,1,2,0,1
+0,4,full,REAL Corning (full),139,1,2,0,1
+0,4,full,REAL Corning (full),141,1,2,1,1
+0,4,full,REAL Corning (full),142,1,1,1,1
+0,4,full,REAL Corning (full),146,1,2,2,1
+0,4,full,REAL Corning (full),147,1,2,0,1
+0,4,full,REAL Corning (full),152,1,1,2,1
+0,4,full,REAL Corning (full),153,1,1,2,1
+0,4,full,REAL Corning (full),163,2,2,1,1
+0,4,full,REAL Corning (full),164,2,2,1,1
+0,4,full,REAL Corning (full),167,2,2,1,1
+0,4,full,REAL Corning (full),168,2,2,1,1
+0,4,full,REAL Corning (full),176,2,2,0,1
+0,4,full,REAL Corning (full),179,2,2,1,1
+0,4,full,REAL Corning (full),181,2,2,2,1
+0,4,full,REAL Corning (full),197,2,2,1,1
+0,4,full,REAL Corning (full),200,2,2,1,1
+0,4,full,REAL Corning (full),201,2,2,1,1
+0,4,full,REAL Corning (full),206,2,2,2,1
+0,4,full,REAL Corning (full),212,2,2,0,1
+0,4,full,REAL Corning -> generic_rgb,0,0,2,1,1
+0,4,full,REAL Corning -> generic_rgb,6,0,2,1,1
+0,4,full,REAL Corning -> generic_rgb,18,0,2,0,1
+0,4,full,REAL Corning -> generic_rgb,20,0,0,1,2
+0,4,full,REAL Corning -> generic_rgb,22,0,0,1,2
+0,4,full,REAL Corning -> generic_rgb,37,0,2,1,2
+0,4,full,REAL Corning -> generic_rgb,47,0,2,1,1
+0,4,full,REAL Corning -> generic_rgb,77,0,0,0,2
+0,4,full,REAL Corning -> generic_rgb,82,1,2,2,0
+0,4,full,REAL Corning -> generic_rgb,89,1,0,2,2
+0,4,full,REAL Corning -> generic_rgb,95,1,0,0,2
+0,4,full,REAL Corning -> generic_rgb,97,1,2,1,0
+0,4,full,REAL Corning -> generic_rgb,98,1,0,1,2
+0,4,full,REAL Corning -> generic_rgb,105,1,0,0,2
+0,4,full,REAL Corning -> generic_rgb,107,1,0,0,2
+0,4,full,REAL Corning -> generic_rgb,113,1,0,2,2
+0,4,full,REAL Corning -> generic_rgb,114,1,0,2,2
+0,4,full,REAL Corning -> generic_rgb,115,1,0,1,2
+0,4,full,REAL Corning -> generic_rgb,116,1,0,1,2
+0,4,full,REAL Corning -> generic_rgb,119,1,0,1,2
+0,4,full,REAL Corning -> generic_rgb,120,1,0,1,2
+0,4,full,REAL Corning -> generic_rgb,121,1,0,1,0
+0,4,full,REAL Corning -> generic_rgb,124,1,0,2,2
+0,4,full,REAL Corning -> generic_rgb,127,1,0,1,2
+0,4,full,REAL Corning -> generic_rgb,138,1,2,0,0
+0,4,full,REAL Corning -> generic_rgb,139,1,2,0,2
+0,4,full,REAL Corning -> generic_rgb,141,1,2,1,2
+0,4,full,REAL Corning -> generic_rgb,142,1,0,1,2
+0,4,full,REAL Corning -> generic_rgb,146,1,2,2,0
+0,4,full,REAL Corning -> generic_rgb,147,1,2,0,0
+0,4,full,REAL Corning -> generic_rgb,152,1,0,2,2
+0,4,full,REAL Corning -> generic_rgb,153,1,0,2,2
+0,4,full,REAL Corning -> generic_rgb,163,2,2,1,0
+0,4,full,REAL Corning -> generic_rgb,164,2,2,1,0
+0,4,full,REAL Corning -> generic_rgb,167,2,2,1,2
+0,4,full,REAL Corning -> generic_rgb,168,2,2,1,2
+0,4,full,REAL Corning -> generic_rgb,176,2,2,0,2
+0,4,full,REAL Corning -> generic_rgb,179,2,2,1,2
+0,4,full,REAL Corning -> generic_rgb,181,2,2,2,2
+0,4,full,REAL Corning -> generic_rgb,197,2,2,1,2
+0,4,full,REAL Corning -> generic_rgb,200,2,2,1,1
+0,4,full,REAL Corning -> generic_rgb,201,2,2,1,1
+0,4,full,REAL Corning -> generic_rgb,206,2,2,2,2
+0,4,full,REAL Corning -> generic_rgb,212,2,2,0,2
+0,4,svct,FX10 (same camera),0,0,0,1,1
+0,4,svct,FX10 (same camera),6,0,0,1,1
+0,4,svct,FX10 (same camera),18,0,0,0,1
+0,4,svct,FX10 (same camera),20,0,0,1,1
+0,4,svct,FX10 (same camera),22,0,0,1,1
+0,4,svct,FX10 (same camera),37,0,0,1,1
+0,4,svct,FX10 (same camera),47,0,0,1,1
+0,4,svct,FX10 (same camera),77,0,0,0,1
+0,4,svct,FX10 (same camera),82,1,1,2,1
+0,4,svct,FX10 (same camera),89,1,1,2,1
+0,4,svct,FX10 (same camera),95,1,1,0,1
+0,4,svct,FX10 (same camera),97,1,1,1,0
+0,4,svct,FX10 (same camera),98,1,1,1,0
+0,4,svct,FX10 (same camera),105,1,1,0,0
+0,4,svct,FX10 (same camera),107,1,1,0,0
+0,4,svct,FX10 (same camera),113,1,1,2,0
+0,4,svct,FX10 (same camera),114,1,1,2,1
+0,4,svct,FX10 (same camera),115,1,1,1,1
+0,4,svct,FX10 (same camera),116,1,1,1,1
+0,4,svct,FX10 (same camera),119,1,1,1,1
+0,4,svct,FX10 (same camera),120,1,1,1,0
+0,4,svct,FX10 (same camera),121,1,1,1,0
+0,4,svct,FX10 (same camera),124,1,1,2,1
+0,4,svct,FX10 (same camera),127,1,1,1,0
+0,4,svct,FX10 (same camera),138,1,1,0,1
+0,4,svct,FX10 (same camera),139,1,1,0,1
+0,4,svct,FX10 (same camera),141,1,1,1,1
+0,4,svct,FX10 (same camera),142,1,1,1,1
+0,4,svct,FX10 (same camera),146,1,1,2,1
+0,4,svct,FX10 (same camera),147,1,1,0,0
+0,4,svct,FX10 (same camera),152,1,1,2,0
+0,4,svct,FX10 (same camera),153,1,1,2,0
+0,4,svct,FX10 (same camera),163,2,2,1,1
+0,4,svct,FX10 (same camera),164,2,2,1,1
+0,4,svct,FX10 (same camera),167,2,2,1,1
+0,4,svct,FX10 (same camera),168,2,2,1,1
+0,4,svct,FX10 (same camera),176,2,2,0,1
+0,4,svct,FX10 (same camera),179,2,2,1,1
+0,4,svct,FX10 (same camera),181,2,2,2,1
+0,4,svct,FX10 (same camera),197,2,2,1,1
+0,4,svct,FX10 (same camera),200,2,2,1,1
+0,4,svct,FX10 (same camera),201,2,2,1,1
+0,4,svct,FX10 (same camera),206,2,0,2,2
+0,4,svct,FX10 (same camera),212,2,2,0,1
+0,4,svct,REAL Corning (full),0,0,0,1,1
+0,4,svct,REAL Corning (full),6,0,0,1,1
+0,4,svct,REAL Corning (full),18,0,0,0,1
+0,4,svct,REAL Corning (full),20,0,0,1,1
+0,4,svct,REAL Corning (full),22,0,0,1,1
+0,4,svct,REAL Corning (full),37,0,0,1,1
+0,4,svct,REAL Corning (full),47,0,0,1,1
+0,4,svct,REAL Corning (full),77,0,0,0,1
+0,4,svct,REAL Corning (full),82,1,2,2,1
+0,4,svct,REAL Corning (full),89,1,1,2,1
+0,4,svct,REAL Corning (full),95,1,1,0,1
+0,4,svct,REAL Corning (full),97,1,1,1,1
+0,4,svct,REAL Corning (full),98,1,1,1,1
+0,4,svct,REAL Corning (full),105,1,1,0,0
+0,4,svct,REAL Corning (full),107,1,1,0,0
+0,4,svct,REAL Corning (full),113,1,1,2,1
+0,4,svct,REAL Corning (full),114,1,1,2,1
+0,4,svct,REAL Corning (full),115,1,1,1,1
+0,4,svct,REAL Corning (full),116,1,1,1,1
+0,4,svct,REAL Corning (full),119,1,1,1,1
+0,4,svct,REAL Corning (full),120,1,1,1,1
+0,4,svct,REAL Corning (full),121,1,1,1,1
+0,4,svct,REAL Corning (full),124,1,1,2,1
+0,4,svct,REAL Corning (full),127,1,1,1,1
+0,4,svct,REAL Corning (full),138,1,2,0,1
+0,4,svct,REAL Corning (full),139,1,1,0,1
+0,4,svct,REAL Corning (full),141,1,1,1,1
+0,4,svct,REAL Corning (full),142,1,1,1,1
+0,4,svct,REAL Corning (full),146,1,2,2,1
+0,4,svct,REAL Corning (full),147,1,1,0,1
+0,4,svct,REAL Corning (full),152,1,1,2,1
+0,4,svct,REAL Corning (full),153,1,1,2,1
+0,4,svct,REAL Corning (full),163,2,2,1,1
+0,4,svct,REAL Corning (full),164,2,2,1,1
+0,4,svct,REAL Corning (full),167,2,2,1,1
+0,4,svct,REAL Corning (full),168,2,2,1,1
+0,4,svct,REAL Corning (full),176,2,2,0,1
+0,4,svct,REAL Corning (full),179,2,2,1,1
+0,4,svct,REAL Corning (full),181,2,2,2,1
+0,4,svct,REAL Corning (full),197,2,2,1,1
+0,4,svct,REAL Corning (full),200,2,2,1,1
+0,4,svct,REAL Corning (full),201,2,2,1,1
+0,4,svct,REAL Corning (full),206,2,0,2,1
+0,4,svct,REAL Corning (full),212,2,2,0,1
+0,4,svct,REAL Corning -> generic_rgb,0,0,0,1,1
+0,4,svct,REAL Corning -> generic_rgb,6,0,0,1,1
+0,4,svct,REAL Corning -> generic_rgb,18,0,0,0,1
+0,4,svct,REAL Corning -> generic_rgb,20,0,0,1,2
+0,4,svct,REAL Corning -> generic_rgb,22,0,1,1,1
+0,4,svct,REAL Corning -> generic_rgb,37,0,0,1,1
+0,4,svct,REAL Corning -> generic_rgb,47,0,0,1,1
+0,4,svct,REAL Corning -> generic_rgb,77,0,0,0,1
+0,4,svct,REAL Corning -> generic_rgb,82,1,1,2,1
+0,4,svct,REAL Corning -> generic_rgb,89,1,1,2,1
+0,4,svct,REAL Corning -> generic_rgb,95,1,1,0,1
+0,4,svct,REAL Corning -> generic_rgb,97,1,1,1,1
+0,4,svct,REAL Corning -> generic_rgb,98,1,1,1,1
+0,4,svct,REAL Corning -> generic_rgb,105,1,1,0,1
+0,4,svct,REAL Corning -> generic_rgb,107,1,1,0,1
+0,4,svct,REAL Corning -> generic_rgb,113,1,1,2,1
+0,4,svct,REAL Corning -> generic_rgb,114,1,1,2,1
+0,4,svct,REAL Corning -> generic_rgb,115,1,1,1,1
+0,4,svct,REAL Corning -> generic_rgb,116,1,1,1,1
+0,4,svct,REAL Corning -> generic_rgb,119,1,1,1,1
+0,4,svct,REAL Corning -> generic_rgb,120,1,1,1,1
+0,4,svct,REAL Corning -> generic_rgb,121,1,1,1,1
+0,4,svct,REAL Corning -> generic_rgb,124,1,1,2,2
+0,4,svct,REAL Corning -> generic_rgb,127,1,1,1,1
+0,4,svct,REAL Corning -> generic_rgb,138,1,2,0,1
+0,4,svct,REAL Corning -> generic_rgb,139,1,1,0,1
+0,4,svct,REAL Corning -> generic_rgb,141,1,0,1,1
+0,4,svct,REAL Corning -> generic_rgb,142,1,0,1,2
+0,4,svct,REAL Corning -> generic_rgb,146,1,1,2,1
+0,4,svct,REAL Corning -> generic_rgb,147,1,1,0,1
+0,4,svct,REAL Corning -> generic_rgb,152,1,1,2,1
+0,4,svct,REAL Corning -> generic_rgb,153,1,1,2,1
+0,4,svct,REAL Corning -> generic_rgb,163,2,2,1,1
+0,4,svct,REAL Corning -> generic_rgb,164,2,2,1,1
+0,4,svct,REAL Corning -> generic_rgb,167,2,2,1,1
+0,4,svct,REAL Corning -> generic_rgb,168,2,2,1,1
+0,4,svct,REAL Corning -> generic_rgb,176,2,2,0,1
+0,4,svct,REAL Corning -> generic_rgb,179,2,2,1,1
+0,4,svct,REAL Corning -> generic_rgb,181,2,2,2,1
+0,4,svct,REAL Corning -> generic_rgb,197,2,1,1,1
+0,4,svct,REAL Corning -> generic_rgb,200,2,2,1,1
+0,4,svct,REAL Corning -> generic_rgb,201,2,2,1,1
+0,4,svct,REAL Corning -> generic_rgb,206,2,0,2,1
+0,4,svct,REAL Corning -> generic_rgb,212,2,2,0,1
+0,4,svct_tok,FX10 (same camera),0,0,0,1,1
+0,4,svct_tok,FX10 (same camera),6,0,0,1,1
+0,4,svct_tok,FX10 (same camera),18,0,0,0,1
+0,4,svct_tok,FX10 (same camera),20,0,0,1,1
+0,4,svct_tok,FX10 (same camera),22,0,0,1,2
+0,4,svct_tok,FX10 (same camera),37,0,0,1,1
+0,4,svct_tok,FX10 (same camera),47,0,0,1,1
+0,4,svct_tok,FX10 (same camera),77,0,0,0,1
+0,4,svct_tok,FX10 (same camera),82,1,2,2,1
+0,4,svct_tok,FX10 (same camera),89,1,1,2,1
+0,4,svct_tok,FX10 (same camera),95,1,1,0,0
+0,4,svct_tok,FX10 (same camera),97,1,1,1,1
+0,4,svct_tok,FX10 (same camera),98,1,1,1,0
+0,4,svct_tok,FX10 (same camera),105,1,1,0,0
+0,4,svct_tok,FX10 (same camera),107,1,1,0,0
+0,4,svct_tok,FX10 (same camera),113,1,1,2,0
+0,4,svct_tok,FX10 (same camera),114,1,1,2,0
+0,4,svct_tok,FX10 (same camera),115,1,1,1,1
+0,4,svct_tok,FX10 (same camera),116,1,1,1,1
+0,4,svct_tok,FX10 (same camera),119,1,1,1,0
+0,4,svct_tok,FX10 (same camera),120,1,1,1,1
+0,4,svct_tok,FX10 (same camera),121,1,1,1,0
+0,4,svct_tok,FX10 (same camera),124,1,1,2,1
+0,4,svct_tok,FX10 (same camera),127,1,1,1,0
+0,4,svct_tok,FX10 (same camera),138,1,1,0,1
+0,4,svct_tok,FX10 (same camera),139,1,1,0,1
+0,4,svct_tok,FX10 (same camera),141,1,2,1,1
+0,4,svct_tok,FX10 (same camera),142,1,1,1,1
+0,4,svct_tok,FX10 (same camera),146,1,2,2,1
+0,4,svct_tok,FX10 (same camera),147,1,1,0,0
+0,4,svct_tok,FX10 (same camera),152,1,1,2,0
+0,4,svct_tok,FX10 (same camera),153,1,1,2,0
+0,4,svct_tok,FX10 (same camera),163,2,2,1,1
+0,4,svct_tok,FX10 (same camera),164,2,2,1,1
+0,4,svct_tok,FX10 (same camera),167,2,2,1,1
+0,4,svct_tok,FX10 (same camera),168,2,2,1,1
+0,4,svct_tok,FX10 (same camera),176,2,2,0,1
+0,4,svct_tok,FX10 (same camera),179,2,2,1,1
+0,4,svct_tok,FX10 (same camera),181,2,2,2,1
+0,4,svct_tok,FX10 (same camera),197,2,2,1,1
+0,4,svct_tok,FX10 (same camera),200,2,2,1,1
+0,4,svct_tok,FX10 (same camera),201,2,2,1,1
+0,4,svct_tok,FX10 (same camera),206,2,0,2,1
+0,4,svct_tok,FX10 (same camera),212,2,2,0,1
+0,4,svct_tok,REAL Corning (full),0,0,0,1,1
+0,4,svct_tok,REAL Corning (full),6,0,0,1,1
+0,4,svct_tok,REAL Corning (full),18,0,0,0,1
+0,4,svct_tok,REAL Corning (full),20,0,0,1,2
+0,4,svct_tok,REAL Corning (full),22,0,0,1,2
+0,4,svct_tok,REAL Corning (full),37,0,0,1,1
+0,4,svct_tok,REAL Corning (full),47,0,0,1,1
+0,4,svct_tok,REAL Corning (full),77,0,0,0,1
+0,4,svct_tok,REAL Corning (full),82,1,2,2,1
+0,4,svct_tok,REAL Corning (full),89,1,2,2,1
+0,4,svct_tok,REAL Corning (full),95,1,1,0,1
+0,4,svct_tok,REAL Corning (full),97,1,1,1,1
+0,4,svct_tok,REAL Corning (full),98,1,1,1,1
+0,4,svct_tok,REAL Corning (full),105,1,1,0,1
+0,4,svct_tok,REAL Corning (full),107,1,1,0,1
+0,4,svct_tok,REAL Corning (full),113,1,1,2,1
+0,4,svct_tok,REAL Corning (full),114,1,1,2,1
+0,4,svct_tok,REAL Corning (full),115,1,1,1,1
+0,4,svct_tok,REAL Corning (full),116,1,1,1,1
+0,4,svct_tok,REAL Corning (full),119,1,1,1,1
+0,4,svct_tok,REAL Corning (full),120,1,1,1,1
+0,4,svct_tok,REAL Corning (full),121,1,1,1,1
+0,4,svct_tok,REAL Corning (full),124,1,1,2,1
+0,4,svct_tok,REAL Corning (full),127,1,1,1,1
+0,4,svct_tok,REAL Corning (full),138,1,2,0,1
+0,4,svct_tok,REAL Corning (full),139,1,2,0,1
+0,4,svct_tok,REAL Corning (full),141,1,2,1,1
+0,4,svct_tok,REAL Corning (full),142,1,1,1,1
+0,4,svct_tok,REAL Corning (full),146,1,2,2,1
+0,4,svct_tok,REAL Corning (full),147,1,1,0,1
+0,4,svct_tok,REAL Corning (full),152,1,1,2,1
+0,4,svct_tok,REAL Corning (full),153,1,1,2,1
+0,4,svct_tok,REAL Corning (full),163,2,2,1,1
+0,4,svct_tok,REAL Corning (full),164,2,2,1,1
+0,4,svct_tok,REAL Corning (full),167,2,2,1,1
+0,4,svct_tok,REAL Corning (full),168,2,2,1,1
+0,4,svct_tok,REAL Corning (full),176,2,2,0,1
+0,4,svct_tok,REAL Corning (full),179,2,2,1,1
+0,4,svct_tok,REAL Corning (full),181,2,2,2,1
+0,4,svct_tok,REAL Corning (full),197,2,2,1,1
+0,4,svct_tok,REAL Corning (full),200,2,2,1,1
+0,4,svct_tok,REAL Corning (full),201,2,2,1,1
+0,4,svct_tok,REAL Corning (full),206,2,0,2,1
+0,4,svct_tok,REAL Corning (full),212,2,2,0,1
+0,4,svct_tok,REAL Corning -> generic_rgb,0,0,0,1,1
+0,4,svct_tok,REAL Corning -> generic_rgb,6,0,0,1,1
+0,4,svct_tok,REAL Corning -> generic_rgb,18,0,0,0,1
+0,4,svct_tok,REAL Corning -> generic_rgb,20,0,0,1,1
+0,4,svct_tok,REAL Corning -> generic_rgb,22,0,1,1,2
+0,4,svct_tok,REAL Corning -> generic_rgb,37,0,0,1,1
+0,4,svct_tok,REAL Corning -> generic_rgb,47,0,0,1,1
+0,4,svct_tok,REAL Corning -> generic_rgb,77,0,0,0,1
+0,4,svct_tok,REAL Corning -> generic_rgb,82,1,1,2,1
+0,4,svct_tok,REAL Corning -> generic_rgb,89,1,1,2,1
+0,4,svct_tok,REAL Corning -> generic_rgb,95,1,1,0,1
+0,4,svct_tok,REAL Corning -> generic_rgb,97,1,1,1,1
+0,4,svct_tok,REAL Corning -> generic_rgb,98,1,1,1,2
+0,4,svct_tok,REAL Corning -> generic_rgb,105,1,1,0,2
+0,4,svct_tok,REAL Corning -> generic_rgb,107,1,1,0,2
+0,4,svct_tok,REAL Corning -> generic_rgb,113,1,1,2,1
+0,4,svct_tok,REAL Corning -> generic_rgb,114,1,1,2,1
+0,4,svct_tok,REAL Corning -> generic_rgb,115,1,1,1,2
+0,4,svct_tok,REAL Corning -> generic_rgb,116,1,0,1,1
+0,4,svct_tok,REAL Corning -> generic_rgb,119,1,1,1,2
+0,4,svct_tok,REAL Corning -> generic_rgb,120,1,1,1,1
+0,4,svct_tok,REAL Corning -> generic_rgb,121,1,1,1,1
+0,4,svct_tok,REAL Corning -> generic_rgb,124,1,0,2,2
+0,4,svct_tok,REAL Corning -> generic_rgb,127,1,1,1,2
+0,4,svct_tok,REAL Corning -> generic_rgb,138,1,2,0,1
+0,4,svct_tok,REAL Corning -> generic_rgb,139,1,1,0,1
+0,4,svct_tok,REAL Corning -> generic_rgb,141,1,0,1,1
+0,4,svct_tok,REAL Corning -> generic_rgb,142,1,0,1,1
+0,4,svct_tok,REAL Corning -> generic_rgb,146,1,1,2,1
+0,4,svct_tok,REAL Corning -> generic_rgb,147,1,1,0,1
+0,4,svct_tok,REAL Corning -> generic_rgb,152,1,1,2,1
+0,4,svct_tok,REAL Corning -> generic_rgb,153,1,1,2,1
+0,4,svct_tok,REAL Corning -> generic_rgb,163,2,1,1,1
+0,4,svct_tok,REAL Corning -> generic_rgb,164,2,2,1,1
+0,4,svct_tok,REAL Corning -> generic_rgb,167,2,2,1,1
+0,4,svct_tok,REAL Corning -> generic_rgb,168,2,2,1,1
+0,4,svct_tok,REAL Corning -> generic_rgb,176,2,2,0,1
+0,4,svct_tok,REAL Corning -> generic_rgb,179,2,2,1,1
+0,4,svct_tok,REAL Corning -> generic_rgb,181,2,2,2,1
+0,4,svct_tok,REAL Corning -> generic_rgb,197,2,1,1,1
+0,4,svct_tok,REAL Corning -> generic_rgb,200,2,2,1,1
+0,4,svct_tok,REAL Corning -> generic_rgb,201,2,2,1,1
+0,4,svct_tok,REAL Corning -> generic_rgb,206,2,0,2,1
+0,4,svct_tok,REAL Corning -> generic_rgb,212,2,2,0,0
+0,4,corning_oracle,REAL Corning (full),0,0,0,1,0
+0,4,corning_oracle,REAL Corning (full),6,0,0,1,1
+0,4,corning_oracle,REAL Corning (full),18,0,0,0,1
+0,4,corning_oracle,REAL Corning (full),20,0,0,1,1
+0,4,corning_oracle,REAL Corning (full),22,0,0,1,2
+0,4,corning_oracle,REAL Corning (full),37,0,0,1,1
+0,4,corning_oracle,REAL Corning (full),47,0,0,1,2
+0,4,corning_oracle,REAL Corning (full),77,0,0,0,1
+0,4,corning_oracle,REAL Corning (full),82,1,1,2,1
+0,4,corning_oracle,REAL Corning (full),89,1,1,2,1
+0,4,corning_oracle,REAL Corning (full),95,1,1,0,1
+0,4,corning_oracle,REAL Corning (full),97,1,1,1,0
+0,4,corning_oracle,REAL Corning (full),98,1,1,1,0
+0,4,corning_oracle,REAL Corning (full),105,1,1,0,0
+0,4,corning_oracle,REAL Corning (full),107,1,1,0,2
+0,4,corning_oracle,REAL Corning (full),113,1,1,2,1
+0,4,corning_oracle,REAL Corning (full),114,1,1,2,1
+0,4,corning_oracle,REAL Corning (full),115,1,1,1,1
+0,4,corning_oracle,REAL Corning (full),116,1,1,1,1
+0,4,corning_oracle,REAL Corning (full),119,1,1,1,1
+0,4,corning_oracle,REAL Corning (full),120,1,1,1,0
+0,4,corning_oracle,REAL Corning (full),121,1,1,1,0
+0,4,corning_oracle,REAL Corning (full),124,1,1,2,1
+0,4,corning_oracle,REAL Corning (full),127,1,1,1,0
+0,4,corning_oracle,REAL Corning (full),138,1,1,0,1
+0,4,corning_oracle,REAL Corning (full),139,1,1,0,1
+0,4,corning_oracle,REAL Corning (full),141,1,1,1,1
+0,4,corning_oracle,REAL Corning (full),142,1,1,1,1
+0,4,corning_oracle,REAL Corning (full),146,1,1,2,1
+0,4,corning_oracle,REAL Corning (full),147,1,1,0,0
+0,4,corning_oracle,REAL Corning (full),152,1,1,2,1
+0,4,corning_oracle,REAL Corning (full),153,1,1,2,0
+0,4,corning_oracle,REAL Corning (full),163,2,2,1,1
+0,4,corning_oracle,REAL Corning (full),164,2,2,1,1
+0,4,corning_oracle,REAL Corning (full),167,2,2,1,1
+0,4,corning_oracle,REAL Corning (full),168,2,2,1,2
+0,4,corning_oracle,REAL Corning (full),176,2,2,0,1
+0,4,corning_oracle,REAL Corning (full),179,2,2,1,1
+0,4,corning_oracle,REAL Corning (full),181,2,2,2,2
+0,4,corning_oracle,REAL Corning (full),197,2,2,1,1
+0,4,corning_oracle,REAL Corning (full),200,2,2,1,1
+0,4,corning_oracle,REAL Corning (full),201,2,2,1,1
+0,4,corning_oracle,REAL Corning (full),206,2,2,2,1
+0,4,corning_oracle,REAL Corning (full),212,2,2,0,1

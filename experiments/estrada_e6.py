@@ -47,6 +47,7 @@ p.add_argument("--seeds", type=int, nargs="*", default=[0, 1, 2])
 p.add_argument("--folds", type=int, default=5)
 p.add_argument("--radio", type=float, default=0.5)
 p.add_argument("--quick", action="store_true", help="1 seed, 2 folds, 20 epochs")
+p.add_argument("--save-preds", action="store_true", help="also save class predictions (for confusion matrices)")
 a = p.parse_args()
 if a.quick:
     a.seeds, a.epochs = [0], 20
@@ -190,6 +191,8 @@ splits = grouped_cv(tab, "leaf_id", "crop", n_folds=a.folds, seeds=tuple(a.seeds
 if a.quick:
     splits = splits[:2]
 rows, t0 = [], time.time()
+PREDS = []
+SAVE_TESTS = ("full_spectrum", "REAL_micasense", "sim_generic_rgb")
 for sp in splits:
     tr = np.array(sp["train"] + sp["val"]); te = np.array(sp["test"])     # no early stopping -> val joins train
     torch.manual_seed(sp["seed"] * 100 + sp["fold"])
@@ -233,27 +236,34 @@ for sp in splits:
 
     # ---------------- test
     tem = te[has_ms[te]]
-    def ev(model, x, extra, rows_):
+    def ev(model, x, extra, rows_, tag=None):
         with torch.no_grad():
-            return metrics(model(x, *extra), crop[rows_], stage[rows_], REG[rows_], rmean, rstd)
+            o = model(x, *extra)
+            if a.save_preds and tag is not None and tag[1] in SAVE_TESTS:
+                PREDS.extend({"seed": sp["seed"], "fold": sp["fold"], "model": tag[0], "test": tag[1], "row": int(r_),
+                              "crop_true": int(crop[r_]), "crop_pred": int(pc), "stage_true": int(stage[r_]), "stage_pred": int(ps)}
+                             for r_, pc, ps in zip(rows_, o[0].argmax(1).numpy(), o[1].argmax(1).numpy()))
+            return metrics(o, crop[rows_], stage[rows_], REG[rows_], rmean, rstd)
     base = {"seed": sp["seed"], "fold": sp["fold"]}
     for name in ("full", "svct", "svct_tok"):
         mode = "tok" if name == "svct_tok" else "interp"
         m = models[name]
         tok = lambda cam: () if mode == "interp" else (torch.tensor(cam.centers, dtype=torch.float32), torch.tensor(cam.fwhms, dtype=torch.float32))
-        rows.append({**base, "model": name, "test": "full_spectrum", **ev(m, render(Xt[te], FULL, stats, mode), tok(FULL), te)})
+        rows.append({**base, "model": name, "test": "full_spectrum", **ev(m, render(Xt[te], FULL, stats, mode), tok(FULL), te, (name, "full_spectrum"))})
         for cname, cam in REAL.items():
-            rows.append({**base, "model": name, "test": f"sim_{cname}", **ev(m, render(Xt[te], cam, stats, mode), tok(cam), te)})
+            rows.append({**base, "model": name, "test": f"sim_{cname}", **ev(m, render(Xt[te], cam, stats, mode), tok(cam), te, (name, f"sim_{cname}"))})
         rx = from_bands(torch.tensor(real_ms[tem], dtype=torch.float32), MICA, stats, mode)
-        rows.append({**base, "model": name, "test": "REAL_micasense", **ev(m, rx, tok(MICA), tem)})
+        rows.append({**base, "model": name, "test": "REAL_micasense", **ev(m, rx, tok(MICA), tem, (name, "REAL_micasense"))})
     rows.append({**base, "model": "sim_ms", "test": "sim_micasense_rededge_mx", **ev(models["sim_ms"], S_in[te], (), te)})
-    rows.append({**base, "model": "sim_ms", "test": "REAL_micasense", **ev(models["sim_ms"], R_in[tem], (), tem)})
-    rows.append({**base, "model": "real_ms", "test": "REAL_micasense", **ev(models["real_ms"], R_in[tem], (), tem)})
+    rows.append({**base, "model": "sim_ms", "test": "REAL_micasense", **ev(models["sim_ms"], R_in[tem], (), tem, ("sim_ms", "REAL_micasense"))})
+    rows.append({**base, "model": "real_ms", "test": "REAL_micasense", **ev(models["real_ms"], R_in[tem], (), tem, ("real_ms", "REAL_micasense"))})
     rows.append({**base, "model": "calibration", "test": "band_R2_real_vs_sim", **{f"band{b + 1}": cal_r2[b] for b in range(5)}})
     print(f"seed {sp['seed']} fold {sp['fold']} done ({time.time() - t0:.0f}s) | REAL MicaSense crop acc: "
           + " ".join(f"{r['model']} {r['crop_acc']:.2f}" for r in rows[-8:] if r["test"] == "REAL_micasense"), flush=True)
 
 df = pd.DataFrame(rows)
+if a.save_preds:
+    pd.DataFrame(PREDS).to_csv(out / "estrada_e6_predictions.csv", index=False)
 df.to_csv(out / "estrada_e6_all_folds.csv", index=False)
 cols = ["crop_acc", "stage_acc", "chlorophyll_R2", "water_FMC_R2"]
 res = df[df.model != "calibration"].groupby(["test", "model"])[cols].agg(["mean", "std"]).round(3)

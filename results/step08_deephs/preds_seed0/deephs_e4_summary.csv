@@ -1,0 +1,49 @@
+,,fruit_acc,fruit_acc,ripeness_acc,ripeness_acc,sugar_R2,sugar_R2,log_firmness_R2,log_firmness_R2
+,,mean,std,mean,std,mean,std,mean,std
+test,model,,,,,,,,
+FX10 (same camera),full,0.977,0.028,0.623,0.107,0.76,0.14,0.57,0.266
+FX10 (same camera),svct,0.977,0.023,0.582,0.044,0.806,0.102,0.578,0.057
+FX10 (same camera),svct_tok,0.977,0.039,0.586,0.071,0.776,0.092,0.566,0.119
+FX10 -> dji_p4_multispectral,full,0.827,0.126,0.427,0.138,0.421,0.36,-0.992,1.61
+FX10 -> dji_p4_multispectral,svct,0.977,0.023,0.564,0.025,0.764,0.133,0.501,0.046
+FX10 -> dji_p4_multispectral,svct_tok,0.968,0.034,0.573,0.063,0.733,0.103,0.542,0.11
+FX10 -> generic_rgb,full,0.464,0.158,0.395,0.15,0.287,0.284,-7.849,2.43
+FX10 -> generic_rgb,svct,0.9,0.061,0.545,0.053,0.637,0.169,0.274,0.199
+FX10 -> generic_rgb,svct_tok,0.936,0.044,0.564,0.049,0.597,0.189,0.186,0.095
+FX10 -> generic_rgb_nir,full,0.823,0.209,0.323,0.111,0.475,0.171,-1.862,2.032
+FX10 -> generic_rgb_nir,svct,0.968,0.03,0.559,0.038,0.762,0.129,0.488,0.049
+FX10 -> generic_rgb_nir,svct_tok,0.964,0.034,0.555,0.073,0.733,0.12,0.538,0.088
+FX10 -> micasense_no_red_edge,full,0.873,0.071,0.341,0.098,0.169,0.268,-0.521,1.417
+FX10 -> micasense_no_red_edge,svct,0.959,0.03,0.536,0.073,0.749,0.12,0.517,0.06
+FX10 -> micasense_no_red_edge,svct_tok,0.959,0.03,0.568,0.074,0.744,0.111,0.54,0.092
+FX10 -> micasense_rededge_mx,full,0.85,0.041,0.445,0.137,0.436,0.237,-0.278,1.133
+FX10 -> micasense_rededge_mx,svct,0.959,0.03,0.532,0.044,0.731,0.116,0.514,0.069
+FX10 -> micasense_rededge_mx,svct_tok,0.964,0.026,0.573,0.065,0.731,0.112,0.547,0.102
+FX10 -> parrot_sequoia,full,0.514,0.16,0.5,0.094,-1.317,1.648,-4.51,2.057
+FX10 -> parrot_sequoia,svct,0.895,0.055,0.523,0.043,0.477,0.103,0.399,0.064
+FX10 -> parrot_sequoia,svct_tok,0.973,0.03,0.55,0.059,0.76,0.094,0.515,0.126
+FX10 -> sentinel2a_vnir,full,0.886,0.053,0.527,0.096,0.601,0.163,-0.684,1.355
+FX10 -> sentinel2a_vnir,svct,0.964,0.034,0.536,0.026,0.767,0.14,0.536,0.036
+FX10 -> sentinel2a_vnir,svct_tok,0.968,0.03,0.586,0.081,0.726,0.111,0.565,0.113
+REAL Corning (full),corning_oracle,0.995,0.01,0.573,0.138,0.796,0.115,0.581,0.27
+REAL Corning (full),full,0.845,0.103,0.545,0.023,0.544,0.11,-0.403,0.628
+REAL Corning (full),svct,0.968,0.038,0.591,0.043,0.801,0.084,0.504,0.044
+REAL Corning (full),svct_tok,0.959,0.067,0.6,0.099,0.73,0.136,0.504,0.11
+REAL Corning -> dji_p4_multispectral,full,0.486,0.123,0.5,0.118,0.326,0.274,-1.951,2.211
+REAL Corning -> dji_p4_multispectral,svct,0.95,0.03,0.568,0.036,0.73,0.094,0.472,0.043
+REAL Corning -> dji_p4_multispectral,svct_tok,0.959,0.019,0.591,0.077,0.679,0.107,0.512,0.119
+REAL Corning -> generic_rgb,full,0.395,0.129,0.386,0.117,-0.08,0.48,-8.446,3.071
+REAL Corning -> generic_rgb,svct,0.895,0.055,0.545,0.036,0.531,0.129,0.164,0.246
+REAL Corning -> generic_rgb,svct_tok,0.864,0.045,0.555,0.067,0.48,0.184,0.027,0.184
+REAL Corning -> generic_rgb_nir,full,0.523,0.162,0.441,0.132,0.325,0.175,-2.446,2.339
+REAL Corning -> generic_rgb_nir,svct,0.955,0.039,0.568,0.051,0.711,0.096,0.447,0.047
+REAL Corning -> generic_rgb_nir,svct_tok,0.959,0.034,0.595,0.093,0.658,0.147,0.475,0.093
+REAL Corning -> micasense_no_red_edge,full,0.727,0.099,0.377,0.095,0.509,0.168,-1.037,1.848
+REAL Corning -> micasense_no_red_edge,svct,0.964,0.034,0.509,0.073,0.751,0.1,0.494,0.047
+REAL Corning -> micasense_no_red_edge,svct_tok,0.968,0.012,0.591,0.077,0.698,0.109,0.495,0.099
+REAL Corning -> micasense_rededge_mx,full,0.641,0.105,0.555,0.083,0.581,0.171,-0.911,1.801
+REAL Corning -> micasense_rededge_mx,svct,0.959,0.037,0.541,0.019,0.752,0.11,0.503,0.046
+REAL Corning -> micasense_rededge_mx,svct_tok,0.964,0.02,0.591,0.077,0.682,0.113,0.5,0.111
+REAL Corning -> parrot_sequoia,full,0.395,0.104,0.491,0.1,-1.531,1.7,-4.964,1.755
+REAL Corning -> parrot_sequoia,svct,0.9,0.041,0.536,0.02,0.438,0.103,0.389,0.091
+REAL Corning -> parrot_sequoia,svct_tok,0.964,0.038,0.568,0.036,0.73,0.088,0.48,0.151

@@ -1,0 +1,8 @@
+{
+ "(a) FX10-trained plain model on real Corning": 0.8454545454545455,
+ "(b) FX10-trained SVCT on real Corning": 0.9681818181818181,
+ "(c) Corning-trained model on real Corning": 0.9954545454545455,
+ "(d) Spectrometer-trained plain model on a phone camera": 0.4269592476489028,
+ "(e) Spectrometer-trained SVCT on a phone camera": 0.7818181818181819,
+ "(f) Spectrometer-trained SVCT on real MicaSense": 0.5106649937264742
+}

@@ -1,0 +1,13 @@
+{
+ "data": "/mnt/user-data/uploads/Assignments/anycam/data/raw/estrada_leaves/DATASET",
+ "micasense": "results/step04_simulator_check/estrada_micasense_means.csv",
+ "out": "results/step08_estrada/preds_seed0",
+ "epochs": 150,
+ "seeds": [
+  0
+ ],
+ "folds": 5,
+ "radio": 0.5,
+ "quick": false,
+ "save_preds": true
+}

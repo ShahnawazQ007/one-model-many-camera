@@ -36,6 +36,7 @@ p.add_argument("--epochs", type=int, default=300)
 p.add_argument("--seeds", type=int, nargs="*", default=[0, 1, 2])
 p.add_argument("--radio", type=float, default=0.5)
 p.add_argument("--quick", action="store_true")
+p.add_argument("--save-preds", action="store_true", help="also save class predictions (for confusion matrices)")
 a = p.parse_args()
 if a.quick:
     a.seeds, a.epochs = [0], 30
@@ -81,6 +82,8 @@ splits = grouped_cv(pairs.assign(r=pairs.ripeness_idx), "fruit_id", "r", n_folds
 if a.quick:
     splits = splits[:2]
 rows, t0 = [], time.time()
+PREDS = []
+SAVE_TESTS = ("FX10 (same camera)", "REAL Corning (full)", "REAL Corning -> generic_rgb")
 Xf, Xc = torch.tensor(XF, dtype=torch.float32), torch.tensor(XC, dtype=torch.float32)
 for spl in splits:
     tr = np.array(spl["train"] + spl["val"]); te = np.array(spl["test"])
@@ -113,30 +116,37 @@ for spl in splits:
     co_in = Sc.model_input(Xc, Sc.full, "interp")
     models["corning_oracle"] = fit(MLP(len(WL_CO), HEADS), batch_from(lambda r: (co_in[r], ()), tr), len(tr), a.epochs, seed, 2)
 
-    def ev(name, x, extra):
+    def ev(name, x, extra, test=None):
         with torch.no_grad():
-            return evaluate(models[name](x, *extra), [YF[te], YR[te]], REG[te], rmean, rstd, CLS, REGN)
+            o = models[name](x, *extra)
+            if a.save_preds and test in SAVE_TESTS:
+                PREDS.extend({"seed": spl["seed"], "fold": spl["fold"], "model": name, "test": test, "row": int(r_),
+                              "fruit_true": int(YF[r_]), "fruit_pred": int(pf_), "ripe_true": int(YR[r_]), "ripe_pred": int(pr_)}
+                             for r_, pf_, pr_ in zip(te, o[0].argmax(1).numpy(), o[1].argmax(1).numpy()))
+            return evaluate(o, [YF[te], YR[te]], REG[te], rmean, rstd, CLS, REGN)
     base = {"seed": spl["seed"], "fold": spl["fold"]}
     for name in ("full", "svct", "svct_tok"):
         mode = "tok" if name == "svct_tok" else "interp"
         ex = lambda cam: () if mode == "interp" else cam_tensors(cam)
         rows.append({**base, "model": name, "test": "FX10 (same camera)",
-                     **ev(name, S.model_input(Xf[te], S.full, mode), ex(S.full))})
+                     **ev(name, S.model_input(Xf[te], S.full, mode), ex(S.full), "FX10 (same camera)")})
         rows.append({**base, "model": name, "test": "REAL Corning (full)",
-                     **ev(name, S.model_input(Xc[te], CORNING, mode), ex(CORNING))})
+                     **ev(name, S.model_input(Xc[te], CORNING, mode), ex(CORNING), "REAL Corning (full)")})
         for cn, cam in CAMS_CO.items():
             y = S.bands(Xc[te], cam, src_wl=WL_CO)
-            rows.append({**base, "model": name, "test": f"REAL Corning -> {cn}", **ev(name, S.model_input(y, cam, mode), ex(cam))})
+            rows.append({**base, "model": name, "test": f"REAL Corning -> {cn}", **ev(name, S.model_input(y, cam, mode), ex(cam), f"REAL Corning -> {cn}")})
         for cn, cam in CAMS_FX.items():
             y = S.bands(Xf[te], cam)
             rows.append({**base, "model": name, "test": f"FX10 -> {cn}", **ev(name, S.model_input(y, cam, mode), ex(cam))})
     rows.append({**base, "model": "corning_oracle", "test": "REAL Corning (full)",
-                 **ev("corning_oracle", co_in[te], ())})
+                 **ev("corning_oracle", co_in[te], (), "REAL Corning (full)")})
     r = [x for x in rows[-40:] if x["test"] == "REAL Corning (full)"]
     print(f"seed {spl['seed']} fold {spl['fold']} ({time.time() - t0:.0f}s) | REAL Corning ripeness: "
           + " ".join(f"{x['model']} {x['ripeness_acc']:.2f}" for x in r), flush=True)
 
 res = pd.DataFrame(rows)
+if a.save_preds:
+    pd.DataFrame(PREDS).to_csv(out / "deephs_e4_predictions.csv", index=False)
 res.to_csv(out / "deephs_e4_all_folds.csv", index=False)
 cols = [f"{c}_acc" for c in CLS] + [f"{r}_R2" for r in REGN]
 pd.set_option("display.width", 220)
