@@ -202,7 +202,7 @@ i.e.\ $\mathbf{y}=\mathbf{M}_k\mathbf{x}$ per pixel with a row-normalised matrix
 Seven camera profiles are used only for testing (Table~\ref{tab:cameras}, Fig.~\ref{fig:cameras}). The simulator was
 validated on DeepHS: simulating the same MicaSense bands from the FX10 and from the Corning recordings of the same fruits
 gives Pearson $r$ of 0.94 to 0.998 between the two real cameras, with per-band gain differences of 0.86--1.35, which set
-the calibration-error range below (Supplementary Fig.~\ref{fig:sim}).
+the calibration-error range below (Section~\ref{sec:real}, Fig.~\ref{fig:sim}).
 
 \begin{table}[t]
 \centering\scriptsize
@@ -344,7 +344,7 @@ full camera and five fixed virtual cameras, never the test cameras. SVCT setting
 \subsection{Reference model on the hyperspectral camera}
 On its own camera, the 204-band ResNet18 reaches 0.821 cultivar accuracy (macro-F1 0.805) and $R^2$ of 0.759 for
 fertilizer, 0.584 for grain weight and 0.524 for $\Phi_{PSII}$ on the official test plots (Fig.~\ref{fig:reference},
-Supplementary Table~\ref{tab:baseline}). Upscaling the input and stronger augmentation raised cultivar accuracy from
+Table~\ref{tab:baseline}). Upscaling the input and stronger augmentation raised cultivar accuracy from
 0.730, and ResNet18 gave higher cultivar accuracy than ConvNeXt-T \citep{liu2022convnext} (0.768). The 204-band model reaches its best
 validation loss at epoch 9; the SVCT models, which see a new camera in every batch, keep improving for 72 (stem) and 150
 (interpolation) epochs (Fig.~\ref{fig:curves}).
@@ -356,6 +356,13 @@ validation loss at epoch 9; the SVCT models, which see a new camera in every bat
 cultivar.}
 \label{fig:reference}
 \end{figure}
+
+\begin{table}[t]
+\centering\small
+\caption{204-band models on the original camera (official split).}
+\label{tab:baseline}
+\input{tables/tab_baseline}
+\end{table}
 
 \begin{figure}[t]
 \centering
@@ -374,7 +381,28 @@ for fertilizer, grain weight and $\Phi_{PSII}$. One SVCT model reaches 0.72 cult
 in every fold on every trait (Table~\ref{tab:stats}); the gains are large (cultivar $+0.34$, $d_z=3.2$--3.6; fertilizer
 $+0.55$ to $+0.57$, $d_z=2.4$--3.4) and significant after the cross-validation correction (cultivar $p\le0.008$,
 fertilizer $p\le0.023$). The phone camera rises from 0.253 to 0.737, and every camera reaches a positive fertilizer
-$R^2$.
+$R^2$ (Table~\ref{tab:cvpc}). The drone cameras benefit most: with the stem, DJI P4M and MicaSense reach 0.802 and
+0.813 cultivar accuracy, above the models trained on their own simulated bands (0.782 and 0.760). On the official split
+(Table~\ref{tab:official}), SVCT closes 63--90\% of the cultivar gap and 74--84\% of the fertilizer gap between the
+204-band model and camera-specific models, and 80--88\% of the gap for grain weight and $\Phi_{PSII}$.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Per-camera results, five-fold cross-validation (ideal conditions, mean over folds). Bold: best SVCT variant.
+$^\dagger$One model per camera, official split.}
+\label{tab:cvpc}
+\input{tables/tab_cv_per_camera}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\caption{Official split: mean over the seven unseen cameras, with the share of the gap to camera-specific models closed
+by SVCT. $^\ast$Trained on the simulated bands of each camera with the same labels.}
+\label{tab:official}
+\resizebox{\linewidth}{!}{\input{tables/tab_main}}
+\end{table}
 
 \begin{table}[t]
 \centering\scriptsize
@@ -434,6 +462,21 @@ training distribution carries the effect, so any existing spectral model can ado
 
 \subsection{Validation on real second cameras}
 \label{sec:real}
+\textbf{Simulator agreement.} Simulating the same MicaSense bands from the FX10 and from the Corning recordings of
+the same fruits agrees with $r$ of 0.94 to 0.998 (Fig.~\ref{fig:sim}, blue), confirming that SRF simulation reproduces a
+real second camera. Against raw MicaSense digital numbers the agreement is band dependent (orange), because the raw
+drone signal still contains band-specific illumination and sensor gain. This is exactly what the empirical-line calibration and SVCT's gain, offset and noise perturbations are designed
+to absorb.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\linewidth]{fig8_sim_agreement.pdf}
+\caption{Agreement of simulated MicaSense bands. Blue: the same band simulated from two real hyperspectral cameras
+recording the same fruits. Orange: simulated band vs.\ raw digital numbers of the real MicaSense image of the same
+leaves, before radiometric calibration.}
+\label{fig:sim}
+\end{figure}
+
 \textbf{Second hyperspectral camera.} On DeepHS (Table~\ref{tab:deephs}, Fig.~\ref{fig:real}a), a plain model trained on
 FX10 spectra reaches 0.838 fruit-type accuracy and a sugar $R^2$ of 0.547 on the real Corning camera. SVCT trained on
 the same FX10 data reaches 0.971 and 0.794, equal to a model trained on labelled Corning data (0.793), raises firmness
@@ -547,7 +590,7 @@ are complementary; SRF-based virtual cameras can serve as augmentation when such
 \subsection{Practical implications}
 A user needs only the band centres and widths of the camera, which manufacturers publish. Among the tested cameras, the
 drone multispectral cameras (DJI P4M, MicaSense) give the highest cultivar accuracy with SVCT (0.80--0.81 with the
-stem), and a phone camera reaches 0.74 (Supplementary Table~\ref{tab:cvpc}). The two variants complement each other:
+stem), and a phone camera reaches 0.74 (Table~\ref{tab:cvpc}). The two variants complement each other:
 the stem is strongest on drone cameras, and the interpolation variant on Sentinel-2 (fertilizer $R^2$ 0.689), so the
 variant can be chosen per sensor family at no extra training cost beyond one run each. In deployment, hyperspectral users keep
 the specialised 204-band model, and every other camera is served by one SVCT model, so a single training run replaces a
@@ -585,47 +628,5 @@ editing. The author reviewed and edited the content and takes full responsibilit
 
 \bibliographystyle{\bibsty}
 \bibliography{refs}
-
-\clearpage
-\appendix
-\section{Supplementary material}
-\renewcommand{\thetable}{S\arabic{table}}
-\renewcommand{\thefigure}{S\arabic{figure}}
-\setcounter{table}{0}
-\setcounter{figure}{0}
-
-\begin{table}[h]
-\centering\scriptsize
-\setlength{\tabcolsep}{3pt}
-\caption{Per-camera results, five-fold cross-validation (ideal conditions, mean over folds). Bold: best SVCT variant.
-$^\dagger$One model per camera, official split.}
-\label{tab:cvpc}
-\input{tables/tab_cv_per_camera}
-\end{table}
-
-\begin{table}[h]
-\centering\small
-\caption{204-band models on the original camera (official split).}
-\label{tab:baseline}
-\input{tables/tab_baseline}
-\end{table}
-
-\begin{table}[h]
-\centering\small
-\setlength{\tabcolsep}{3.5pt}
-\caption{Official split: mean over the seven unseen cameras, with the share of the gap to camera-specific models closed
-by SVCT.}
-\label{tab:official}
-\resizebox{\linewidth}{!}{\input{tables/tab_main}}
-\end{table}
-
-\begin{figure}[h]
-\centering
-\includegraphics[width=\linewidth]{fig8_sim_agreement.pdf}
-\caption{Agreement of simulated MicaSense bands. Blue: the same band simulated from two real hyperspectral cameras
-recording the same fruits. Orange: simulated band vs.\ the real MicaSense image of the same leaves, before radiometric
-calibration.}
-\label{fig:sim}
-\end{figure}
 
 \end{document}
