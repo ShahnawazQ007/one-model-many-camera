@@ -139,7 +139,8 @@ Calibration transfer moves a trait model from one plant phenotyping system to an
 Hyve builds convolution kernels from the wavelengths of the input bands \citep{varga2023hyve}. CARL encodes each band
 with its wavelength and learns camera-agnostic representations by self-supervised pre-training on medical, urban and
 satellite images \citep{baumann2025carl}. In Earth observation, Panopticon extends DINOv2 with channel subsampling and
-cross-attention over channels \citep{waldmann2025panopticon}, and SMARTIES projects bands into a shared spectrum-aware
+cross-attention over channels \citep{waldmann2025panopticon}, DOFA generates patch-embedding weights from the
+band wavelengths with a dynamic hypernetwork \citep{xiong2024dofa}, and SMARTIES projects bands into a shared spectrum-aware
 space \citep{sumbul2025smarties}; both are pre-trained on large multi-sensor collections. OmniCloudMask shows that a
 sensor-agnostic \emph{training approach}, with dynamic normalisation and mixed-resolution training, generalises cloud
 masking across Landsat, Sentinel-2 and PlanetScope \citep{wright2025omnicloudmask}.
@@ -265,6 +266,51 @@ wavelengths using the nominal band centres and fed to an unchanged 204-band ResN
 \end{algorithmic}
 \end{algorithm}
 
+\subsection{Rationale for the design}
+\label{sec:rationale}
+Each component of SVCT answers a specific requirement of deployment on unknown cameras.
+
+\textbf{Randomise during training rather than adapt at test time.} Instrument-to-instrument calibration transfer, the
+established route in spectroscopy, needs transfer samples measured on each new instrument
+\citep{feudale2002transfer,workman2018review}, and unsupervised adaptation still needs target data, for example its
+batch statistics \citep{li2018adabn} or unlabelled images \citep{wang2021tent}. A grower with a new phone has neither.
+Domain randomization removes this requirement: when training covers a broad family of simulated conditions, the real
+condition becomes one more member of the family \citep{tobin2017domainrandomization,tremblay2018training}, and transfer
+can succeed without any target samples under mild conditions \citep{chen2022understanding}. Training over a family of
+transformations also averages the risk over that family, which yields approximate invariance and lower estimator
+variance \citep{chen2020group}. SVCT applies this principle with the camera as the randomised variable.
+
+\textbf{Physically based rather than generic spectral augmentation.} Integrating reflectance over spectral response
+functions is the standard bandpass model used to harmonise operational sensors such as Landsat~8 and Sentinel-2
+\citep{claverie2018hls}. For a linear sensor $\mathbf y=\mathbf M\mathbf x$ is exact given the response, so every
+training input corresponds to a camera that could be built, and the network is never asked to become invariant to
+changes no camera produces. The Gaussian approximation of the response is covered twice: the simulator reproduces a
+real second camera with $r$ of 0.94--0.998 (Section~\ref{sec:sim}), and the drift test evaluates every camera with
+centres off by up to 10\,nm and widths off by up to 25\%.
+
+\textbf{Gain, offset and noise as the calibration model.} Conversion of drone and airborne digital numbers to
+reflectance is a per-band linear fit to reference targets \citep{smith1999elm}, so residual errors appear as per-band
+gain and offset plus sensor noise. The ranges were set from the gain differences measured between two real cameras
+(0.86--1.35).
+
+\textbf{Closed-form normalisation.} Because the camera model is linear, the mean and variance of every band of every
+camera follow exactly from one 204-band mean and covariance. Normalisation therefore needs no data from the target
+camera, in contrast to batch-statistics adaptation \citep{li2018adabn}.
+
+\textbf{Leakage control.} Leaves of one plot share soil, fertilizer and management, so random splits would overstate
+accuracy; blocked cross-validation by plot follows the recommendation for hierarchical data \citep{roberts2017cv} and
+avoids the leakage that inflates many machine-learning results \citep{kapoor2023leakage}. The held-out rule keeps test
+cameras out of training, and checkpoints are selected without the test cameras, as required for an honest estimate of
+generalisation to unseen domains \citep{gulrajani2021search}.
+
+\textbf{A standard pretrained CNN.} In our tests an ImageNet-pretrained ResNet18 gave higher cultivar accuracy than the larger
+ConvNeXt-T (0.821 vs.\ 0.768), a sensible choice for 2,410 labelled leaves. Keeping the backbone standard isolates
+the contribution of the training distribution, and the interpolation variant shows that SVCT needs no new layer at all.
+
+\textbf{Statistics that respect cross-validation.} Fold results share training data, so the ordinary paired $t$-test is
+optimistic; the corrected resampled test \citep{nadeau2003inference} accounts for this overlap and gives more replicable
+conclusions \citep{bouckaert2004replicability}.
+
 \subsection{Experimental design}
 \label{sec:protocol}
 \textbf{Models compared.} The \emph{204-band model} is the same ResNet18 trained on all 204 bands and applied to a new
@@ -298,7 +344,7 @@ full camera and five fixed virtual cameras, never the test cameras. SVCT setting
 On its own camera, the 204-band ResNet18 reaches 0.821 cultivar accuracy (macro-F1 0.805) and $R^2$ of 0.759 for
 fertilizer, 0.584 for grain weight and 0.524 for $\Phi_{PSII}$ on the official test plots (Fig.~\ref{fig:reference},
 Supplementary Table~\ref{tab:baseline}). Upscaling the input and stronger augmentation raised cultivar accuracy from
-0.730, and the ResNet18 outperformed ConvNeXt-T \citep{liu2022convnext} (0.768). The 204-band model reaches its best
+0.730, and ResNet18 gave higher cultivar accuracy than ConvNeXt-T \citep{liu2022convnext} (0.768). The 204-band model reaches its best
 validation loss at epoch 9; the SVCT models, which see a new camera in every batch, keep improving for 72 (stem) and 150
 (interpolation) epochs (Fig.~\ref{fig:curves}).
 
@@ -453,14 +499,41 @@ Kaggle NVIDIA T4 shared by two jobs.}
 
 \subsection{The training distribution is the key}
 The 204-band model has seen exactly one band layout, so an interpolated phone image lies far outside its training
-distribution. Camera-specific models show that the information is present in a few bands. SVCT exposes the network to
+distribution. Its failure is a case of shortcut learning \citep{geirhos2020shortcut}: with one camera, exact band
+positions and their joint statistics are a valid shortcut, and nothing in training discourages it. It also illustrates
+underspecification \citep{damour2022underspecification}: the 204-band model and SVCT are close on the original camera
+(cultivar 0.765 vs.\ 0.749 for the stem) but far apart on unseen cameras (0.383 vs.\ 0.722), so in-domain accuracy
+alone cannot tell a camera-bound model from a camera-independent one. Camera-specific models show that the information is present in a few bands. SVCT exposes the network to
 thousands of plausible cameras and calibration errors; a new camera then becomes one more sample from a familiar family.
 Because an unchanged ResNet18 with interpolated bands matches the wavelength-conditioned stem, the effect comes from the
 training distribution rather than from a special architecture, and any existing spectral model can be made
 camera-independent by retraining it with SVCT.
 
+\subsection{Answers to the main objections}
+\textbf{``Most cameras are simulated, so the evaluation is circular.''} Three facts break the circle. The test cameras
+are excluded from training by the held-out rule, so the model never sees their band layout. The simulator itself is
+validated against a real second camera (Section~\ref{sec:sim}). And the strongest evidence uses no simulation at test
+time: on real Corning recordings, SVCT trained on FX10 equals a Corning-trained model for sugar content (0.794 vs.\
+0.793), and on real MicaSense images it improves every task.
+
+\textbf{``The Gaussian responses differ from the true curves.''} The drift condition gives the model nominal band values
+while the image is produced with shifted centres and changed widths. SVCT keeps 0.70 cultivar accuracy under drift and
+calibration error together, and 0.674 on random unseen band layouts, so its accuracy does not hinge
+on exact response curves.
+
+\textbf{``This is only data augmentation.''} It is augmentation by design, and that is its strength. The gains (cultivar
+$+0.34$, fertilizer $R^2$ $+0.55$) come from defining the augmentation family by sensor physics rather than by
+heuristics, and they are obtained with empirical risk minimisation, which remains the method to beat in domain
+generalisation when model selection is done correctly \citep{gulrajani2021search}. A recipe that needs no new
+architecture, no target data and no pre-training is easy to adopt in existing plant phenotyping pipelines.
+
+\textbf{``A wavelength-conditioned encoder already solves this.''} DOFA \citep{xiong2024dofa} and our stem both generate
+input weights from wavelengths. Our ablation shows that such an encoder is not what makes a model camera-independent at
+this data scale: an unchanged CNN with interpolated bands performs equally well once trained with SVCT. The deciding
+factor is the distribution of cameras seen during training.
+
 \subsection{Position among sensor-agnostic models}
-Any-sensor foundation models \citep{baumann2025carl,waldmann2025panopticon,sumbul2025smarties} learn general
+Any-sensor foundation models \citep{baumann2025carl,waldmann2025panopticon,xiong2024dofa,sumbul2025smarties} learn general
 representations from very large unlabelled collections with transformer encoders. SVCT serves the setting that is
 typical in agriculture: a few thousand labelled samples, a specific trait, and a standard CNN on modest hardware. The two
 are complementary; SRF-based virtual cameras can serve as augmentation when such models are fine-tuned on plant traits.
