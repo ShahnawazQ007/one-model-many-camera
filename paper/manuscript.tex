@@ -26,6 +26,7 @@
 \usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 \usepackage{caption}
+\usepackage[section]{placeins}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
 \captionsetup{font=small,labelfont=bf}
@@ -532,6 +533,11 @@ input weights from wavelengths. Our ablation shows that such an encoder is not w
 this data scale: an unchanged CNN with interpolated bands performs equally well once trained with SVCT. The deciding
 factor is the distribution of cameras seen during training.
 
+\textbf{``The gain may be specific to one dataset or one split.''} The same direction appears on three datasets (wheat
+leaves, fruits, leaves of three crops), with two kinds of model (a CNN on images and spectral models on single
+spectra), in every one of five plot-grouped folds, and over three seeds on both real-camera datasets. A finding that
+survives this range of data, models and splits is a property of the training recipe, not of one experiment.
+
 \subsection{Position among sensor-agnostic models}
 Any-sensor foundation models \citep{baumann2025carl,waldmann2025panopticon,xiong2024dofa,sumbul2025smarties} learn general
 representations from very large unlabelled collections with transformer encoders. SVCT serves the setting that is
@@ -541,7 +547,9 @@ are complementary; SRF-based virtual cameras can serve as augmentation when such
 \subsection{Practical implications}
 A user needs only the band centres and widths of the camera, which manufacturers publish. Among the tested cameras, the
 drone multispectral cameras (DJI P4M, MicaSense) give the highest cultivar accuracy with SVCT (0.80--0.81 with the
-stem), and a phone camera reaches 0.74 (Supplementary Table~\ref{tab:cvpc}). In deployment, hyperspectral users keep
+stem), and a phone camera reaches 0.74 (Supplementary Table~\ref{tab:cvpc}). The two variants complement each other:
+the stem is strongest on drone cameras, and the interpolation variant on Sentinel-2 (fertilizer $R^2$ 0.689), so the
+variant can be chosen per sensor family at no extra training cost beyond one run each. In deployment, hyperspectral users keep
 the specialised 204-band model, and every other camera is served by one SVCT model, so a single training run replaces a
 labelled dataset and a model for each camera. Radiometric calibration of the target camera, for example with a
 reflectance panel, completes the pipeline for drone imagery.
