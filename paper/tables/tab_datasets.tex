@@ -1,0 +1,9 @@
+\begin{tabular}{@{}p{2.3cm}p{2.0cm}p{3.4cm}p{3.6cm}p{2.6cm}@{}}
+\toprule
+Dataset & Role & Sensors & Samples and targets & Split unit (no leakage) \\
+\midrule
+HyperLeaf2024 \citep{laprade2024hyperleaf} & Main benchmark & Specim IQ, 204 bands, 400--1000\,nm, $48\times352$ px & 2,410 wheat flag leaves; cultivar (4), grain weight, $g_{sw}$, $\Phi_{PSII}$, fertilizer & Field plot (36 plots); official split + 5-fold CV \\
+DeepHS Fruit v2 \citep{varga2021ripeness,frank2023benchmark} & Real 2nd camera & Specim FX10 (224 bands) and Corning microHSI 410 (249 bands), same fruits & 110 fruits, 220 paired recordings; fruit type, ripeness, sugar, firmness & Fruit; 5-fold $\times$ 3 seeds \\
+Estrada leaves \citep{estrada2025leaves} & Real drone camera & ASD spectrometer (350--2500\,nm) and MicaSense RedEdge images & 319 leaves $\times$ 5 drying stages (1,595); crop, stage, chlorophyll, water (FMC) & Leaf; 5-fold $\times$ 3 seeds \\
+\bottomrule
+\end{tabular}

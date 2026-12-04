@@ -1,0 +1,13 @@
+\begin{tabular}{@{}p{2.5cm}p{2.0cm}p{3.6cm}cccc@{}}
+\toprule
+Work & Domain & How it handles new sensors & \makecell{Large-scale\\pre-training} & \makecell{Target-sensor\\data needed} & \makecell{Plant-trait\\tasks} & \makecell{Real 2nd-\\sensor test} \\
+\midrule
+\citet{rehman2022calibration} & Plant phenotyping & Adversarial calibration transfer between two systems & no & yes & yes & yes \\
+Hyve \citep{varga2023hyve} & General HSI & Convolution kernels built from band wavelengths & no & -- & no & -- \\
+CARL \citep{baumann2025carl} & Medical, urban, satellite & Wavelength-encoded spectral tokens + self-supervised pre-training & yes & no & no & yes \\
+Panopticon \citep{waldmann2025panopticon} & Earth observation & Channel subsampling + cross-attention over channels (DINOv2) & yes & no & no & yes \\
+SMARTIES \citep{sumbul2025smarties} & Earth observation & Spectrum-aware projection per band range & yes & no & no & yes \\
+OmniCloudMask \citep{wright2025omnicloudmask} & Satellite cloud masks & Dynamic normalisation + mixed-resolution training & no & no & no & yes \\
+\textbf{SVCT (ours)} & \textbf{Plant traits} & \textbf{SRF-simulated random cameras + calibration errors in supervised training} & \textbf{no} & \textbf{no} & \textbf{yes} & \textbf{yes} \\
+\bottomrule
+\end{tabular}

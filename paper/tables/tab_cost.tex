@@ -1,0 +1,10 @@
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & Parameters & Input at test time & CPU latency per leaf & Training time per fold (T4) \\
+\midrule
+204-band ResNet18 (baseline) & 11.81\,M & 204 bands & 164\,ms & 68--107\,min \\
+SVCT + interpolation & 11.81\,M & any camera, stretched to 204 & 164\,ms & 141--200\,min \\
+SVCT + wavelength stem & 11.60\,M (0.43\,M in the stem) & 5 MicaSense bands & 55\,ms & 56--139\,min \\
+ & & 204 bands & 169\,ms & \\
+\bottomrule
+\end{tabular}

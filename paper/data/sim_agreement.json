@@ -1,0 +1,16 @@
+{
+ "deephs": {
+  "blue": 0.94,
+  "green": 0.998,
+  "red": 0.998,
+  "red_edge": 0.994,
+  "nir": 0.991
+ },
+ "estrada": {
+  "blue": 0.197,
+  "green": 0.583,
+  "red": 0.274,
+  "red_edge": 0.777,
+  "nir": 0.06
+ }
+}
