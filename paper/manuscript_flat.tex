@@ -65,16 +65,6 @@ spectral configuration shift \sep domain randomization \sep hyperspectral imagin
 \end{keyword}
 
 \end{frontmatter}
-
-\section*{Highlights}
-\begin{itemize}
-\item Training with random physically simulated cameras: one model for unseen cameras.
-\item Cultivar accuracy 0.72 vs.\ 0.38 on unseen cameras; gain reproduced in 10 of 10 folds.
-\item On a real second camera, sugar prediction matches a camera-specific model.
-\item Physically simulated cameras beat channel subsampling on all three datasets.
-\item Standard ResNet18, no large-scale pre-training; open code and benchmark.
-\end{itemize}
-
 % =====================================================================
 \section{Introduction}
 Spectral imaging measures how plants reflect light across many wavelengths and enables non-destructive estimation of
@@ -129,7 +119,6 @@ first layer (a) or after interpolation to the 204 training wavelengths (b). Bott
 satellite camera sends its image and band list to the same model, with no retraining and no new labels.}
 \label{fig:workflow}
 \end{figure}
-
 % =====================================================================
 \section{Related work}
 \subsection{Spectral deep learning for plant traits}
@@ -181,7 +170,6 @@ here.}
 \label{tab:related}
 \input{tables/tab_related}
 \end{table}
-
 % =====================================================================
 \section{Materials and methods}
 
@@ -375,7 +363,6 @@ patience 12); SVCT for up to 150 epochs (patience 50), with the checkpoint selec
 full camera and five fixed virtual cameras, never the test cameras. SVCT settings were fixed on the official split
 (Section~\ref{sec:ablation}) before cross-validation. Each fold trains on a single NVIDIA T4 in 58--195\,min (about
 1--3.3\,h), and all run logs and per-camera result files are released with the code.
-
 % =====================================================================
 \section{Results}
 
@@ -475,7 +462,7 @@ by SVCT. $^\ast$Trained on the simulated bands of each camera with the same labe
 \end{table}
 
 \textbf{Repeated cross-validation.} On a second, independent partition of the plots the result is reproduced
-(Table~\ref{tab:repeat}). Over all ten folds SVCT is better than the 204-band model in 10 of 10 folds for every trait,
+(Table~\ref{tab:repeat}, Fig.~\ref{fig:paired}a,b). Over all ten folds SVCT is better than the 204-band model in 10 of 10 folds for every trait,
 under ideal conditions and under drift and calibration error together. Cultivar accuracy rises from 0.394 to 0.728
 ($+0.333$, corrected $p<0.001$, $d_z=4.7$), and the gains for fertilizer and $\Phi_{PSII}$ $R^2$ are also significant
 after the correction for overlapping training sets ($p=0.042$ and $p=0.010$; under drift and calibration error
@@ -496,11 +483,22 @@ mean $\pm$ s.d.\ over the ten folds of the mean over the seven unseen cameras. C
 \resizebox{\linewidth}{!}{\input{tables/tab_repeat}}
 \end{table}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_paired_folds.pdf}
+\caption{Fold-by-fold comparison; each grey line joins the two models on the same test plots, and the black line
+joins the means (mean over the seven unseen cameras, ideal condition). (a, b) Repeated cross-validation, two
+partitions $\times$ five folds: 204-band model vs.\ SVCT (interpolation). (c) HyperLeaf2024 ablation, five folds:
+physics-free channel subsampling vs.\ SVCT (interpolation).}
+\label{fig:paired}
+\end{figure}
+
 \subsection{Robustness to drift, calibration error and new band layouts}
 With band drift and calibration error together, SVCT keeps 0.70 cultivar accuracy and a fertilizer $R^2$ of 0.44--0.48,
 while the 204-band model falls to 0.366 and $-0.320$ (Table~\ref{tab:cv}). On 20 random unseen virtual cameras per fold
-with 3--12 bands, both variants reach 0.674 cultivar accuracy, and at every band count the mean lies above the 204-band
-model's mean on the real cameras (Fig.~\ref{fig:bands}).
+with 3--12 bands, both variants reach 0.674 cultivar accuracy, and at every band count their mean cultivar accuracy
+lies above the 204-band model's mean on the real cameras (Fig.~\ref{fig:bands}); fertilizer $R^2$ varies more with band
+placement than with band count.
 
 \begin{figure}[t]
 \centering
@@ -598,7 +596,7 @@ seeds). $^\S$Trained on simulated MicaSense bands. $^\ast$Trained on labelled re
 with the same five folds. Calibration errors alone leave the model camera-bound (cultivar accuracy 0.364 on the
 unseen cameras), so exposure to many band layouts is the essential ingredient. Physically simulated cameras provide
 that exposure better than physics-free channel subsampling: with the same interpolation model, SVCT is ahead in 5 of
-5 folds for cultivar accuracy ($+0.089$; paired $p=0.020$, corrected $p=0.068$) and fertilizer $R^2$ ($+0.103$), and in 4 of 5 for grain
+5 folds for cultivar accuracy ($+0.089$; paired $p=0.020$, corrected $p=0.068$; Fig.~\ref{fig:paired}c) and fertilizer $R^2$ ($+0.103$), and in 4 of 5 for grain
 weight; under drift and calibration error the cultivar gain is $+0.086$ (5 of 5 folds, corrected $p=0.038$).
 $\Phi_{PSII}$ is predicted equally well by both (0.286 and 0.287). SVCT is also markedly more stable across folds
 (standard deviation of cultivar accuracy 0.040 vs.\ 0.081; fertilizer $R^2$ 0.052 vs.\ 0.140), and it preserves the
@@ -732,7 +730,6 @@ reflectance panel, completes the pipeline for drone imagery.
 Natural next steps are fine-tuning large pre-trained any-sensor foundation models with SVCT cameras on plant traits, measured camera response
 curves, calibrated multi-site field data from drones and phones, image-level tests on the real second cameras, and
 spectral attribution to show which wavelengths each trait uses.
-
 % =====================================================================
 \section{Conclusion}
 Training with random, physically simulated virtual cameras turns a hyperspectral plant model into one model that works
@@ -760,7 +757,6 @@ The author declares no competing interests.
 \section*{Declaration of generative AI use}
 During the preparation of this work the author used an AI assistant for code development, analysis support and language
 editing. The author reviewed and edited the content and takes full responsibility for it.
-
 
 \bibliographystyle{\bibsty}
 \bibliography{refs}
