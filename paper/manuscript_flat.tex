@@ -645,10 +645,8 @@ raises sugar $R^2$ in 13 of 15 runs ($+0.026$) and on real MicaSense images chlo
 \begin{table*}[t]
 \centering\scriptsize
 \setlength{\tabcolsep}{2.5pt}
-\caption{What makes SVCT work: training alternatives on the spectral datasets (mean over 3 seeds $\times$ 5 folds).
-DeepHS: trained on FX10, tested on real Corning recordings reduced to the seven camera profiles. Estrada: trained on
-the spectrometer. Bold: best per column. $^\dagger$Wavelength tokens with channel subsampling, the training principle
-of any-sensor foundation models, re-implemented at this data scale.}
+\caption{Spectral-dataset ablation (mean over 3 seeds $\times$ 5 folds). DeepHS: trained on FX10; Estrada: trained on
+the spectrometer. Bold: best per column. $^\dagger$Any-sensor foundation-model recipe, re-implemented.}
 \label{tab:ablation1d}
 \resizebox{\linewidth}{!}{\input{tables/tab_ablation1d}}
 \end{table*}
