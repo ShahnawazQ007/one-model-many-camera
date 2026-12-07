@@ -26,7 +26,7 @@ S2 = [(442.7, 20), (492.7, 65), (559.8, 35), (664.6, 30), (704.1, 14), (740.5, 1
 
 # ---------------- (a) HyperLeaf leaf
 wl = np.linspace(397.32, 1003.58, 204)
-x = tifffile.imread(D / "raw/hyperleaf2024/images/00000.tiff").astype(np.float32) / 65535.0   # (204, 48, 352)
+x = tifffile.imread(D / "raw/hyperleaf2024/images/00001.tiff").astype(np.float32) / 65535.0   # (204, 48, 352)
 mask = x.sum(0) > 0
 ys, xs = np.where(mask); y0, y1, x0, x1 = max(ys.min() - 2, 0), ys.max() + 3, max(xs.min() - 4, 0), xs.max() + 5
 x = x[:, y0:y1, x0:x1]; mask = mask[y0:y1, x0:x1]
