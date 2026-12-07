@@ -27,20 +27,17 @@ while the image is produced with shifted centres and changed widths. SVCT keeps 
 calibration error together, and 0.674 on random unseen band layouts, so its accuracy does not hinge
 on exact response curves.
 
-\textbf{``This is only data augmentation.''} It is augmentation by design, and that is its strength. The gains (cultivar
-$+0.34$, fertilizer $R^2$ $+0.55$) come from defining the augmentation family by sensor physics rather than by
-heuristics, and the ablation confirms that the physics matters: generic calibration noise does not transfer to
-broad-band cameras, and physics-free channel subsampling is beaten on broad-band cameras in 15 of 15 paired runs on every task of
-both spectral datasets and in 5 of 5 folds for cultivar and fertilizer on HyperLeaf images, with half the
-fold-to-fold variation (Section~\ref{sec:ablation1d}). The advantage holds under band drift and calibration error:
-on HyperLeaf, SVCT exceeds channel subsampling in cultivar accuracy by $+0.086$ in 5 of 5 folds (corrected
-$p=0.038$; Table~\ref{tab:ablationhl}). The gains are obtained with empirical risk minimisation, which remains the method to beat in domain
-generalisation when model selection is done correctly \citep{gulrajani2021search}. A recipe that needs no new
-architecture, no target data and no pre-training is easy to adopt in existing plant phenotyping pipelines.
+\textbf{``This is only data augmentation.''} It is augmentation by design, and that is its strength. The gains come
+from defining the augmentation family by sensor physics rather than by heuristics, and the ablation confirms that the
+physics matters: generic calibration noise does not transfer to broad-band cameras, and physics-free channel
+subsampling is beaten in every fold for cultivar and fertilizer on HyperLeaf, also under drift and calibration error,
+and in 15 of 15 paired runs on broad-band cameras on both spectral datasets (Section~\ref{sec:ablation1d}). The gains
+are obtained with empirical risk minimisation, which remains the method to beat in domain generalisation when model
+selection is done correctly \citep{gulrajani2021search}.
 
 \textbf{``A wavelength-conditioned encoder already solves this.''} DOFA \citep{xiong2024dofa} and our stem both generate
-input weights from wavelengths. Our ablation shows that such an encoder is not what makes a model camera-agnostic at
-this data scale: an unchanged CNN with interpolated bands performs equally well once trained with SVCT. Conversely,
+input weights from wavelengths. Such an encoder is not what makes a model camera-agnostic at this data scale: an
+unchanged CNN with interpolated bands performs equally well once trained with SVCT (Section~\ref{sec:ablation}). Conversely,
 the same wavelength-token model trained with channel subsampling, the recipe of any-sensor foundation models, is
 consistently weaker than with SVCT, by 0.23 in sugar $R^2$ on broad-band cameras and by 0.13 in chlorophyll $R^2$ on
 the real drone camera.
@@ -61,11 +58,10 @@ are complementary; SRF-based virtual cameras can serve as augmentation when such
 \subsection{Practical implications}
 A user needs only the band centres and widths of the camera, which manufacturers publish. Among the tested cameras, the
 drone multispectral cameras (DJI P4M, MicaSense) give the highest cultivar accuracy with SVCT (0.80--0.81 with the
-stem), and a phone camera reaches 0.74 (Table~\ref{tab:cvpc}). The two variants complement each other:
-the stem is strongest on drone cameras, and the interpolation variant on Sentinel-2 (fertilizer $R^2$ 0.689), so the
-variant can be chosen per sensor family, each requiring a single training run. In deployment, hyperspectral users keep
-the specialised 204-band model, and every other camera is served by one SVCT model, so a single training run replaces a
-labelled dataset and a model for each camera. Radiometric calibration of the target camera, for example with a
+stem), and a phone camera reaches 0.74 (Table~\ref{tab:cvpc}). The stem is strongest on drone cameras and
+the interpolation variant on Sentinel-2 (fertilizer $R^2$ 0.689), so the variant can be chosen per sensor family. In
+deployment, hyperspectral users keep the specialised 204-band model, and every other camera is served by one SVCT model,
+so a single training run replaces a labelled dataset and a model for each camera. Radiometric calibration of the target camera, for example with a
 reflectance panel, completes the pipeline for drone imagery.
 
 \subsection{Future directions}

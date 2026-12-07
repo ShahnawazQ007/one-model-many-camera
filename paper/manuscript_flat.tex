@@ -105,9 +105,7 @@ $R^2$ from $-0.02$ to 0.53--0.55, and a repeated cross-validation reproduces the
 model for fruit sugar on a second real hyperspectral camera, and improves every task on a real drone camera
 (Section~\ref{sec:real}).
 \item \textbf{Evidence that the physics matters.} A controlled ablation shows that SRF-simulated cameras outperform
-physics-free channel subsampling, the training principle of any-sensor foundation models, on all three datasets: on
-HyperLeaf images SVCT is ahead in 5 of 5 folds for cultivar accuracy and fertilizer $R^2$, and on the two spectral
-datasets it is ahead in 15 of 15 paired runs on broad-band cameras (Section~\ref{sec:ablation1d}).
+physics-free channel subsampling, the training principle of any-sensor foundation models, on all three datasets (Section~\ref{sec:ablation1d}).
 \end{enumerate}
 
 \begin{figure}[t]
@@ -199,11 +197,8 @@ S_{k,b}(\lambda)=\exp\!\left(-4\ln 2\,\frac{(\lambda-\mu_{k,b})^2}{w_{k,b}^2}\ri
 y_b=\sum_{c}\frac{S_{k,b}(\lambda_c)}{\sum_{c'}S_{k,b}(\lambda_{c'})}\,x_c ,
 \end{equation}
 i.e.\ $\mathbf{y}=\mathbf{M}_k\mathbf{x}$ per pixel with a row-normalised matrix $\mathbf{M}_k\in\mathbb{R}^{B_k\times C}$.
-Seven camera profiles are used only for testing (Table~\ref{tab:cameras}, Fig.~\ref{fig:cameras}). The simulator was
-validated on DeepHS: simulating the same MicaSense bands from the FX10 and from the Corning recordings of the same fruits
-gives Pearson $r$ of 0.94 to 0.998 between the two real cameras, with per-band gain differences of 0.86--1.35
-(Section~\ref{sec:real}); the calibration-error range below was chosen on the scale of these measured inter-camera
-differences.
+Seven camera profiles are used only for testing (Table~\ref{tab:cameras}, Fig.~\ref{fig:cameras}); the simulator is
+validated against a real second camera in Section~\ref{sec:real}.
 
 \begin{table}[t]
 \centering\scriptsize
@@ -291,14 +286,12 @@ functions is the standard bandpass model used to harmonise operational sensors s
 \citep{claverie2018hls}. For a linear sensor $\mathbf y=\mathbf M\mathbf x$ is exact given the response, so every
 training input corresponds to a camera that could be built, and the network is never asked to become invariant to
 changes no camera produces. The Gaussian approximation of the response is covered twice: the simulator reproduces a
-real second camera with $r$ of 0.94--0.998 (Section~\ref{sec:sim}), and the drift test evaluates every camera with
-centres off by up to 10\,nm and widths off by up to 25\%.
+real second camera (Section~\ref{sec:real}), and the drift test perturbs the centres and widths of every test camera.
 
 \textbf{Gain, offset and noise as the calibration model.} Conversion of drone and airborne digital numbers to
 reflectance is a per-band linear fit to reference targets \citep{smith1999elm}, so residual errors appear as per-band
-gain and offset plus sensor noise. The gain range $[0.8,1.25]$, a factor of 1.25 in either direction, was chosen on the
-scale of the gain differences measured between two real cameras (0.86--1.35) and spans the typical inter-camera
-differences.
+gain and offset plus sensor noise. The gain range $[0.8,1.25]$, a factor of 1.25 in either direction, is on the scale of the
+per-band gain differences measured between two real cameras of the same fruits (0.86--1.35).
 
 \textbf{Closed-form normalisation.} Because the camera model is linear, the mean and variance of every band of every
 camera follow exactly from one 204-band mean and covariance. Normalisation therefore needs no data from the target
@@ -310,13 +303,9 @@ avoids the leakage that inflates many machine-learning results \citep{kapoor2023
 cameras out of training, and checkpoints are selected without the test cameras, as required for an honest estimate of
 generalisation to unseen domains \citep{gulrajani2021search}.
 
-\textbf{A standard pretrained CNN.} In our tests an ImageNet-pretrained ResNet18 gave higher cultivar accuracy than the larger
-ConvNeXt-T (0.821 vs.\ 0.768) at lower computational cost, a sensible choice for 2,410 labelled leaves. Keeping the backbone standard isolates
+\textbf{A standard pretrained CNN.} An ImageNet-pretrained ResNet18 outperformed the larger ConvNeXt-T in our tests (Section~\ref{sec:results_ref}) at
+lower computational cost, a sensible choice for 2,410 labelled leaves. Keeping the backbone standard isolates
 the contribution of the training distribution, and the interpolation variant shows that SVCT needs no new layer at all.
-
-\textbf{Statistics that respect cross-validation.} Fold results share training data, so the ordinary paired $t$-test is
-optimistic; the corrected resampled test \citep{nadeau2003inference} accounts for this overlap and gives more replicable
-conclusions \citep{bouckaert2004replicability}.
 
 \subsection{Experimental design}
 \label{sec:protocol}
@@ -330,13 +319,12 @@ pooling over bands, then a 256-unit layer), trained only on the original sensor;
 numbers are converted to reflectance by a per-band empirical line fitted on training leaves.
 
 \textbf{Augmentation baselines.} To test which part of SVCT carries the effect, models are also trained with
-alternatives that share every other setting. On HyperLeaf, the interpolation model is trained with \emph{calibration
-errors only} and with \emph{channel subsampling}, using the final SVCT settings and the same five folds; here channel
-subsampling keeps 3--12 of the 204 native bands, drawn from all bands except the first and last edge bands. The two
-spectral datasets are trained with four alternatives: no augmentation; \emph{calibration errors only}
-(gain, offset and noise on the full spectrum, no virtual cameras); \emph{channel subsampling} (with the same
-$p_{\text{full}}$, 3--12 randomly chosen native narrow bands of the training sensor are kept, without spectral-response
-integration, plus the same calibration errors); and \emph{SVCT without calibration errors}. Channel subsampling is the
+alternatives that share every other setting: \emph{calibration errors only} (gain, offset and noise on the full
+spectrum, no virtual cameras) and \emph{channel subsampling} (with the same $p_{\text{full}}$, 3--12 randomly chosen
+native narrow bands of the training sensor are kept, without spectral-response integration, plus the same calibration
+errors). On HyperLeaf both are applied to the interpolation model with the same five folds, and channel subsampling
+excludes the first and last edge bands; the two spectral datasets additionally use no augmentation and \emph{SVCT
+without calibration errors}. Channel subsampling is the
 physics-free way of exposing a model to many band layouts and is the training principle of any-sensor foundation models
 such as Panopticon \citep{waldmann2025panopticon}; combined with the wavelength-token model it is a small-scale
 re-implementation of that recipe, so it serves as the sensor-agnostic baseline at our data scale.
@@ -349,24 +337,25 @@ partition of the plots, the 204-band model and SVCT (interpolation) are addition
 random plot-grouped five-fold partition, giving ten paired folds (repeated cross-validation). DeepHS and Estrada use
 fruit- and leaf-grouped five-fold cross-validation with three seeds.
 
-\textbf{Metrics and statistics.} Accuracy and macro-F1 for classes, $R^2$ for regression. SVCT and the 204-band model
-are compared fold by fold with a paired $t$-test and with the corrected resampled $t$-test of \citet{nadeau2003inference},
-which accounts for overlapping training sets ($k=5$ folds, test-to-train ratio $n_2/n_1=1/4$); $d_z$ is the paired effect size.
-The repeated cross-validation is tested with the same corrected resampled test over $J=10$ paired folds (two
-partitions $\times$ five folds, $n_2/n_1=1/4$). Treating the four HyperLeaf traits as one family, the corrected
-$p$-values of the repeated cross-validation are also judged with the step-down correction of \citet{holm1979}.
+\textbf{Metrics and statistics.} Accuracy and macro-F1 for classes, $R^2$ for regression. Fold results share
+training data, so the ordinary paired $t$-test is optimistic; methods are therefore compared fold by fold with the
+corrected resampled $t$-test of \citet{nadeau2003inference}, which accounts for this overlap and gives more replicable
+conclusions \citep{bouckaert2004replicability} (test-to-train ratio $n_2/n_1=1/4$; $J=5$ paired folds, or $J=10$ for
+the repeated cross-validation), alongside the plain paired $t$-test; $d_z$ is the paired effect size. For the repeated
+cross-validation the four HyperLeaf traits are treated as one family and the corrected $p$-values are also judged with
+the step-down correction of \citet{holm1979}.
 
 \textbf{Implementation.} PyTorch and timm \citep{wightman2019timm}; AdamW \citep{loshchilov2019adamw} (learning rate
 $3\times10^{-4}$, weight decay 0.05), cosine schedule, batch size 32, mixed precision, input upscaled $2\times$, flips,
 small shifts, per-band gain and noise; NVIDIA T4 GPUs. The 204-band model trains for up to 50 epochs (early stopping
 patience 12); SVCT for up to 150 epochs (patience 50), with the checkpoint selected on validation plots seen through the
-full camera and five fixed virtual cameras, never the test cameras. SVCT settings were fixed on the official split
-(Section~\ref{sec:ablation}) before cross-validation. Each fold trains on a single NVIDIA T4 in 58--195\,min (about
-1--3.3\,h), and all run logs and per-camera result files are released with the code.
+full camera and five fixed virtual cameras. SVCT settings were fixed on the official split
+(Section~\ref{sec:ablation}) before cross-validation. Each fold trains on a single NVIDIA T4 in 58--195\,min.
 % =====================================================================
 \section{Results}
 
 \subsection{Reference model on the hyperspectral camera}
+\label{sec:results_ref}
 On its own camera, the 204-band ResNet18 reaches 0.821 cultivar accuracy (macro-F1 0.805) and $R^2$ of 0.759 for
 fertilizer, 0.584 for grain weight and 0.524 for $\Phi_{PSII}$ on the official test plots (Fig.~\ref{fig:reference},
 Table~\ref{tab:baseline}). Upscaling the input and stronger augmentation raised cultivar accuracy from
@@ -404,12 +393,11 @@ early stopping) and after epoch 100 of 150 (interpolation).}
 Table~\ref{tab:cv} and Fig.~\ref{fig:percamera} show the five-fold results. Applied to the unseen cameras, the 204-band
 model reaches 0.383 cultivar accuracy (0.253 for the phone, close to the 0.25 expected from uniform guessing among four
 cultivars) and negative $R^2$ for fertilizer, grain weight and $\Phi_{PSII}$. One SVCT model reaches 0.72 cultivar
-accuracy and a fertilizer $R^2$ of 0.53--0.55. SVCT is better in every fold on every trait (Table~\ref{tab:stats}); the
-gains are large (cultivar $+0.34$, $d_z=3.2$--3.6; fertilizer $+0.55$ to $+0.57$, $d_z=2.4$--3.4) and significant after
-the cross-validation correction (cultivar $p\le0.0084$, fertilizer $p\le0.0226$). Grain weight and $\Phi_{PSII}$ are
-likewise better in every fold, although not individually significant after the correction over five folds (corrected
-$p=0.199$--0.217 and 0.051--0.072; Table~\ref{tab:stats}), and the repeated cross-validation below resolves
-$\Phi_{PSII}$ (corrected $p=0.010$). The phone camera rises from 0.253 to
+accuracy and a fertilizer $R^2$ of 0.53--0.55. SVCT is better in every fold on every trait (Table~\ref{tab:stats}). The
+gains for cultivar ($+0.34$, $d_z=3.2$--3.6) and fertilizer ($+0.55$ to $+0.57$, $d_z=2.4$--3.4) are significant after
+the cross-validation correction (corrected $p\le0.0084$ and $p\le0.0226$); those for grain weight and $\Phi_{PSII}$ are
+not individually significant over five folds (corrected $p=0.199$--0.217 and 0.051--0.072), and the repeated
+cross-validation below resolves $\Phi_{PSII}$. The phone camera rises from 0.253 to
 0.737, and every camera reaches a positive fertilizer $R^2$ (Table~\ref{tab:cvpc}). The drone cameras benefit most: with
 the stem, DJI P4M and MicaSense reach 0.802 and 0.813 cultivar accuracy, above the models trained on their own simulated
 bands (0.782 and 0.760). On the official split (Table~\ref{tab:official}), where models trained separately for each
@@ -462,8 +450,8 @@ by SVCT. $^\ast$Trained on the simulated bands of each camera with the same labe
 \end{table}
 
 \textbf{Repeated cross-validation.} On a second, independent partition of the plots the result is reproduced
-(Table~\ref{tab:repeat}, Fig.~\ref{fig:paired}a,b). Over all ten folds SVCT is better than the 204-band model in 10 of 10 folds for every trait,
-under ideal conditions and under drift and calibration error together. Cultivar accuracy rises from 0.394 to 0.728
+(Table~\ref{tab:repeat}, Fig.~\ref{fig:paired}a,b): SVCT is better than the 204-band model in all ten folds for every
+trait, under ideal conditions and under drift and calibration error together. Cultivar accuracy rises from 0.394 to 0.728
 ($+0.333$, corrected $p<0.001$, $d_z=4.7$), and the gains for fertilizer and $\Phi_{PSII}$ $R^2$ are also significant
 after the correction for overlapping training sets ($p=0.042$ and $p=0.010$; under drift and calibration error
 $p=0.018$ and $p=0.010$). Treating the four traits as one family, Holm's step-down correction \citep{holm1979}
@@ -513,8 +501,7 @@ bands. Dots: single cameras; lines: mean per band count; dashed: 204-band model 
 Table~\ref{tab:ablation} traces the development of SVCT on the official split. Removing the consistency loss between two
 camera views raised cultivar accuracy (0.502 $\rightarrow$ 0.639 and 0.551 $\rightarrow$ 0.664), so the final recipe
 uses plain supervised training. The structured sampler, more full-band batches and longer training raised fertilizer
-$R^2$ from 0.527 to 0.582. Over five folds the stem and interpolation variants perform equally (all $p>0.2$): the
-training distribution carries the effect, so any existing spectral model can adopt SVCT without architectural change.
+$R^2$ from 0.527 to 0.582. Over five folds the stem and interpolation variants perform equally (all $p>0.2$).
 
 \begin{table}[t]
 \centering\scriptsize
@@ -529,8 +516,8 @@ training distribution carries the effect, so any existing spectral model can ado
 \textbf{Simulator agreement.} Simulating the same MicaSense bands from the FX10 and from the Corning recordings of
 the same fruits agrees with $r$ of 0.94 to 0.998 (Fig.~\ref{fig:sim}, blue), confirming that SRF simulation reproduces a
 real second camera. Against raw MicaSense digital numbers the agreement is band dependent (orange), because the raw
-drone signal still contains band-specific illumination and sensor gain. This is exactly what the empirical-line calibration and SVCT's gain, offset and noise perturbations are designed
-to absorb.
+drone signal still contains band-specific illumination and sensor gain, which the empirical-line calibration and SVCT's
+gain, offset and noise perturbations are designed to absorb.
 
 \begin{figure}[t]
 \centering
@@ -612,11 +599,9 @@ hyperspectral camera). Bold: best among the augmented models.}
 \resizebox{\linewidth}{!}{\input{tables/tab_ablation_hl}}
 \end{table}
 
-\textbf{Spectral datasets.} Table~\ref{tab:ablation1d} separates the components of SVCT on the two spectral datasets (fruit- and leaf-grouped
-five-fold cross-validation, three seeds, 15 paired runs per comparison). The same pattern holds with more paired runs. Calibration errors
-alone do not transfer to broad-band cameras (fruit accuracy 0.460, Estrada crop accuracy 0.519), and physically
-simulated cameras are clearly superior to physics-free channel subsampling. On broad-band cameras SVCT is better in 15 of 15 paired runs for every task on both
-datasets: fruit accuracy $+0.083$, sugar $R^2$ $+0.215$ and firmness $R^2$ $+0.544$ on DeepHS (corrected
+\textbf{Spectral datasets.} Table~\ref{tab:ablation1d} separates the components of SVCT on the two spectral datasets (15 paired runs per comparison), and the same pattern holds. Calibration errors
+alone do not transfer to broad-band cameras (fruit accuracy 0.460, Estrada crop accuracy 0.519). Against channel
+subsampling, SVCT is better on broad-band cameras in 15 of 15 paired runs for every task on both datasets: fruit accuracy $+0.083$, sugar $R^2$ $+0.215$ and firmness $R^2$ $+0.544$ on DeepHS (corrected
 $p\le0.025$), and crop accuracy $+0.032$, chlorophyll $R^2$ $+0.061$ and water $R^2$ $+0.050$ on Estrada (corrected
 $p\le0.0004$). With wavelength tokens, the configuration of any-sensor foundation models, SVCT beats channel
 subsampling in 15 of 15 runs on all three tasks on the simulated Estrada cameras, and on the real MicaSense camera in
@@ -685,20 +670,17 @@ while the image is produced with shifted centres and changed widths. SVCT keeps 
 calibration error together, and 0.674 on random unseen band layouts, so its accuracy does not hinge
 on exact response curves.
 
-\textbf{``This is only data augmentation.''} It is augmentation by design, and that is its strength. The gains (cultivar
-$+0.34$, fertilizer $R^2$ $+0.55$) come from defining the augmentation family by sensor physics rather than by
-heuristics, and the ablation confirms that the physics matters: generic calibration noise does not transfer to
-broad-band cameras, and physics-free channel subsampling is beaten on broad-band cameras in 15 of 15 paired runs on every task of
-both spectral datasets and in 5 of 5 folds for cultivar and fertilizer on HyperLeaf images, with half the
-fold-to-fold variation (Section~\ref{sec:ablation1d}). The advantage holds under band drift and calibration error:
-on HyperLeaf, SVCT exceeds channel subsampling in cultivar accuracy by $+0.086$ in 5 of 5 folds (corrected
-$p=0.038$; Table~\ref{tab:ablationhl}). The gains are obtained with empirical risk minimisation, which remains the method to beat in domain
-generalisation when model selection is done correctly \citep{gulrajani2021search}. A recipe that needs no new
-architecture, no target data and no pre-training is easy to adopt in existing plant phenotyping pipelines.
+\textbf{``This is only data augmentation.''} It is augmentation by design, and that is its strength. The gains come
+from defining the augmentation family by sensor physics rather than by heuristics, and the ablation confirms that the
+physics matters: generic calibration noise does not transfer to broad-band cameras, and physics-free channel
+subsampling is beaten in every fold for cultivar and fertilizer on HyperLeaf, also under drift and calibration error,
+and in 15 of 15 paired runs on broad-band cameras on both spectral datasets (Section~\ref{sec:ablation1d}). The gains
+are obtained with empirical risk minimisation, which remains the method to beat in domain generalisation when model
+selection is done correctly \citep{gulrajani2021search}.
 
 \textbf{``A wavelength-conditioned encoder already solves this.''} DOFA \citep{xiong2024dofa} and our stem both generate
-input weights from wavelengths. Our ablation shows that such an encoder is not what makes a model camera-agnostic at
-this data scale: an unchanged CNN with interpolated bands performs equally well once trained with SVCT. Conversely,
+input weights from wavelengths. Such an encoder is not what makes a model camera-agnostic at this data scale: an
+unchanged CNN with interpolated bands performs equally well once trained with SVCT (Section~\ref{sec:ablation}). Conversely,
 the same wavelength-token model trained with channel subsampling, the recipe of any-sensor foundation models, is
 consistently weaker than with SVCT, by 0.23 in sugar $R^2$ on broad-band cameras and by 0.13 in chlorophyll $R^2$ on
 the real drone camera.
@@ -719,11 +701,10 @@ are complementary; SRF-based virtual cameras can serve as augmentation when such
 \subsection{Practical implications}
 A user needs only the band centres and widths of the camera, which manufacturers publish. Among the tested cameras, the
 drone multispectral cameras (DJI P4M, MicaSense) give the highest cultivar accuracy with SVCT (0.80--0.81 with the
-stem), and a phone camera reaches 0.74 (Table~\ref{tab:cvpc}). The two variants complement each other:
-the stem is strongest on drone cameras, and the interpolation variant on Sentinel-2 (fertilizer $R^2$ 0.689), so the
-variant can be chosen per sensor family, each requiring a single training run. In deployment, hyperspectral users keep
-the specialised 204-band model, and every other camera is served by one SVCT model, so a single training run replaces a
-labelled dataset and a model for each camera. Radiometric calibration of the target camera, for example with a
+stem), and a phone camera reaches 0.74 (Table~\ref{tab:cvpc}). The stem is strongest on drone cameras and
+the interpolation variant on Sentinel-2 (fertilizer $R^2$ 0.689), so the variant can be chosen per sensor family. In
+deployment, hyperspectral users keep the specialised 204-band model, and every other camera is served by one SVCT model,
+so a single training run replaces a labelled dataset and a model for each camera. Radiometric calibration of the target camera, for example with a
 reflectance panel, completes the pipeline for drone imagery.
 
 \subsection{Future directions}
@@ -734,18 +715,15 @@ spectral attribution to show which wavelengths each trait uses.
 \section{Conclusion}
 Training with random, physically simulated virtual cameras turns a hyperspectral plant model into one model that works
 on cameras it has never seen. On seven unseen cameras it raises cultivar accuracy from 0.38 to 0.72 and fertilizer $R^2$
-from $-0.02$ to 0.53--0.55 in every cross-validation fold, it stays robust to band drift and calibration error, and on a
-real second camera it matches a camera-specific model for fruit sugar content, all without data from the new cameras
-and without large-scale pre-training. The gain is reproduced in 10 of 10 folds of a repeated cross-validation on two
-independent partitions. Physically simulated cameras beat physics-free channel subsampling on all three datasets, so the
-sensor physics, not augmentation alone, drives the transfer. To adopt it, a user needs only the band centres and widths of the target camera,
-which manufacturers publish. SVCT offers a simple route from research-grade spectral data to the affordable
+from $-0.02$ to 0.53--0.55, with every trait better in all ten folds of a repeated cross-validation; it stays robust
+to band drift and calibration error, and on a real second camera it matches a camera-specific model for fruit sugar
+content, all without data from the new cameras and without large-scale pre-training. Physically simulated cameras beat physics-free channel subsampling on all three datasets, so the
+sensor physics, not augmentation alone, drives the transfer. SVCT offers a simple route from research-grade spectral data to the affordable
 cameras that growers already use.
 
 \section*{Data and code availability}
-HyperLeaf2024, DeepHS Fruit and the Estrada leaf dataset are public. Code, camera profiles, data splits and all result
-files: \url{https://github.com/ShahnawazQ007/one-model-many-camera}. The repository also contains the Kaggle run logs
-(\texttt{kaggle\_runs/}) and all per-camera result files.
+HyperLeaf2024, DeepHS Fruit and the Estrada leaf dataset are public. Code, camera profiles, data splits, Kaggle run logs
+and all per-camera result files: \url{https://github.com/ShahnawazQ007/one-model-many-camera}.
 
 \section*{CRediT authorship contribution statement}
 \textbf{Shahnawaz Qureshi:} Conceptualization, Methodology, Software, Investigation, Formal analysis, Visualization,

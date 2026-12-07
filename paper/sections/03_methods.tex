@@ -27,11 +27,8 @@ S_{k,b}(\lambda)=\exp\!\left(-4\ln 2\,\frac{(\lambda-\mu_{k,b})^2}{w_{k,b}^2}\ri
 y_b=\sum_{c}\frac{S_{k,b}(\lambda_c)}{\sum_{c'}S_{k,b}(\lambda_{c'})}\,x_c ,
 \end{equation}
 i.e.\ $\mathbf{y}=\mathbf{M}_k\mathbf{x}$ per pixel with a row-normalised matrix $\mathbf{M}_k\in\mathbb{R}^{B_k\times C}$.
-Seven camera profiles are used only for testing (Table~\ref{tab:cameras}, Fig.~\ref{fig:cameras}). The simulator was
-validated on DeepHS: simulating the same MicaSense bands from the FX10 and from the Corning recordings of the same fruits
-gives Pearson $r$ of 0.94 to 0.998 between the two real cameras, with per-band gain differences of 0.86--1.35
-(Section~\ref{sec:real}); the calibration-error range below was chosen on the scale of these measured inter-camera
-differences.
+Seven camera profiles are used only for testing (Table~\ref{tab:cameras}, Fig.~\ref{fig:cameras}); the simulator is
+validated against a real second camera in Section~\ref{sec:real}.
 
 \begin{table}[t]
 \centering\scriptsize
@@ -119,14 +116,12 @@ functions is the standard bandpass model used to harmonise operational sensors s
 \citep{claverie2018hls}. For a linear sensor $\mathbf y=\mathbf M\mathbf x$ is exact given the response, so every
 training input corresponds to a camera that could be built, and the network is never asked to become invariant to
 changes no camera produces. The Gaussian approximation of the response is covered twice: the simulator reproduces a
-real second camera with $r$ of 0.94--0.998 (Section~\ref{sec:sim}), and the drift test evaluates every camera with
-centres off by up to 10\,nm and widths off by up to 25\%.
+real second camera (Section~\ref{sec:real}), and the drift test perturbs the centres and widths of every test camera.
 
 \textbf{Gain, offset and noise as the calibration model.} Conversion of drone and airborne digital numbers to
 reflectance is a per-band linear fit to reference targets \citep{smith1999elm}, so residual errors appear as per-band
-gain and offset plus sensor noise. The gain range $[0.8,1.25]$, a factor of 1.25 in either direction, was chosen on the
-scale of the gain differences measured between two real cameras (0.86--1.35) and spans the typical inter-camera
-differences.
+gain and offset plus sensor noise. The gain range $[0.8,1.25]$, a factor of 1.25 in either direction, is on the scale of the
+per-band gain differences measured between two real cameras of the same fruits (0.86--1.35).
 
 \textbf{Closed-form normalisation.} Because the camera model is linear, the mean and variance of every band of every
 camera follow exactly from one 204-band mean and covariance. Normalisation therefore needs no data from the target
@@ -138,13 +133,9 @@ avoids the leakage that inflates many machine-learning results \citep{kapoor2023
 cameras out of training, and checkpoints are selected without the test cameras, as required for an honest estimate of
 generalisation to unseen domains \citep{gulrajani2021search}.
 
-\textbf{A standard pretrained CNN.} In our tests an ImageNet-pretrained ResNet18 gave higher cultivar accuracy than the larger
-ConvNeXt-T (0.821 vs.\ 0.768) at lower computational cost, a sensible choice for 2,410 labelled leaves. Keeping the backbone standard isolates
+\textbf{A standard pretrained CNN.} An ImageNet-pretrained ResNet18 outperformed the larger ConvNeXt-T in our tests (Section~\ref{sec:results_ref}) at
+lower computational cost, a sensible choice for 2,410 labelled leaves. Keeping the backbone standard isolates
 the contribution of the training distribution, and the interpolation variant shows that SVCT needs no new layer at all.
-
-\textbf{Statistics that respect cross-validation.} Fold results share training data, so the ordinary paired $t$-test is
-optimistic; the corrected resampled test \citep{nadeau2003inference} accounts for this overlap and gives more replicable
-conclusions \citep{bouckaert2004replicability}.
 
 \subsection{Experimental design}
 \label{sec:protocol}
@@ -158,13 +149,12 @@ pooling over bands, then a 256-unit layer), trained only on the original sensor;
 numbers are converted to reflectance by a per-band empirical line fitted on training leaves.
 
 \textbf{Augmentation baselines.} To test which part of SVCT carries the effect, models are also trained with
-alternatives that share every other setting. On HyperLeaf, the interpolation model is trained with \emph{calibration
-errors only} and with \emph{channel subsampling}, using the final SVCT settings and the same five folds; here channel
-subsampling keeps 3--12 of the 204 native bands, drawn from all bands except the first and last edge bands. The two
-spectral datasets are trained with four alternatives: no augmentation; \emph{calibration errors only}
-(gain, offset and noise on the full spectrum, no virtual cameras); \emph{channel subsampling} (with the same
-$p_{\text{full}}$, 3--12 randomly chosen native narrow bands of the training sensor are kept, without spectral-response
-integration, plus the same calibration errors); and \emph{SVCT without calibration errors}. Channel subsampling is the
+alternatives that share every other setting: \emph{calibration errors only} (gain, offset and noise on the full
+spectrum, no virtual cameras) and \emph{channel subsampling} (with the same $p_{\text{full}}$, 3--12 randomly chosen
+native narrow bands of the training sensor are kept, without spectral-response integration, plus the same calibration
+errors). On HyperLeaf both are applied to the interpolation model with the same five folds, and channel subsampling
+excludes the first and last edge bands; the two spectral datasets additionally use no augmentation and \emph{SVCT
+without calibration errors}. Channel subsampling is the
 physics-free way of exposing a model to many band layouts and is the training principle of any-sensor foundation models
 such as Panopticon \citep{waldmann2025panopticon}; combined with the wavelength-token model it is a small-scale
 re-implementation of that recipe, so it serves as the sensor-agnostic baseline at our data scale.
@@ -177,18 +167,18 @@ partition of the plots, the 204-band model and SVCT (interpolation) are addition
 random plot-grouped five-fold partition, giving ten paired folds (repeated cross-validation). DeepHS and Estrada use
 fruit- and leaf-grouped five-fold cross-validation with three seeds.
 
-\textbf{Metrics and statistics.} Accuracy and macro-F1 for classes, $R^2$ for regression. SVCT and the 204-band model
-are compared fold by fold with a paired $t$-test and with the corrected resampled $t$-test of \citet{nadeau2003inference},
-which accounts for overlapping training sets ($k=5$ folds, test-to-train ratio $n_2/n_1=1/4$); $d_z$ is the paired effect size.
-The repeated cross-validation is tested with the same corrected resampled test over $J=10$ paired folds (two
-partitions $\times$ five folds, $n_2/n_1=1/4$). Treating the four HyperLeaf traits as one family, the corrected
-$p$-values of the repeated cross-validation are also judged with the step-down correction of \citet{holm1979}.
+\textbf{Metrics and statistics.} Accuracy and macro-F1 for classes, $R^2$ for regression. Fold results share
+training data, so the ordinary paired $t$-test is optimistic; methods are therefore compared fold by fold with the
+corrected resampled $t$-test of \citet{nadeau2003inference}, which accounts for this overlap and gives more replicable
+conclusions \citep{bouckaert2004replicability} (test-to-train ratio $n_2/n_1=1/4$; $J=5$ paired folds, or $J=10$ for
+the repeated cross-validation), alongside the plain paired $t$-test; $d_z$ is the paired effect size. For the repeated
+cross-validation the four HyperLeaf traits are treated as one family and the corrected $p$-values are also judged with
+the step-down correction of \citet{holm1979}.
 
 \textbf{Implementation.} PyTorch and timm \citep{wightman2019timm}; AdamW \citep{loshchilov2019adamw} (learning rate
 $3\times10^{-4}$, weight decay 0.05), cosine schedule, batch size 32, mixed precision, input upscaled $2\times$, flips,
 small shifts, per-band gain and noise; NVIDIA T4 GPUs. The 204-band model trains for up to 50 epochs (early stopping
 patience 12); SVCT for up to 150 epochs (patience 50), with the checkpoint selected on validation plots seen through the
-full camera and five fixed virtual cameras, never the test cameras. SVCT settings were fixed on the official split
-(Section~\ref{sec:ablation}) before cross-validation. Each fold trains on a single NVIDIA T4 in 58--195\,min (about
-1--3.3\,h), and all run logs and per-camera result files are released with the code.
+full camera and five fixed virtual cameras. SVCT settings were fixed on the official split
+(Section~\ref{sec:ablation}) before cross-validation. Each fold trains on a single NVIDIA T4 in 58--195\,min.
 
