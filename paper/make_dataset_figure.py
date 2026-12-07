@@ -66,6 +66,7 @@ def envi(r):
     a = {"bip": lambda: a.reshape(L, Sm, B).transpose(2, 0, 1), "bil": lambda: a.reshape(L, B, Sm).transpose(1, 0, 2),
          "bsq": lambda: a.reshape(B, L, Sm)}[il]().astype(np.float32)
     c = a[:, L // 4:3 * L // 4, Sm // 4:3 * Sm // 4]
+    envi.cube = a
     return np.median(c.reshape(B, -1), 1), r["camera_id"] if "camera_id" in r else None
 pair = None
 for stem, v in recs.items():
@@ -85,6 +86,11 @@ for cam in ("VIS", "VIS_COR"):
     if w is None or len(w) != len(s):
         w = next(v for v in wls.values() if len(v) == len(s))
     spec[cam] = (w, s)
+    if cam == "VIS":
+        cube = envi.cube; j = lambda nm: int(np.argmin(abs(w - nm)))
+        th = np.stack([cube[j(640)], cube[j(550)], cube[j(460)]], -1)
+        lo, hi = np.percentile(th, 1), np.percentile(th, 99.5)   # one stretch for all channels keeps the colour balance
+        thumb = np.clip((th - lo) / (hi - lo + 1e-9), 0, 1) ** 0.8
 print("DeepHS pair:", pair["VIS"]["files"]["data_file"], "|", pair["VIS_COR"]["files"]["data_file"])
 
 # ---------------- (c) Estrada spectra and (d) real MicaSense image
@@ -116,6 +122,8 @@ for cam, lab, col in (("VIS", "Specim FX10", S1), ("VIS_COR", "Corning microHSI 
 ax.set_xlim(400, 1000); ax.set_xlabel("Wavelength (nm)"); ax.set_ylabel("Reflectance")
 ax.set_title("(b) DeepHS: one kaki,\ntwo real cameras", fontsize=7.2, loc="left", color=INK)
 ax.legend(fontsize=6.3, loc="lower right")
+ins = ax.inset_axes([0.60, 0.28, 0.38, 0.38]); ins.imshow(thumb); ins.set_xticks([]); ins.set_yticks([]); ins.grid(False)
+for sp in ins.spines.values(): sp.set_visible(True); sp.set_color(INK2); sp.set_linewidth(0.6)
 ax = fig.add_subplot(bot[1])
 for c, w in MICA: ax.axvspan(c - w / 2, c + w / 2, color=GRID, alpha=0.8, lw=0)
 for folder, name, col in crops:
