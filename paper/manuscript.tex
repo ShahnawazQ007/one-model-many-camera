@@ -11,8 +11,11 @@
   \def\bibsty{plainnat}
   \newenvironment{frontmatter}{}{}
   \newcommand{\journal}[1]{}
-  \newcommand{\affiliation}[1]{\date{#1}}
+  \newcommand{\affiliation}[1]{\date{Department of Computer Science, Sukkur IBA University, Sukkur, Pakistan}}
   \newcommand{\sep}{; }
+  \newcommand{\corref}[1]{}
+  \newcommand{\ead}[1]{}
+  \newcommand{\cortext}[2][]{}
   \renewenvironment{abstract}{\maketitle\section*{Abstract}}{}
   \newenvironment{keyword}{\par\noindent\textbf{Keywords:} }{\par}
 \fi
@@ -29,6 +32,8 @@
 \usepackage[section]{placeins}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
+\usepackage{adjustbox}
+\setlength{\emergencystretch}{3em}
 \captionsetup{font=small,labelfont=bf}
 \graphicspath{{figures/}}
 

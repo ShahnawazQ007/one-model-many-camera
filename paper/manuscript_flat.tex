@@ -11,8 +11,11 @@
   \def\bibsty{plainnat}
   \newenvironment{frontmatter}{}{}
   \newcommand{\journal}[1]{}
-  \newcommand{\affiliation}[1]{\date{#1}}
+  \newcommand{\affiliation}[1]{\date{Department of Computer Science, Sukkur IBA University, Sukkur, Pakistan}}
   \newcommand{\sep}{; }
+  \newcommand{\corref}[1]{}
+  \newcommand{\ead}[1]{}
+  \newcommand{\cortext}[2][]{}
   \renewenvironment{abstract}{\maketitle\section*{Abstract}}{}
   \newenvironment{keyword}{\par\noindent\textbf{Keywords:} }{\par}
 \fi
@@ -29,6 +32,8 @@
 \usepackage[section]{placeins}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
+\usepackage{adjustbox}
+\setlength{\emergencystretch}{3em}
 \captionsetup{font=small,labelfont=bf}
 \graphicspath{{figures/}}
 
@@ -39,8 +44,11 @@
 
 \title{One Model, Any Camera: Stochastic Virtual Camera Training for Sensor-Agnostic Plant Trait Estimation from Spectral Images}
 
-\author{Shahnawaz Qureshi}
-\affiliation{Department of Computer Science, Sukkur IBA University, Sukkur, Pakistan}
+\author{Shahnawaz Qureshi\corref{cor1}}
+\ead{shahnawazqureshi.ai@gmail.com}
+\cortext[cor1]{Corresponding author.}
+\affiliation{organization={Department of Computer Science, Sukkur IBA University},
+            city={Sukkur}, country={Pakistan}}
 
 \begin{abstract}
 Plant trait models are trained on one research-grade hyperspectral camera, while farmers, advisors and laboratories
@@ -166,7 +174,7 @@ distribution.
 \caption{Closest related work. ``Target-sensor data'' = data from the new sensor needed before use; -- = not assessed
 here.}
 \label{tab:related}
-\input{tables/tab_related}
+\begin{adjustbox}{max width=\linewidth}\input{tables/tab_related}\end{adjustbox}
 \end{table}
 % =====================================================================
 \section{Materials and methods}
@@ -184,7 +192,7 @@ central fruit region of each recording and split by fruit. The Estrada dataset p
 \setlength{\tabcolsep}{3pt}
 \caption{Datasets. Every split keeps the stated unit (plot, fruit, leaf) entirely in training or in testing.}
 \label{tab:datasets}
-\input{tables/tab_datasets}
+\begin{adjustbox}{max width=\linewidth}\input{tables/tab_datasets}\end{adjustbox}
 \end{table}
 
 \subsection{Camera simulation}
@@ -205,7 +213,7 @@ validated against a real second camera in Section~\ref{sec:real}.
 \caption{Held-out camera profiles (centre/FWHM in nm). $^\dagger$Gaussian responses from typical values.
 $^\ddagger$MicaSense without its red-edge band.}
 \label{tab:cameras}
-\input{tables/tab_cameras}
+\begin{adjustbox}{max width=\linewidth}\input{tables/tab_cameras}\end{adjustbox}
 \end{table}
 
 \begin{figure}[t]
@@ -376,7 +384,7 @@ cultivar.}
 \centering\small
 \caption{204-band models on the original camera (official split).}
 \label{tab:baseline}
-\input{tables/tab_baseline}
+\begin{adjustbox}{max width=\linewidth}\input{tables/tab_baseline}\end{adjustbox}
 \end{table}
 
 \begin{figure}[t]
@@ -437,7 +445,7 @@ $t$-test of \citet{nadeau2003inference}; $d_z$ = mean gain / s.d.\ of the gains.
 \caption{Per-camera results, five-fold cross-validation (ideal conditions, mean over folds). Bold: best SVCT variant.
 $^\dagger$One model per camera, official split.}
 \label{tab:cvpc}
-\input{tables/tab_cv_per_camera}
+\begin{adjustbox}{max width=\linewidth}\input{tables/tab_cv_per_camera}\end{adjustbox}
 \end{table}
 
 \begin{table}[t]
@@ -508,7 +516,7 @@ $R^2$ from 0.527 to 0.582. Over five folds the stem and interpolation variants p
 \setlength{\tabcolsep}{3pt}
 \caption{Design analysis on the official split (mean over the seven unseen cameras, ideal conditions).}
 \label{tab:ablation}
-\input{tables/tab_ablation}
+\begin{adjustbox}{max width=\linewidth}\input{tables/tab_ablation}\end{adjustbox}
 \end{table}
 
 \subsection{Validation on real second cameras}
@@ -540,7 +548,7 @@ $R^2$ from $-0.364$ to 0.463, and keeps its accuracy on the training camera (sug
 \caption{DeepHS fruit: trained on Specim FX10 spectra, tested on unseen fruits (fruit-grouped five-fold CV $\times$ 3
 seeds, mean $\pm$ s.d.). $^\ast$Trained on labelled Corning recordings.}
 \label{tab:deephs}
-\input{tables/tab_deephs}
+\begin{adjustbox}{max width=\linewidth}\input{tables/tab_deephs}\end{adjustbox}
 \end{table}
 
 \begin{figure}[t]
@@ -574,7 +582,7 @@ images as the upper reference.
 \caption{Estrada leaves: trained on spectrometer spectra, tested on unseen leaves (leaf-grouped five-fold CV $\times$ 3
 seeds). $^\S$Trained on simulated MicaSense bands. $^\ast$Trained on labelled real MicaSense values.}
 \label{tab:estrada}
-\input{tables/tab_estrada}
+\begin{adjustbox}{max width=\linewidth}\input{tables/tab_estrada}\end{adjustbox}
 \end{table}
 
 \subsection{Physically simulated cameras versus generic augmentation}
