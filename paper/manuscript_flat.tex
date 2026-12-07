@@ -2,7 +2,8 @@
 \newif\ifels
 \IfFileExists{elsarticle.cls}{\elstrue}{\elsfalse}
 \ifels
-  \documentclass[final,5p,times,authoryear]{elsarticle}
+  \documentclass[final,3p,times,authoryear]{elsarticle}
+  \geometry{a4paper,left=2cm,right=2cm,top=2.2cm,bottom=2.4cm}
   \def\bibsty{elsarticle-harv}
 \else
   \documentclass[11pt]{article}
