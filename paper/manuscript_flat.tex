@@ -207,7 +207,7 @@ Three public datasets are used (Table~\ref{tab:datasets}). HyperLeaf2024 is the 
 regression targets (grain weight, stomatal conductance $g_{sw}$, photosystem II efficiency $\Phi_{PSII}$ and fertilizer
 level). DeepHS Fruit v2 records every fruit with two real hyperspectral cameras; we use the median spectrum of the
 central fruit region of each recording and split by fruit. The Estrada dataset pairs ASD spectrometer measurements
-(400--1000\,nm, averaged to 5\,nm) with images from a real MicaSense RedEdge drone camera.
+(400--1000\,nm, averaged to 5\,nm) with images from a real MicaSense RedEdge drone camera (Fig.~\ref{fig:datasets}).
 
 \begin{table*}[t]
 \centering\scriptsize
@@ -216,6 +216,15 @@ central fruit region of each recording and split by fruit. The Estrada dataset p
 \label{tab:datasets}
 \begin{adjustbox}{max width=\linewidth}\input{tables/tab_datasets}\end{adjustbox}
 \end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{fig_datasets.pdf}
+\caption{Dataset examples. (a) A HyperLeaf2024 leaf through the 204-band camera and three simulated cameras. (b) One
+kaki recorded by two real hyperspectral cameras. (c) Mean fresh-leaf spectra of the Estrada crops. (d) A real MicaSense
+image.}
+\label{fig:datasets}
+\end{figure*}
 
 \subsection{Camera simulation}
 \label{sec:sim}
