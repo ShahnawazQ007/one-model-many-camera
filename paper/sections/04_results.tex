@@ -93,6 +93,25 @@ by SVCT. $^\ast$Trained on the simulated bands of each camera with the same labe
 \resizebox{\linewidth}{!}{\input{tables/tab_main}}
 \end{table}
 
+\textbf{Repeated cross-validation.} On a second, independent partition of the plots the result is reproduced
+(Table~\ref{tab:repeat}). Over all ten folds SVCT is better than the 204-band model in 10 of 10 folds for every trait,
+under ideal conditions and under drift and calibration error together. Cultivar accuracy rises from 0.394 to 0.728
+($+0.333$, corrected $p<0.001$, $d_z=4.7$), and the gains for fertilizer and $\Phi_{PSII}$ $R^2$ are also significant
+after the correction for overlapping training sets ($p=0.042$ and $p=0.010$; under drift and calibration error
+$p=0.018$ and $p=0.010$). One fold of the second partition is difficult for fertilizer for both models (204-band model
+$R^2$ $-2.349$, SVCT $-0.588$), which widens the spread; the median fertilizer $R^2$ of SVCT over the ten folds is
+0.532.
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Repeated plot-grouped cross-validation on HyperLeaf2024 (two independent partitions $\times$ five folds):
+mean $\pm$ s.d.\ over the ten folds of the mean over the seven unseen cameras. Corrected $p$: resampled $t$-test of
+\citet{nadeau2003inference} with $J=10$ paired folds and $n_2/n_1=1/4$.}
+\label{tab:repeat}
+\resizebox{\linewidth}{!}{\input{tables/tab_repeat}}
+\end{table}
+
 \subsection{Robustness to drift, calibration error and new band layouts}
 With band drift and calibration error together, SVCT keeps 0.70 cultivar accuracy and a fertilizer $R^2$ of 0.44--0.48,
 while the 204-band model falls to 0.366 and $-0.320$ (Table~\ref{tab:cv}). On 20 random unseen virtual cameras per fold

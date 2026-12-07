@@ -14,7 +14,7 @@ perturbed with calibration errors, excluding cameras close to the test cameras. 
 so a new camera needs only its band specification. On HyperLeaf2024 (2,410 wheat
 leaves) with seven real camera profiles held out and plot-grouped five-fold cross-validation, one SVCT model raises
 cultivar accuracy on the unseen cameras from 0.38 to 0.72 and fertilizer $R^2$ from $-0.02$ to 0.53--0.55, improves
-every trait in every fold (corrected $p\le0.023$ for cultivar and fertilizer), and keeps 0.70 accuracy under band drift
+every trait in all ten folds of a repeated cross-validation (cultivar corrected $p<0.001$), and keeps 0.70 accuracy under band drift
 and calibration error. A standard ResNet18 with interpolated bands performs as well as a wavelength-conditioned stem, and
 physically simulated cameras beat physics-free channel subsampling, the training principle of any-sensor foundation
 models, on all three datasets. On a real second hyperspectral camera (fruit, Specim FX10
@@ -32,7 +32,7 @@ spectral configuration shift \sep domain randomization \sep hyperspectral imagin
 \section*{Highlights}
 \begin{itemize}
 \item Training with random physically simulated cameras: one model for unseen cameras.
-\item Cultivar accuracy 0.72 vs.\ 0.38 on seven unseen cameras, in 5 of 5 CV folds.
+\item Cultivar accuracy 0.73 vs.\ 0.39 on seven unseen cameras, in 10 of 10 CV folds.
 \item On a real second camera, sugar prediction matches a camera-specific model.
 \item Physically simulated cameras beat channel subsampling on all three datasets.
 \item Standard ResNet18, no large-scale pre-training; open code and benchmark.

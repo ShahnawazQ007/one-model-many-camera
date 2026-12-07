@@ -171,8 +171,10 @@ re-implementation of that recipe, so it serves as the sensor-agnostic baseline a
 \textbf{Protocol.} HyperLeaf models are evaluated with plot-grouped five-fold cross-validation stratified by cultivar.
 Each held-out camera is tested under four conditions: \emph{ideal}; \emph{drift} (band centres shifted by up to
 $\pm10$\,nm and widths changed by up to $\pm25$\%, while the model is given the nominal values); \emph{calibration
-error}; and both. We also test 20 random unseen virtual cameras per fold. DeepHS and Estrada use fruit- and leaf-grouped
-five-fold cross-validation with three seeds.
+error}; and both. We also test 20 random unseen virtual cameras per fold. To show that the result does not depend on one
+partition of the plots, the 204-band model and SVCT (interpolation) are additionally trained on a second, independent
+random plot-grouped five-fold partition, giving ten paired folds (repeated cross-validation). DeepHS and Estrada use
+fruit- and leaf-grouped five-fold cross-validation with three seeds.
 
 \textbf{Metrics and statistics.} Accuracy and macro-F1 for classes, $R^2$ for regression. SVCT and the 204-band model
 are compared fold by fold with a paired $t$-test and with the corrected resampled $t$-test of \citet{nadeau2003inference},
