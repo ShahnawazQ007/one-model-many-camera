@@ -40,7 +40,7 @@ def sim(cams):
     return np.einsum("bc,chw->bhw", srf(wl, cams), x)
 idx = lambda nm: int(np.argmin(abs(wl - nm)))
 ph, mc, s2 = sim(PHONE), sim(MICA), sim(S2)
-views = [("204-band camera, true colour (640/550/460 nm)", comp([x[idx(640)], x[idx(550)], x[idx(460)]])),
+views = [("204-band camera, RGB rendering (640/550/460 nm)", comp([x[idx(640)], x[idx(550)], x[idx(460)]])),
          ("Simulated phone camera, 3 bands (R, G, B)", comp([ph[2], ph[1], ph[0]])),
          ("Simulated MicaSense, 5 bands (NIR, red, green)", comp([mc[4], mc[2], mc[1]])),
          ("Simulated Sentinel-2, 10 bands (B7, B5, B4)", comp([s2[6], s2[4], s2[3]]))]
