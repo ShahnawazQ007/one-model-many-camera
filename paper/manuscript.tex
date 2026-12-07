@@ -2,7 +2,7 @@
 \newif\ifels
 \IfFileExists{elsarticle.cls}{\elstrue}{\elsfalse}
 \ifels
-  \documentclass[preprint,12pt,authoryear]{elsarticle}
+  \documentclass[final,5p,times,authoryear]{elsarticle}
   \def\bibsty{elsarticle-harv}
 \else
   \documentclass[11pt]{article}
@@ -20,7 +20,7 @@
   \newenvironment{keyword}{\par\noindent\textbf{Keywords:} }{\par}
 \fi
 \usepackage[T1]{fontenc}
-\usepackage{lmodern}
+\renewcommand{\ttdefault}{lmtt}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}

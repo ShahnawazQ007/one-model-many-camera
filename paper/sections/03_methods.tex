@@ -9,13 +9,13 @@ level). DeepHS Fruit v2 records every fruit with two real hyperspectral cameras;
 central fruit region of each recording and split by fruit. The Estrada dataset pairs ASD spectrometer measurements
 (400--1000\,nm, averaged to 5\,nm) with images from a real MicaSense RedEdge drone camera.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering\scriptsize
 \setlength{\tabcolsep}{3pt}
 \caption{Datasets. Every split keeps the stated unit (plot, fruit, leaf) entirely in training or in testing.}
 \label{tab:datasets}
 \begin{adjustbox}{max width=\linewidth}\input{tables/tab_datasets}\end{adjustbox}
-\end{table}
+\end{table*}
 
 \subsection{Camera simulation}
 \label{sec:sim}
@@ -23,27 +23,29 @@ Let $\mathbf{x}\in\mathbb{R}^{C}$ be the reflectance of one pixel at wavelengths
 $k$ with $B_k$ bands has spectral response functions approximated by Gaussians with the published centre $\mu_{k,b}$ and
 full width at half maximum $w_{k,b}$:
 \begin{equation}
-S_{k,b}(\lambda)=\exp\!\left(-4\ln 2\,\frac{(\lambda-\mu_{k,b})^2}{w_{k,b}^2}\right),\qquad
+\begin{gathered}
+S_{k,b}(\lambda)=\exp\!\left(-4\ln 2\,\frac{(\lambda-\mu_{k,b})^2}{w_{k,b}^2}\right),\\
 y_b=\sum_{c}\frac{S_{k,b}(\lambda_c)}{\sum_{c'}S_{k,b}(\lambda_{c'})}\,x_c ,
+\end{gathered}
 \end{equation}
 i.e.\ $\mathbf{y}=\mathbf{M}_k\mathbf{x}$ per pixel with a row-normalised matrix $\mathbf{M}_k\in\mathbb{R}^{B_k\times C}$.
 Seven camera profiles are used only for testing (Table~\ref{tab:cameras}, Fig.~\ref{fig:cameras}); the simulator is
 validated against a real second camera in Section~\ref{sec:real}.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering\scriptsize
 \caption{Held-out camera profiles (centre/FWHM in nm). $^\dagger$Gaussian responses from typical values.
 $^\ddagger$MicaSense without its red-edge band.}
 \label{tab:cameras}
 \begin{adjustbox}{max width=\linewidth}\input{tables/tab_cameras}\end{adjustbox}
-\end{table}
+\end{table*}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{fig2_cameras.pdf}
 \caption{Spectral responses of the seven held-out camera profiles over a mean leaf reflectance spectrum.}
 \label{fig:cameras}
-\end{figure}
+\end{figure*}
 
 \subsection{Stochastic Virtual Camera Training}
 \label{sec:svct}

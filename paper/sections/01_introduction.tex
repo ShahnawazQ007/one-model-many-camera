@@ -41,7 +41,7 @@ model for fruit sugar on a second real hyperspectral camera, and improves every 
 physics-free channel subsampling, the training principle of any-sensor foundation models, on all three datasets (Section~\ref{sec:ablation1d}).
 \end{enumerate}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{fig1_workflow.jpg}
 \caption{One model, any camera. Top: training is done once on labelled hyperspectral data; every mini-batch is seen
@@ -49,5 +49,5 @@ through a new random virtual camera with calibration errors, and bands enter the
 first layer (a) or after interpolation to the 204 training wavelengths (b). Bottom: at deployment, a phone, drone or
 satellite camera sends its image and band list to the same model, with no retraining and no new labels.}
 \label{fig:workflow}
-\end{figure}
+\end{figure*}
 

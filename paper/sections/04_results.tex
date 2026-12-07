@@ -11,29 +11,29 @@ validation loss at epoch 9 and stops early after 22 epochs. SVCT, which sees a n
 (Fig.~\ref{fig:curves}): the stem variant reaches its best validation score at epoch 21 and stops early after 72 epochs,
 and the interpolation variant is still improving after epoch 100 and runs the full 150 epochs.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 \includegraphics[width=0.78\linewidth]{fig_reference_model.pdf}
 \caption{204-band reference model on its own camera (official split, 820 test leaves): confusion matrix and recall per
 cultivar.}
 \label{fig:reference}
-\end{figure}
+\end{figure*}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering\small
 \caption{204-band models on the original camera (official split).}
 \label{tab:baseline}
 \begin{adjustbox}{max width=\linewidth}\input{tables/tab_baseline}\end{adjustbox}
-\end{table}
+\end{table*}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_training_curves.pdf}
 \caption{Training curves on the official split. (a) 204-band model; dotted line: selected epoch (9). (b, c) SVCT
 variants; validation uses the full camera and five fixed virtual cameras. Selected checkpoints: epoch 21 of 72 (stem,
 early stopping) and after epoch 100 of 150 (interpolation).}
 \label{fig:curves}
-\end{figure}
+\end{figure*}
 
 \subsection{One SVCT model on seven unseen cameras}
 \label{sec:main}
@@ -52,49 +52,49 @@ camera reach 0.757 cultivar accuracy and a fertilizer $R^2$ of 0.765, one SVCT m
 0.732 and 0.468 (interpolation). SVCT thus closes 63--90\% of the cultivar gap and 74--84\% of the fertilizer gap between
 the 204-band model and camera-specific models, and 80--88\% of the gap for grain weight and $\Phi_{PSII}$.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering\scriptsize
 \setlength{\tabcolsep}{2.5pt}
 \caption{Plot-grouped five-fold cross-validation on HyperLeaf2024: mean $\pm$ s.d.\ over folds of the mean over the seven
 unseen cameras, and on the original camera.}
 \label{tab:cv}
 \resizebox{\linewidth}{!}{\input{tables/tab_cv}}
-\end{table}
+\end{table*}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{fig4_cv_per_camera.pdf}
 \caption{Per-camera results, five-fold cross-validation (mean $\pm$ s.d.). Hatched: one model trained per camera
 (official split; needs labelled data from that camera). One SVCT model approaches the camera-specific models across the
 cameras.}
 \label{fig:percamera}
-\end{figure}
+\end{figure*}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering\scriptsize
 \caption{SVCT vs.\ the 204-band model over five folds (mean over the seven unseen cameras). Corrected = resampled
 $t$-test of \citet{nadeau2003inference}; $d_z$ = mean gain / s.d.\ of the gains.}
 \label{tab:stats}
 \resizebox{\linewidth}{!}{\input{tables/tab_stats}}
-\end{table}
+\end{table*}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering\scriptsize
 \setlength{\tabcolsep}{3pt}
 \caption{Per-camera results, five-fold cross-validation (ideal conditions, mean over folds). Bold: best SVCT variant.
 $^\dagger$One model per camera, official split.}
 \label{tab:cvpc}
 \begin{adjustbox}{max width=\linewidth}\input{tables/tab_cv_per_camera}\end{adjustbox}
-\end{table}
+\end{table*}
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering\small
 \setlength{\tabcolsep}{3.5pt}
 \caption{Official split: mean over the seven unseen cameras, with the share of the gap to camera-specific models closed
 by SVCT. $^\ast$Trained on the simulated bands of each camera with the same labels.}
 \label{tab:official}
 \resizebox{\linewidth}{!}{\input{tables/tab_main}}
-\end{table}
+\end{table*}
 
 \textbf{Repeated cross-validation.} On a second, independent partition of the plots the result is reproduced
 (Table~\ref{tab:repeat}, Fig.~\ref{fig:paired}a,b): SVCT is better than the 204-band model in all ten folds for every
@@ -108,7 +108,7 @@ fertilizer $p=0.085$), and cultivar accuracy, fertilizer and $\Phi_{PSII}$ under
 $R^2$ $-2.349$, SVCT $-0.588$), which widens the spread; the median fertilizer $R^2$ of SVCT over the ten folds is
 0.532.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering\scriptsize
 \setlength{\tabcolsep}{3pt}
 \caption{Repeated plot-grouped cross-validation on HyperLeaf2024 (two independent partitions $\times$ five folds):
@@ -116,9 +116,9 @@ mean $\pm$ s.d.\ over the ten folds of the mean over the seven unseen cameras. C
 \citet{nadeau2003inference} with $J=10$ paired folds and $n_2/n_1=1/4$.}
 \label{tab:repeat}
 \resizebox{\linewidth}{!}{\input{tables/tab_repeat}}
-\end{table}
+\end{table*}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_paired_folds.pdf}
 \caption{Fold-by-fold comparison; each grey line joins the two models on the same test plots, and the black line
@@ -126,7 +126,7 @@ joins the means (mean over the seven unseen cameras, ideal condition). (a, b) Re
 partitions $\times$ five folds: 204-band model vs.\ SVCT (interpolation). (c) HyperLeaf2024 ablation, five folds:
 physics-free channel subsampling vs.\ SVCT (interpolation).}
 \label{fig:paired}
-\end{figure}
+\end{figure*}
 
 \subsection{Robustness to drift, calibration error and new band layouts}
 With band drift and calibration error together, SVCT keeps 0.70 cultivar accuracy and a fertilizer $R^2$ of 0.44--0.48,
@@ -135,13 +135,13 @@ with 3--12 bands, both variants reach 0.674 cultivar accuracy, and at every band
 lies above the 204-band model's mean on the real cameras (Fig.~\ref{fig:bands}); fertilizer $R^2$ varies more with band
 placement than with band count.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{fig5_bands.pdf}
 \caption{Random unseen virtual cameras (20 per fold, five folds): accuracy and fertilizer $R^2$ against the number of
 bands. Dots: single cameras; lines: mean per band count; dashed: 204-band model on the seven real cameras.}
 \label{fig:bands}
-\end{figure}
+\end{figure*}
 
 \subsection{Design analysis}
 \label{sec:ablation}
@@ -150,13 +150,13 @@ camera views raised cultivar accuracy (0.502 $\rightarrow$ 0.639 and 0.551 $\rig
 uses plain supervised training. The structured sampler, more full-band batches and longer training raised fertilizer
 $R^2$ from 0.527 to 0.582. Over five folds the stem and interpolation variants perform equally (all $p>0.2$).
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering\scriptsize
 \setlength{\tabcolsep}{3pt}
 \caption{Design analysis on the official split (mean over the seven unseen cameras, ideal conditions).}
 \label{tab:ablation}
 \begin{adjustbox}{max width=\linewidth}\input{tables/tab_ablation}\end{adjustbox}
-\end{table}
+\end{table*}
 
 \subsection{Validation on real second cameras}
 \label{sec:real}
@@ -166,14 +166,14 @@ real second camera. Against raw MicaSense digital numbers the agreement is band 
 drone signal still contains band-specific illumination and sensor gain, which the empirical-line calibration and SVCT's
 gain, offset and noise perturbations are designed to absorb.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 \includegraphics[width=0.85\linewidth]{fig8_sim_agreement.pdf}
 \caption{Agreement of simulated MicaSense bands. Blue: the same band simulated from two real hyperspectral cameras
 recording the same fruits. Orange: simulated band vs.\ raw digital numbers of the real MicaSense image of the same
 leaves, before radiometric calibration.}
 \label{fig:sim}
-\end{figure}
+\end{figure*}
 
 \textbf{Second hyperspectral camera.} On DeepHS (Table~\ref{tab:deephs}, Fig.~\ref{fig:real}a), a plain model trained on
 FX10 spectra reaches 0.838 fruit-type accuracy and a sugar $R^2$ of 0.547 on the real Corning camera. SVCT trained on
@@ -181,24 +181,24 @@ the same FX10 data reaches 0.971 and 0.794, equal to a model trained on labelled
 $R^2$ from $-0.364$ to 0.463, and keeps its accuracy on the training camera (sugar 0.799). The confusion matrices
 (Fig.~\ref{fig:confusion}a--c) show that SVCT removes most fruit-type confusions on the new camera.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering\scriptsize
 \setlength{\tabcolsep}{4pt}
 \caption{DeepHS fruit: trained on Specim FX10 spectra, tested on unseen fruits (fruit-grouped five-fold CV $\times$ 3
 seeds, mean $\pm$ s.d.). $^\ast$Trained on labelled Corning recordings.}
 \label{tab:deephs}
 \begin{adjustbox}{max width=\linewidth}\input{tables/tab_deephs}\end{adjustbox}
-\end{table}
+\end{table*}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{fig4_real_cameras.pdf}
 \caption{Real second cameras. (a) DeepHS: trained on FX10, tested on the real Corning microHSI 410. (b) Estrada: trained
 on an ASD spectrometer, tested on real MicaSense images. Hatched: trained on labelled data of the target camera.}
 \label{fig:real}
-\end{figure}
+\end{figure*}
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{fig_confusion_other_cameras.pdf}
 \caption{Confusion matrices on cameras not used for training (out-of-fold predictions pooled over five folds, seed 0).
@@ -206,7 +206,7 @@ on an ASD spectrometer, tested on real MicaSense images. Hatched: trained on lab
 (d, e) Crop type on a simulated phone camera, models trained on spectrometer data. (f) Crop type on the real MicaSense
 camera.}
 \label{fig:confusion}
-\end{figure}
+\end{figure*}
 
 \textbf{Real drone camera.} On Estrada (Table~\ref{tab:estrada}, Fig.~\ref{fig:real}b), SVCT raises chlorophyll $R^2$ on
 the seven simulated cameras from negative values to 0.733 and water content to 0.564, and on a simulated phone camera it
@@ -215,14 +215,14 @@ Fig.~\ref{fig:confusion}d--e). On the real MicaSense images it improves every ta
 (chlorophyll $R^2$ $-0.002\rightarrow0.425$--0.465; crop accuracy $0.457\rightarrow0.524$--0.543), with a model trained on the drone's own labelled
 images as the upper reference.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering\scriptsize
 \setlength{\tabcolsep}{4pt}
 \caption{Estrada leaves: trained on spectrometer spectra, tested on unseen leaves (leaf-grouped five-fold CV $\times$ 3
 seeds). $^\S$Trained on simulated MicaSense bands. $^\ast$Trained on labelled real MicaSense values.}
 \label{tab:estrada}
 \begin{adjustbox}{max width=\linewidth}\input{tables/tab_estrada}\end{adjustbox}
-\end{table}
+\end{table*}
 
 \subsection{Physically simulated cameras versus generic augmentation}
 \label{sec:ablation1d}
@@ -236,7 +236,7 @@ $\Phi_{PSII}$ is predicted equally well by both (0.286 and 0.287). SVCT is also 
 (standard deviation of cultivar accuracy 0.040 vs.\ 0.081; fertilizer $R^2$ 0.052 vs.\ 0.140), and it preserves the
 original hyperspectral camera far better (cultivar accuracy 0.674 and 0.749 vs.\ 0.590 with channel subsampling).
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering\scriptsize
 \setlength{\tabcolsep}{2.5pt}
 \caption{What makes SVCT work on HyperLeaf2024: training alternatives with the same model, settings and plot-grouped
@@ -244,7 +244,7 @@ five folds (mean $\pm$ s.d.\ over folds of the mean over the seven unseen camera
 hyperspectral camera). Bold: best among the augmented models.}
 \label{tab:ablationhl}
 \resizebox{\linewidth}{!}{\input{tables/tab_ablation_hl}}
-\end{table}
+\end{table*}
 
 \textbf{Spectral datasets.} Table~\ref{tab:ablation1d} separates the components of SVCT on the two spectral datasets (15 paired runs per comparison), and the same pattern holds. Calibration errors
 alone do not transfer to broad-band cameras (fruit accuracy 0.460, Estrada crop accuracy 0.519). Against channel
@@ -264,7 +264,7 @@ without vs.\ 0.721 with) for robustness on real sensors, which is the purpose of
 raises sugar $R^2$ in 13 of 15 runs ($+0.026$) and on real MicaSense images chlorophyll $R^2$ in 11 of 15 runs
 ($+0.019$).
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering\scriptsize
 \setlength{\tabcolsep}{2.5pt}
 \caption{What makes SVCT work: training alternatives on the spectral datasets (mean over 3 seeds $\times$ 5 folds).
@@ -273,7 +273,7 @@ the spectrometer. Bold: best per column. $^\dagger$Wavelength tokens with channe
 of any-sensor foundation models, re-implemented at this data scale.}
 \label{tab:ablation1d}
 \resizebox{\linewidth}{!}{\input{tables/tab_ablation1d}}
-\end{table}
+\end{table*}
 
 \subsection{Model size and speed}
 The interpolation variant has exactly the architecture of the 204-band ResNet18 (11.81\,M parameters, 164\,ms per leaf on
@@ -281,10 +281,10 @@ a CPU), so SVCT adds no inference cost (Table~\ref{tab:cost}). The stem variant 
 0.43\,M-parameter wavelength-conditioned stem (11.60\,M parameters in total) and, because it reads only the camera's own
 bands, processes a five-band MicaSense image in 55\,ms, about three times faster than the 204-band model.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering\scriptsize
 \caption{Model size and speed. CPU latency: one leaf, $2\times$ upscaled input, four threads; training: one fold on a
 Kaggle NVIDIA T4 shared by two jobs.}
 \label{tab:cost}
 \resizebox{\linewidth}{!}{\input{tables/tab_cost}}
-\end{table}
+\end{table*}
