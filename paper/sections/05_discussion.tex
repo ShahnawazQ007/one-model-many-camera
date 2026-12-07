@@ -32,12 +32,14 @@ $+0.34$, fertilizer $R^2$ $+0.55$) come from defining the augmentation family by
 heuristics, and the ablation confirms that the physics matters: generic calibration noise does not transfer to
 broad-band cameras, and physics-free channel subsampling is beaten on broad-band cameras in 15 of 15 paired runs on every task of
 both spectral datasets and in 5 of 5 folds for cultivar and fertilizer on HyperLeaf images, with half the
-fold-to-fold variation (Section~\ref{sec:ablation1d}). The gains are obtained with empirical risk minimisation, which remains the method to beat in domain
+fold-to-fold variation (Section~\ref{sec:ablation1d}). The advantage holds under band drift and calibration error:
+on HyperLeaf, SVCT exceeds channel subsampling in cultivar accuracy by $+0.086$ in 5 of 5 folds (corrected
+$p=0.038$; Table~\ref{tab:ablationhl}). The gains are obtained with empirical risk minimisation, which remains the method to beat in domain
 generalisation when model selection is done correctly \citep{gulrajani2021search}. A recipe that needs no new
 architecture, no target data and no pre-training is easy to adopt in existing plant phenotyping pipelines.
 
 \textbf{``A wavelength-conditioned encoder already solves this.''} DOFA \citep{xiong2024dofa} and our stem both generate
-input weights from wavelengths. Our ablation shows that such an encoder is not what makes a model camera-independent at
+input weights from wavelengths. Our ablation shows that such an encoder is not what makes a model camera-agnostic at
 this data scale: an unchanged CNN with interpolated bands performs equally well once trained with SVCT. Conversely,
 the same wavelength-token model trained with channel subsampling, the recipe of any-sensor foundation models, is
 consistently weaker than with SVCT, by 0.23 in sugar $R^2$ on broad-band cameras and by 0.13 in chlorophyll $R^2$ on

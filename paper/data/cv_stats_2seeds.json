@@ -59,5 +59,19 @@
  "hard_fold": {
   "svct": -0.588,
   "base": -2.349
+ },
+ "holm": {
+  "nominal": {
+   "cultivar_acc": 0.0,
+   "PhiPS2_R2": 0.029,
+   "Fertilizer_R2": 0.085,
+   "GrainWeight_R2": 0.109
+  },
+  "drift+radio": {
+   "cultivar_acc": 0.0,
+   "PhiPS2_R2": 0.031,
+   "Fertilizer_R2": 0.035,
+   "GrainWeight_R2": 0.074
+  }
  }
 }

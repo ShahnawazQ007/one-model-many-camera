@@ -159,7 +159,8 @@ numbers are converted to reflectance by a per-band empirical line fitted on trai
 
 \textbf{Augmentation baselines.} To test which part of SVCT carries the effect, models are also trained with
 alternatives that share every other setting. On HyperLeaf, the interpolation model is trained with \emph{calibration
-errors only} and with \emph{channel subsampling}, using the final SVCT settings and the same five folds. The two
+errors only} and with \emph{channel subsampling}, using the final SVCT settings and the same five folds; here channel
+subsampling keeps 3--12 of the 204 native bands, drawn from all bands except the first and last edge bands. The two
 spectral datasets are trained with four alternatives: no augmentation; \emph{calibration errors only}
 (gain, offset and noise on the full spectrum, no virtual cameras); \emph{channel subsampling} (with the same
 $p_{\text{full}}$, 3--12 randomly chosen native narrow bands of the training sensor are kept, without spectral-response
@@ -179,11 +180,15 @@ fruit- and leaf-grouped five-fold cross-validation with three seeds.
 \textbf{Metrics and statistics.} Accuracy and macro-F1 for classes, $R^2$ for regression. SVCT and the 204-band model
 are compared fold by fold with a paired $t$-test and with the corrected resampled $t$-test of \citet{nadeau2003inference},
 which accounts for overlapping training sets ($k=5$ folds, test-to-train ratio $n_2/n_1=1/4$); $d_z$ is the paired effect size.
+The repeated cross-validation is tested with the same corrected resampled test over $J=10$ paired folds (two
+partitions $\times$ five folds, $n_2/n_1=1/4$). Treating the four HyperLeaf traits as one family, the corrected
+$p$-values of the repeated cross-validation are also judged with the step-down correction of \citet{holm1979}.
 
 \textbf{Implementation.} PyTorch and timm \citep{wightman2019timm}; AdamW \citep{loshchilov2019adamw} (learning rate
 $3\times10^{-4}$, weight decay 0.05), cosine schedule, batch size 32, mixed precision, input upscaled $2\times$, flips,
 small shifts, per-band gain and noise; NVIDIA T4 GPUs. The 204-band model trains for up to 50 epochs (early stopping
 patience 12); SVCT for up to 150 epochs (patience 50), with the checkpoint selected on validation plots seen through the
 full camera and five fixed virtual cameras, never the test cameras. SVCT settings were fixed on the official split
-(Section~\ref{sec:ablation}) before cross-validation.
+(Section~\ref{sec:ablation}) before cross-validation. Each fold trains on a single NVIDIA T4 in 58--195\,min (about
+1--3.3\,h), and all run logs and per-camera result files are released with the code.
 
