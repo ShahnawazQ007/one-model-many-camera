@@ -142,10 +142,9 @@ physics-free channel subsampling, the training principle of any-sensor foundatio
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{fig1_workflow.jpg}
-\caption{One model, any camera. Top: training is done once on labelled hyperspectral data; every mini-batch is seen
-through a new random virtual camera with calibration errors, and bands enter the network through a wavelength-aware
-first layer (a) or after interpolation to the 204 training wavelengths (b). Bottom: at deployment, a phone, drone or
-satellite camera sends its image and band list to the same model, with no retraining and no new labels.}
+\caption{SVCT overview. Top: one training run on hyperspectral data, each mini-batch seen through a random virtual
+camera; bands enter via (a) a wavelength-aware stem or (b) interpolation to 204 bands. Bottom: any camera is served by
+the same model, without retraining.}
 \label{fig:workflow}
 \end{figure*}
 % =====================================================================
