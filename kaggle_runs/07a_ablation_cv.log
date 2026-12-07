@@ -1,0 +1,866 @@
+8.6s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.6s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.6s 3 0.00s - to python to disable frozen modules.
+8.6s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.2s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.2s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.2s 7 0.00s - to python to disable frozen modules.
+9.2s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+25.3s 9 GPU: Tesla T4
+29.6s 10 data: /kaggle/input/competitions/HyperLeaf2024 | images: 2410
+31.3s 11 2 GPU(s); folds [0] seed 0; streams: [(0, ['chansub']), (1, ['calaug'])]
+36.2s 12 ... 0 min | GPU0 chansub_s0_f0: running | GPU1 calaug_s0_f0: running
+41.3s 13 ... 0 min | GPU0 chansub_s0_f0: running | GPU1 calaug_s0_f0: running
+46.2s 14 ... 0 min | GPU0 chansub_s0_f0: running | GPU1 calaug_s0_f0: running
+51.2s 15 ... 0 min | GPU0 chansub_s0_f0: running | GPU1 calaug_s0_f0: running
+56.2s 16 ... 0 min | GPU0 chansub_s0_f0: running | GPU1 calaug_s0_f0: running
+61.2s 17 ... 1 min | GPU0 chansub_s0_f0: running | GPU1 calaug_s0_f0: running
+66.3s 18 ... 1 min | GPU0 chansub_s0_f0: running | GPU1 calaug_s0_f0: running
+69.6s 19 [GPU0] chansub_s0_f0 ok in 1 min
+69.8s 20 [GPU1] calaug_s0_f0 ok in 1 min
+70.0s 21 RESULT calaug_s0_f0 | mean over 7 cameras:
+70.0s 22 cultivar_acc  Fertilizer_R2  GrainWeight_R2  PhiPS2_R2
+70.0s 23 condition
+70.0s 24 drift              0.0446        -0.8572         -0.2903    -0.0617
+70.0s 25 drift+radio        0.0536        -0.8482         -0.3119    -0.0529
+70.0s 26 nominal            0.0536        -0.8502         -0.2873    -0.0616
+70.0s 27 radiometric        0.0536        -0.8273         -0.3144    -0.0821
+70.0s 28 RESULT chansub_s0_f0 | mean over 7 cameras:
+70.0s 29 cultivar_acc  Fertilizer_R2  GrainWeight_R2  PhiPS2_R2
+70.0s 30 condition
+70.0s 31 drift              0.0089        -0.6416         -0.5280    -0.0839
+70.0s 32 drift+radio        0.0179        -0.5497         -0.5609    -0.0691
+70.0s 33 nominal            0.0089        -0.6338         -0.5283    -0.0851
+70.0s 34 radiometric        0.0268        -0.5267         -0.5880    -0.0828
+70.0s 35 RESULT_CSV calaug_s0_f0
+70.0s 36 camera,type,n_bands,condition,cultivar_acc,cultivar_F1,GrainWeight_R2,Gsw_R2,PhiPS2_R2,Fertilizer_R2
+70.0s 37 hyperspectral_204,hyperspectral,204,nominal,0.0625,0.0833,-0.2567,-0.5622,-0.0255,-0.8922
+70.0s 38 hyperspectral_204,hyperspectral,204,radiometric,0.0625,0.0714,-0.2675,-0.5672,-0.034,-0.8914
+70.0s 39 dji_p4_multispectral,uav_multispectral,5,nominal,0.0,0.0,-0.2601,-0.5172,-0.0514,-0.8893
+70.0s 40 dji_p4_multispectral,uav_multispectral,5,radiometric,0.0625,0.0625,-0.346,-0.5176,-0.0673,-0.8372
+70.0s 41 dji_p4_multispectral,uav_multispectral,5,drift+radio,0.0,0.0,-0.3363,-0.4365,-0.0509,-0.9057
+70.0s 42 generic_rgb,rgb,3,nominal,0.125,0.0741,-0.4217,-0.1614,-0.0264,-0.7763
+70.0s 43 generic_rgb,rgb,3,radiometric,0.125,0.0741,-0.4436,-0.1721,-0.0224,-0.7746
+70.0s 44 generic_rgb,rgb,3,drift+radio,0.125,0.0741,-0.4195,-0.1684,-0.0262,-0.7971
+70.0s 45 generic_rgb_nir,rgb_nir,4,nominal,0.0,0.0,-0.2695,-0.43,-0.0635,-0.867
+70.0s 46 generic_rgb_nir,rgb_nir,4,radiometric,0.0,0.0,-0.2753,-0.4156,-0.0703,-0.8947
+70.0s 47 generic_rgb_nir,rgb_nir,4,drift+radio,0.0,0.0,-0.2813,-0.3611,-0.0628,-0.8901
+70.0s 48 micasense_no_red_edge,control,4,nominal,0.0625,0.0556,-0.2338,-0.5425,-0.0636,-0.8745
+70.0s 49 micasense_no_red_edge,control,4,radiometric,0.0625,0.0455,-0.2256,-0.5264,-0.0923,-0.8548
+70.0s 50 micasense_no_red_edge,control,4,drift+radio,0.0625,0.0625,-0.2172,-0.5161,-0.0545,-0.8411
+70.0s 51 micasense_rededge_mx,uav_multispectral,5,nominal,0.0625,0.05,-0.2276,-0.559,-0.0629,-0.8638
+70.0s 52 micasense_rededge_mx,uav_multispectral,5,radiometric,0.0625,0.0625,-0.2846,-0.4868,-0.0877,-0.818
+70.0s 53 micasense_rededge_mx,uav_multispectral,5,drift+radio,0.0625,0.0625,-0.3014,-0.495,-0.0548,-0.8298
+70.0s 54 parrot_sequoia,uav_multispectral,4,nominal,0.0625,0.0714,-0.3357,-0.4003,-0.1305,-0.7898
+70.0s 55 parrot_sequoia,uav_multispectral,4,radiometric,0.0,0.0,-0.3616,-0.3861,-0.1962,-0.7259
+70.0s 56 parrot_sequoia,uav_multispectral,4,drift+radio,0.0625,0.0556,-0.3514,-0.423,-0.0871,-0.7919
+70.0s 57 sentinel2a_vnir,satellite,10,nominal,0.0625,0.1,-0.2623,-0.5406,-0.0332,-0.8905
+70.0s 58 sentinel2a_vnir,satellite,10,radiometric,0.0625,0.0556,-0.264,-0.53,-0.0385,-0.8863
+70.0s 59 sentinel2a_vnir,satellite,10,drift+radio,0.0625,0.0625,-0.2763,-0.5119,-0.0343,-0.8819
+70.0s 60 random_00,virtual,11,nominal,0.0625,0.05,-0.2296,-0.5485,-0.0645,-0.8045
+70.0s 61 random_01,virtual,10,nominal,0.0625,0.0625,-0.227,-0.5021,-0.0711,-0.7805
+70.0s 62 dji_p4_multispectral,uav_multispectral,5,drift,0.0,0.0,-0.2849,-0.4816,-0.055,-0.9197
+70.0s 63 generic_rgb,rgb,3,drift,0.125,0.0741,-0.4137,-0.1609,-0.0258,-0.7855
+70.0s 64 generic_rgb_nir,rgb_nir,4,drift,0.0,0.0,-0.2642,-0.4235,-0.0644,-0.8632
+70.0s 65 micasense_no_red_edge,control,4,drift,0.0625,0.0556,-0.2352,-0.5409,-0.0628,-0.8756
+70.0s 66 micasense_rededge_mx,uav_multispectral,5,drift,0.0,0.0,-0.2479,-0.5247,-0.0632,-0.8777
+70.0s 67 parrot_sequoia,uav_multispectral,4,drift,0.0625,0.05,-0.3165,-0.4297,-0.1279,-0.7792
+70.0s 68 sentinel2a_vnir,satellite,10,drift,0.0625,0.1,-0.2695,-0.5295,-0.0328,-0.8995
+70.0s 69 END_CSV
+70.0s 70 RESULT_CSV chansub_s0_f0
+70.0s 71 camera,type,n_bands,condition,cultivar_acc,cultivar_F1,GrainWeight_R2,Gsw_R2,PhiPS2_R2,Fertilizer_R2
+70.0s 72 hyperspectral_204,hyperspectral,204,nominal,0.0625,0.0556,-0.2561,-0.4242,-0.0108,-0.8308
+70.0s 73 hyperspectral_204,hyperspectral,204,radiometric,0.0625,0.0556,-0.2966,-0.3917,-0.0196,-0.7812
+70.0s 74 dji_p4_multispectral,uav_multispectral,5,nominal,0.0,0.0,-0.5965,-0.5202,-0.0825,-0.8568
+70.0s 75 dji_p4_multispectral,uav_multispectral,5,radiometric,0.0625,0.125,-0.7875,-0.3079,-0.0678,-0.6134
+70.0s 76 dji_p4_multispectral,uav_multispectral,5,drift+radio,0.0,0.0,-0.6855,-0.5921,-0.0444,-0.6267
+70.0s 77 generic_rgb,rgb,3,nominal,0.0,0.0,-0.1893,-1.1779,-0.1715,-0.1047
+70.0s 78 generic_rgb,rgb,3,radiometric,0.0,0.0,-0.1635,-1.2203,-0.1775,-0.1102
+70.0s 79 generic_rgb,rgb,3,drift+radio,0.0,0.0,-0.1978,-1.2179,-0.1564,-0.1518
+70.0s 80 generic_rgb_nir,rgb_nir,4,nominal,0.0,0.0,-0.7662,-0.4962,-0.0912,-0.9037
+70.0s 81 generic_rgb_nir,rgb_nir,4,radiometric,0.0,0.0,-0.7845,-0.6207,-0.0915,-0.8326
+70.0s 82 generic_rgb_nir,rgb_nir,4,drift+radio,0.0,0.0,-0.7871,-0.7691,-0.0945,-0.8159
+70.0s 83 micasense_no_red_edge,control,4,nominal,0.0,0.0,-0.571,-0.6221,-0.0946,-0.7189
+70.0s 84 micasense_no_red_edge,control,4,radiometric,0.0,0.0,-0.4929,-0.6139,-0.0847,-0.706
+70.0s 85 micasense_no_red_edge,control,4,drift+radio,0.0,0.0,-0.5429,-0.7089,-0.0612,-0.6832
+70.0s 86 micasense_rededge_mx,uav_multispectral,5,nominal,0.0,0.0,-0.5736,-0.6378,-0.0968,-0.7124
+70.0s 87 micasense_rededge_mx,uav_multispectral,5,radiometric,0.0625,0.125,-0.738,-0.4325,-0.0591,-0.5583
+70.0s 88 micasense_rededge_mx,uav_multispectral,5,drift+radio,0.0,0.0,-0.6722,-0.6769,-0.0803,-0.5927
+70.0s 89 parrot_sequoia,uav_multispectral,4,nominal,0.0625,0.0455,-0.6876,-0.5619,-0.0443,-0.3585
+70.0s 90 parrot_sequoia,uav_multispectral,4,radiometric,0.0625,0.05,-0.7607,-0.5422,-0.0517,-0.2122
+70.0s 91 parrot_sequoia,uav_multispectral,4,drift+radio,0.0625,0.0714,-0.7057,-0.6515,-0.0333,-0.3146
+70.0s 92 sentinel2a_vnir,satellite,10,nominal,0.0,0.0,-0.3139,-0.473,-0.0148,-0.7813
+70.0s 93 sentinel2a_vnir,satellite,10,radiometric,0.0,0.0,-0.3892,-0.4316,-0.0475,-0.6541
+70.0s 94 sentinel2a_vnir,satellite,10,drift+radio,0.0625,0.05,-0.3352,-0.429,-0.0137,-0.6627
+70.0s 95 random_00,virtual,11,nominal,0.0,0.0,-0.4111,-0.6025,-0.055,-0.6605
+70.0s 96 random_01,virtual,10,nominal,0.0,0.0,-0.4248,-0.6641,-0.0501,-0.6576
+70.0s 97 dji_p4_multispectral,uav_multispectral,5,drift,0.0,0.0,-0.6019,-0.4734,-0.075,-0.8706
+70.0s 98 generic_rgb,rgb,3,drift,0.0,0.0,-0.187,-1.1776,-0.1697,-0.0987
+70.0s 99 generic_rgb_nir,rgb_nir,4,drift,0.0,0.0,-0.77,-0.4999,-0.0921,-0.8933
+70.0s 100 micasense_no_red_edge,control,4,drift,0.0,0.0,-0.5751,-0.6135,-0.0949,-0.7223
+70.0s 101 micasense_rededge_mx,uav_multispectral,5,drift,0.0,0.0,-0.582,-0.5914,-0.0923,-0.7325
+70.0s 102 parrot_sequoia,uav_multispectral,4,drift,0.0625,0.05,-0.6644,-0.5934,-0.0506,-0.3811
+70.0s 103 sentinel2a_vnir,satellite,10,drift,0.0,0.0,-0.3155,-0.452,-0.0128,-0.7927
+70.0s 104 END_CSV
+71.2s 105 all done in 1 min
+73.4s 106 2 GPU(s); folds [0, 1, 2] seed 0; streams: [(0, ['chansub']), (1, ['calaug'])]
+673.4s 107 ... 10 min | GPU0 chansub_s0_f0: running | GPU1 calaug_s0_f0: running
+1273.4s 108 ... 20 min | GPU0 chansub_s0_f0: running | GPU1 calaug_s0_f0: running
+1873.4s 109 ... 30 min | GPU0 chansub_s0_f0: running | GPU1 calaug_s0_f0: running
+2473.4s 110 ... 40 min | GPU0 chansub_s0_f0: running | GPU1 calaug_s0_f0: running
+3073.5s 111 ... 50 min | GPU0 chansub_s0_f0: running | GPU1 calaug_s0_f0: running
+3673.4s 112 ... 60 min | GPU0 chansub_s0_f0: running | GPU1 calaug_s0_f0: running
+4273.4s 113 ... 70 min | GPU0 chansub_s0_f0: running | GPU1 calaug_s0_f0: running
+4428.6s 114 [GPU0] chansub_s0_f0 ok in 73 min
+4430.0s 115 RESULT chansub_s0_f0 | mean over 7 cameras:
+4430.0s 116 cultivar_acc  Fertilizer_R2  GrainWeight_R2  PhiPS2_R2
+4430.0s 117 condition
+4430.0s 118 drift              0.6512         0.2000          0.1461     0.1904
+4430.0s 119 drift+radio        0.6239         0.0768          0.1029     0.1417
+4430.0s 120 nominal            0.6560         0.2379          0.1697     0.1943
+4430.0s 121 radiometric        0.6178         0.1521          0.1286     0.1551
+4430.0s 122 RESULT_CSV chansub_s0_f0
+4430.0s 123 camera,type,n_bands,condition,cultivar_acc,cultivar_F1,GrainWeight_R2,Gsw_R2,PhiPS2_R2,Fertilizer_R2
+4430.0s 124 hyperspectral_204,hyperspectral,204,nominal,0.3,0.2891,0.4734,-0.0522,0.1892,0.6389
+4430.0s 125 hyperspectral_204,hyperspectral,204,radiometric,0.3622,0.3555,0.482,-0.0232,0.1876,0.6069
+4430.0s 126 dji_p4_multispectral,uav_multispectral,5,nominal,0.7,0.616,0.4485,-0.0382,0.2056,0.4959
+4430.0s 127 dji_p4_multispectral,uav_multispectral,5,radiometric,0.6622,0.5844,0.3732,-0.0668,0.1376,0.3163
+4430.0s 128 dji_p4_multispectral,uav_multispectral,5,drift+radio,0.6622,0.6005,0.2225,-0.0269,0.2178,0.0064
+4430.0s 129 generic_rgb,rgb,3,nominal,0.6081,0.3662,-0.2575,-0.0227,-0.0039,-0.3588
+4430.0s 130 generic_rgb,rgb,3,radiometric,0.6189,0.3763,-0.2486,-0.0187,-0.0001,-0.3181
+4430.0s 131 generic_rgb,rgb,3,drift+radio,0.6,0.3617,-0.2474,-0.0254,-0.0067,-0.3166
+4430.0s 132 generic_rgb_nir,rgb_nir,4,nominal,0.7541,0.6934,0.2988,-0.0027,0.3166,0.1656
+4430.0s 133 generic_rgb_nir,rgb_nir,4,radiometric,0.6946,0.5847,0.2601,-0.0274,0.2508,0.1537
+4430.0s 134 generic_rgb_nir,rgb_nir,4,drift+radio,0.6973,0.6098,0.2234,-0.0783,0.2344,0.1181
+4430.0s 135 micasense_no_red_edge,control,4,nominal,0.6784,0.5592,0.077,-0.0587,0.2659,0.2707
+4430.0s 136 micasense_no_red_edge,control,4,radiometric,0.5784,0.4442,0.1215,-0.0704,0.2396,0.2062
+4430.0s 137 micasense_no_red_edge,control,4,drift+radio,0.6027,0.4746,0.0778,-0.0622,0.1913,0.1638
+4430.0s 138 micasense_rededge_mx,uav_multispectral,5,nominal,0.6541,0.5309,0.3254,-0.0475,0.2712,0.5429
+4430.0s 139 micasense_rededge_mx,uav_multispectral,5,radiometric,0.5946,0.4609,0.2406,-0.0176,0.1792,0.3903
+4430.0s 140 micasense_rededge_mx,uav_multispectral,5,drift+radio,0.6189,0.5236,0.3587,-0.0803,0.2009,0.3885
+4430.0s 141 parrot_sequoia,uav_multispectral,4,nominal,0.6351,0.4604,-0.1257,-0.0743,0.1589,-0.013
+4430.0s 142 parrot_sequoia,uav_multispectral,4,radiometric,0.6378,0.4605,-0.1749,-0.0962,0.1109,-0.0881
+4430.0s 143 parrot_sequoia,uav_multispectral,4,drift+radio,0.6351,0.4575,-0.1539,-0.0745,0.0871,-0.0698
+4430.0s 144 sentinel2a_vnir,satellite,10,nominal,0.5622,0.4991,0.4213,-0.0566,0.146,0.5617
+4430.0s 145 sentinel2a_vnir,satellite,10,radiometric,0.5378,0.4779,0.3286,-0.0605,0.1676,0.4043
+4430.0s 146 sentinel2a_vnir,satellite,10,drift+radio,0.5514,0.4868,0.239,-0.0442,0.0669,0.247
+4430.0s 147 random_00,virtual,11,nominal,0.6784,0.5612,0.2579,-0.0466,0.3015,0.4478
+4430.0s 148 random_01,virtual,10,nominal,0.7054,0.6254,0.2306,-0.0363,0.2728,0.4184
+4430.0s 149 random_02,virtual,4,nominal,0.6919,0.5741,0.0269,-0.0171,0.2368,0.2025
+4430.0s 150 random_03,virtual,11,nominal,0.6838,0.5732,0.059,-0.0555,0.265,0.2514
+4430.0s 151 random_04,virtual,11,nominal,0.6486,0.5248,0.1952,-0.058,0.2727,0.4003
+4430.0s 152 random_05,virtual,11,nominal,0.6405,0.561,0.2245,-0.0926,0.2157,0.4812
+4430.0s 153 random_06,virtual,4,nominal,0.6297,0.3776,-0.3524,-0.0303,0.019,-0.4564
+4430.0s 154 random_07,virtual,5,nominal,0.7135,0.552,0.2174,-0.0111,0.2107,-0.232
+4430.0s 155 random_08,virtual,3,nominal,0.6676,0.4298,0.0258,-0.0437,0.2806,0.1505
+4430.0s 156 random_09,virtual,12,nominal,0.6892,0.5723,0.3586,-0.0472,0.2912,0.4921
+4430.0s 157 random_10,virtual,5,nominal,0.573,0.4364,-0.2225,-0.0283,-0.2975,-1.1509
+4430.0s 158 random_11,virtual,10,nominal,0.6541,0.5476,-0.0122,-0.0511,0.1984,0.248
+4430.0s 159 random_12,virtual,10,nominal,0.6595,0.6112,0.3948,-0.0314,0.1317,0.4067
+4430.0s 160 random_13,virtual,8,nominal,0.6243,0.4207,-0.3571,-0.0708,0.1502,-0.2351
+4430.0s 161 random_14,virtual,6,nominal,0.6189,0.3718,-0.297,-0.0378,-0.0143,-0.4116
+4430.0s 162 random_15,virtual,8,nominal,0.6784,0.5679,0.4615,-0.0439,0.3037,0.588
+4430.0s 163 random_16,virtual,12,nominal,0.7351,0.5676,0.2721,-0.0225,0.2627,-0.0792
+4430.0s 164 random_17,virtual,10,nominal,0.6378,0.4409,0.0993,-0.0962,0.2328,0.3708
+4430.0s 165 random_18,virtual,5,nominal,0.5378,0.3746,0.3846,-0.0832,0.0047,0.1106
+4430.0s 166 random_19,virtual,9,nominal,0.6514,0.4706,-0.1569,-0.0521,0.2007,0.0104
+4430.0s 167 dji_p4_multispectral,uav_multispectral,5,drift,0.691,0.6181,0.3962,-0.0444,0.2058,0.415
+4430.0s 168 generic_rgb,rgb,3,drift,0.6072,0.3657,-0.2418,-0.0209,-0.0058,-0.3307
+4430.0s 169 generic_rgb_nir,rgb_nir,4,drift,0.755,0.6906,0.2982,-0.002,0.3167,0.1307
+4430.0s 170 micasense_no_red_edge,control,4,drift,0.6739,0.5506,0.0906,-0.0583,0.2696,0.2915
+4430.0s 171 micasense_rededge_mx,uav_multispectral,5,drift,0.6559,0.534,0.2589,-0.0456,0.2635,0.4493
+4430.0s 172 parrot_sequoia,uav_multispectral,4,drift,0.6378,0.4567,-0.1755,-0.0725,0.1631,-0.049
+4430.0s 173 sentinel2a_vnir,satellite,10,drift,0.5378,0.4858,0.3961,-0.0576,0.1198,0.4932
+4430.0s 174 END_CSV
+4873.4s 175 ... 80 min | GPU0 chansub_s0_f1: running | GPU1 calaug_s0_f0: running
+5136.9s 176 [GPU1] calaug_s0_f0 ok in 84 min
+5136.9s 177 RESULT calaug_s0_f0 | mean over 7 cameras:
+5136.9s 178 cultivar_acc  Fertilizer_R2  GrainWeight_R2  PhiPS2_R2
+5136.9s 179 condition
+5136.9s 180 drift              0.4234        -0.2531          0.0108    -0.0588
+5136.9s 181 drift+radio        0.4050        -0.3448         -0.0576    -0.4937
+5136.9s 182 nominal            0.4139        -0.2655         -0.0022    -0.0113
+5136.9s 183 radiometric        0.4185        -0.1828         -0.0126    -0.2802
+5136.9s 184 RESULT_CSV calaug_s0_f0
+5136.9s 185 camera,type,n_bands,condition,cultivar_acc,cultivar_F1,GrainWeight_R2,Gsw_R2,PhiPS2_R2,Fertilizer_R2
+5136.9s 186 hyperspectral_204,hyperspectral,204,nominal,0.6405,0.6529,0.5487,0.0885,0.4542,0.7553
+5136.9s 187 hyperspectral_204,hyperspectral,204,radiometric,0.6514,0.6624,0.5206,0.0363,0.4614,0.7038
+5136.9s 188 dji_p4_multispectral,uav_multispectral,5,nominal,0.3676,0.2381,-0.0758,-0.3952,0.0181,-0.775
+5136.9s 189 dji_p4_multispectral,uav_multispectral,5,radiometric,0.4135,0.3026,0.054,-0.5684,-0.6271,-0.4841
+5136.9s 190 dji_p4_multispectral,uav_multispectral,5,drift+radio,0.3757,0.2814,-0.039,-0.9461,-1.6861,-0.708
+5136.9s 191 generic_rgb,rgb,3,nominal,0.4081,0.2378,-0.0776,-0.6151,-0.3057,0.0824
+5136.9s 192 generic_rgb,rgb,3,radiometric,0.427,0.2513,-0.0701,-0.6662,-0.3261,0.071
+5136.9s 193 generic_rgb,rgb,3,drift+radio,0.4081,0.2428,-0.0691,-0.6949,-0.2888,0.0611
+5136.9s 194 generic_rgb_nir,rgb_nir,4,nominal,0.3811,0.3155,0.078,-0.7495,0.0757,-0.0896
+5136.9s 195 generic_rgb_nir,rgb_nir,4,radiometric,0.4081,0.3412,-0.1209,-0.6796,-0.2845,-0.2241
+5136.9s 196 generic_rgb_nir,rgb_nir,4,drift+radio,0.4189,0.3725,-0.0522,-0.8453,-0.3061,-0.1721
+5136.9s 197 micasense_no_red_edge,control,4,nominal,0.4378,0.3235,-0.0745,-0.1315,0.1976,-0.5822
+5136.9s 198 micasense_no_red_edge,control,4,radiometric,0.4297,0.3483,0.0493,-0.236,0.079,-0.3188
+5136.9s 199 micasense_no_red_edge,control,4,drift+radio,0.4405,0.3681,-0.0678,-0.3378,0.0293,-0.4572
+5136.9s 200 micasense_rededge_mx,uav_multispectral,5,nominal,0.473,0.3595,0.0143,-0.1332,0.1998,-0.3456
+5136.9s 201 micasense_rededge_mx,uav_multispectral,5,radiometric,0.4054,0.3255,0.0815,-0.2592,-0.0463,-0.1349
+5136.9s 202 micasense_rededge_mx,uav_multispectral,5,drift+radio,0.4027,0.3279,-0.0596,-0.4607,-0.359,-0.6758
+5136.9s 203 parrot_sequoia,uav_multispectral,4,nominal,0.273,0.1104,-0.3586,-0.8812,-0.6159,-0.4702
+5136.9s 204 parrot_sequoia,uav_multispectral,4,radiometric,0.2973,0.1685,-0.3684,-1.342,-1.0099,-0.2847
+5136.9s 205 parrot_sequoia,uav_multispectral,4,drift+radio,0.2892,0.1725,-0.3058,-1.2162,-0.9484,-0.1712
+5136.9s 206 sentinel2a_vnir,satellite,10,nominal,0.5568,0.5407,0.4792,-0.0878,0.3513,0.3214
+5136.9s 207 sentinel2a_vnir,satellite,10,radiometric,0.5486,0.5202,0.2867,-0.2233,0.2536,0.096
+5136.9s 208 sentinel2a_vnir,satellite,10,drift+radio,0.5,0.4072,0.1904,-0.1781,0.103,-0.2903
+5136.9s 209 random_00,virtual,11,nominal,0.4324,0.3309,0.2521,-0.2969,0.2839,0.3383
+5136.9s 210 random_01,virtual,10,nominal,0.4324,0.3001,-0.2982,-0.6488,0.0075,0.018
+5136.9s 211 random_02,virtual,4,nominal,0.3405,0.213,-0.0848,-0.3642,0.4066,-0.3005
+5136.9s 212 random_03,virtual,11,nominal,0.4378,0.3302,0.1432,-0.4289,0.1782,0.3578
+5136.9s 213 random_04,virtual,11,nominal,0.5324,0.416,0.416,-0.146,0.3111,0.4773
+5136.9s 214 random_05,virtual,11,nominal,0.5838,0.4894,0.3789,-0.0772,0.4089,0.5505
+5136.9s 215 random_06,virtual,4,nominal,0.4324,0.26,-0.0453,-0.7504,-0.4512,0.0866
+5136.9s 216 random_07,virtual,5,nominal,0.373,0.311,-0.3227,-0.4543,-0.0054,-0.1676
+5136.9s 217 random_08,virtual,3,nominal,0.2703,0.11,-0.13,-0.2196,0.1971,-0.6627
+5136.9s 218 random_09,virtual,12,nominal,0.3784,0.2591,0.1073,-0.2246,0.1844,-0.2013
+5136.9s 219 random_10,virtual,5,nominal,0.2973,0.3112,-0.1627,-0.0943,-0.7559,-0.0529
+5136.9s 220 random_11,virtual,10,nominal,0.4189,0.2739,-0.0079,-0.5003,0.223,-0.2924
+5136.9s 221 random_12,virtual,10,nominal,0.3892,0.2651,-0.2783,-0.1067,0.0341,-1.2391
+5136.9s 222 random_13,virtual,8,nominal,0.3027,0.1573,-0.1948,-0.6243,-0.4447,-0.0284
+5136.9s 223 random_14,virtual,6,nominal,0.4297,0.2566,0.0367,-0.621,-0.2468,0.0864
+5136.9s 224 random_15,virtual,8,nominal,0.3297,0.1901,-0.2806,-0.2656,-0.0034,-0.9694
+5136.9s 225 random_16,virtual,12,nominal,0.3514,0.2921,-0.1972,-0.5824,-0.0792,-0.1023
+5136.9s 226 random_17,virtual,10,nominal,0.4703,0.296,-0.2917,-0.3455,0.1358,-0.8857
+5136.9s 227 random_18,virtual,5,nominal,0.3216,0.1819,-0.1605,-1.1905,-0.1115,-0.2046
+5136.9s 228 random_19,virtual,9,nominal,0.3541,0.2255,-0.0889,-0.6524,-0.2716,0.2301
+5136.9s 229 dji_p4_multispectral,uav_multispectral,5,drift,0.3937,0.2627,-0.0268,-0.4422,-0.2035,-0.7152
+5136.9s 230 generic_rgb,rgb,3,drift,0.4045,0.2362,-0.0678,-0.6207,-0.28,0.0783
+5136.9s 231 generic_rgb_nir,rgb_nir,4,drift,0.3928,0.3531,0.0671,-0.695,0.0222,-0.1011
+5136.9s 232 micasense_no_red_edge,control,4,drift,0.4387,0.3247,-0.073,-0.1328,0.2052,-0.5782
+5136.9s 233 micasense_rededge_mx,uav_multispectral,5,drift,0.482,0.3639,0.0481,-0.1661,0.1432,-0.3257
+5136.9s 234 parrot_sequoia,uav_multispectral,4,drift,0.2847,0.1269,-0.2966,-0.8318,-0.6373,-0.2677
+5136.9s 235 sentinel2a_vnir,satellite,10,drift,0.5676,0.5663,0.4248,-0.0425,0.3388,0.1382
+5136.9s 236 END_CSV
+5473.4s 237 ... 90 min | GPU0 chansub_s0_f1: running | GPU1 calaug_s0_f1: running
+6073.4s 238 ... 100 min | GPU0 chansub_s0_f1: running | GPU1 calaug_s0_f1: running
+6673.4s 239 ... 110 min | GPU0 chansub_s0_f1: running | GPU1 calaug_s0_f1: running
+7273.5s 240 ... 120 min | GPU0 chansub_s0_f1: running | GPU1 calaug_s0_f1: running
+7873.4s 241 ... 130 min | GPU0 chansub_s0_f1: running | GPU1 calaug_s0_f1: running
+8424.4s 242 [GPU0] chansub_s0_f1 ok in 67 min
+8424.4s 243 RESULT chansub_s0_f1 | mean over 7 cameras:
+8424.4s 244 cultivar_acc  Fertilizer_R2  GrainWeight_R2  PhiPS2_R2
+8424.4s 245 condition
+8424.4s 246 drift              0.6503         0.4718          0.3214     0.3088
+8424.4s 247 drift+radio        0.6099         0.3923          0.2792     0.2505
+8424.4s 248 nominal            0.6518         0.4699          0.3195     0.3041
+8424.4s 249 radiometric        0.6008         0.4152          0.2921     0.2555
+8424.4s 250 RESULT_CSV chansub_s0_f1
+8424.4s 251 camera,type,n_bands,condition,cultivar_acc,cultivar_F1,GrainWeight_R2,Gsw_R2,PhiPS2_R2,Fertilizer_R2
+8424.4s 252 hyperspectral_204,hyperspectral,204,nominal,0.6786,0.5814,0.499,0.1208,0.5166,0.7246
+8424.4s 253 hyperspectral_204,hyperspectral,204,radiometric,0.6339,0.5347,0.4933,0.1052,0.4901,0.7072
+8424.4s 254 dji_p4_multispectral,uav_multispectral,5,nominal,0.7946,0.7198,0.3953,0.1676,0.457,0.6127
+8424.4s 255 dji_p4_multispectral,uav_multispectral,5,radiometric,0.6804,0.6028,0.3558,0.1325,0.3875,0.5372
+8424.4s 256 dji_p4_multispectral,uav_multispectral,5,drift+radio,0.6679,0.5951,0.3242,0.094,0.3625,0.494
+8424.4s 257 generic_rgb,rgb,3,nominal,0.3179,0.2177,0.0127,-0.2439,-0.0696,-0.1611
+8424.4s 258 generic_rgb,rgb,3,radiometric,0.3179,0.2215,0.0246,-0.2379,-0.0744,-0.1413
+8424.4s 259 generic_rgb,rgb,3,drift+radio,0.3214,0.2224,0.0368,-0.2366,-0.0727,-0.1408
+8424.4s 260 generic_rgb_nir,rgb_nir,4,nominal,0.7643,0.6891,0.4123,0.1232,0.3928,0.5995
+8424.4s 261 generic_rgb_nir,rgb_nir,4,radiometric,0.6875,0.6142,0.3309,0.0825,0.3557,0.4888
+8424.4s 262 generic_rgb_nir,rgb_nir,4,drift+radio,0.6929,0.6171,0.3512,0.0812,0.3128,0.4947
+8424.4s 263 micasense_no_red_edge,control,4,nominal,0.6732,0.5958,0.3506,0.1211,0.3749,0.5623
+8424.4s 264 micasense_no_red_edge,control,4,radiometric,0.6339,0.5803,0.3408,0.0757,0.3062,0.5111
+8424.4s 265 micasense_no_red_edge,control,4,drift+radio,0.6536,0.581,0.3369,0.0979,0.336,0.5039
+8424.4s 266 micasense_rededge_mx,uav_multispectral,5,nominal,0.6857,0.5985,0.4067,0.1223,0.3796,0.625
+8424.4s 267 micasense_rededge_mx,uav_multispectral,5,radiometric,0.6357,0.564,0.3965,0.0642,0.3425,0.5837
+8424.4s 268 micasense_rededge_mx,uav_multispectral,5,drift+radio,0.6536,0.5811,0.342,0.0973,0.3373,0.5214
+8424.4s 269 parrot_sequoia,uav_multispectral,4,nominal,0.5821,0.4716,0.2288,0.0576,0.1146,0.3975
+8424.4s 270 parrot_sequoia,uav_multispectral,4,radiometric,0.5661,0.4668,0.2113,0.0206,0.0795,0.3425
+8424.4s 271 parrot_sequoia,uav_multispectral,4,drift+radio,0.6071,0.5149,0.2302,0.0378,0.0724,0.3616
+8424.4s 272 sentinel2a_vnir,satellite,10,nominal,0.7446,0.6338,0.4303,0.1178,0.4792,0.6534
+8424.4s 273 sentinel2a_vnir,satellite,10,radiometric,0.6839,0.5707,0.3845,0.0655,0.3916,0.5843
+8424.4s 274 sentinel2a_vnir,satellite,10,drift+radio,0.6732,0.5634,0.3333,0.0898,0.4051,0.5113
+8424.4s 275 random_00,virtual,11,nominal,0.7571,0.6312,0.4772,0.1366,0.4234,0.6566
+8424.4s 276 random_01,virtual,10,nominal,0.7321,0.642,0.3675,0.1079,0.3789,0.4788
+8424.4s 277 random_02,virtual,4,nominal,0.6464,0.5515,0.3433,0.0918,0.4226,0.4398
+8424.4s 278 random_03,virtual,11,nominal,0.7554,0.6387,0.3913,0.1116,0.4111,0.508
+8424.4s 279 random_04,virtual,11,nominal,0.7125,0.6399,0.4575,0.1177,0.4279,0.6708
+8424.4s 280 random_05,virtual,11,nominal,0.7089,0.6184,0.412,0.1251,0.4948,0.6003
+8424.4s 281 random_06,virtual,4,nominal,0.3214,0.2208,0.0152,-0.235,-0.0419,-0.2989
+8424.4s 282 random_07,virtual,5,nominal,0.6286,0.5481,0.2363,0.1074,0.2426,0.3957
+8424.4s 283 random_08,virtual,3,nominal,0.7321,0.617,0.4049,0.1265,0.2901,0.6334
+8424.4s 284 random_09,virtual,12,nominal,0.6679,0.5739,0.4415,0.1521,0.3504,0.6684
+8424.4s 285 random_10,virtual,5,nominal,0.4929,0.399,-0.0866,0.0541,-0.3524,-0.2136
+8424.4s 286 random_11,virtual,10,nominal,0.7321,0.6575,0.3206,0.1148,0.399,0.4289
+8424.4s 287 random_12,virtual,10,nominal,0.8018,0.7089,0.3468,0.1798,0.4767,0.5589
+8424.4s 288 random_13,virtual,8,nominal,0.6179,0.519,0.335,0.0834,0.1519,0.4809
+8424.4s 289 random_14,virtual,6,nominal,0.3143,0.2084,0.0627,-0.2354,-0.0753,-0.1018
+8424.4s 290 random_15,virtual,8,nominal,0.7554,0.681,0.3463,0.1375,0.3733,0.5606
+8424.4s 291 random_16,virtual,12,nominal,0.6375,0.5514,0.3822,0.1097,0.3201,0.5943
+8424.4s 292 random_17,virtual,10,nominal,0.7,0.5982,0.409,0.0754,0.3191,0.5928
+8424.4s 293 random_18,virtual,5,nominal,0.4982,0.3857,0.335,-0.0298,0.0867,0.5705
+8424.4s 294 random_19,virtual,9,nominal,0.7071,0.6025,0.3639,0.1058,0.304,0.4914
+8424.4s 295 dji_p4_multispectral,uav_multispectral,5,drift,0.781,0.7016,0.3828,0.1642,0.4547,0.5941
+8424.4s 296 generic_rgb,rgb,3,drift,0.319,0.219,0.0282,-0.2387,-0.0698,-0.1276
+8424.4s 297 generic_rgb_nir,rgb_nir,4,drift,0.7607,0.678,0.4142,0.1257,0.3952,0.6041
+8424.4s 298 micasense_no_red_edge,control,4,drift,0.675,0.6023,0.3559,0.1254,0.3879,0.5675
+8424.4s 299 micasense_rededge_mx,uav_multispectral,5,drift,0.6875,0.6106,0.396,0.1239,0.39,0.6076
+8424.4s 300 parrot_sequoia,uav_multispectral,4,drift,0.5899,0.4795,0.2652,0.0638,0.1298,0.4307
+8424.4s 301 sentinel2a_vnir,satellite,10,drift,0.7393,0.6392,0.4072,0.1164,0.4735,0.6265
+8424.4s 302 END_CSV
+8473.4s 303 ... 140 min | GPU0 chansub_s0_f2: running | GPU1 calaug_s0_f1: running
+9073.4s 304 ... 150 min | GPU0 chansub_s0_f2: running | GPU1 calaug_s0_f1: running
+9673.5s 305 ... 160 min | GPU0 chansub_s0_f2: running | GPU1 calaug_s0_f1: running
+10082.4s 306 [GPU1] calaug_s0_f1 ok in 82 min
+10082.4s 307 RESULT calaug_s0_f1 | mean over 7 cameras:
+10082.4s 308 cultivar_acc  Fertilizer_R2  GrainWeight_R2  PhiPS2_R2
+10082.4s 309 condition
+10082.4s 310 drift              0.2241         0.1595          0.1428    -0.1462
+10082.4s 311 drift+radio        0.2140        -0.0169          0.0326    -0.3479
+10082.4s 312 nominal            0.2117         0.1785          0.1616    -0.0937
+10082.4s 313 radiometric        0.2191         0.1033          0.1005    -0.1622
+10082.4s 314 RESULT_CSV calaug_s0_f1
+10082.4s 315 camera,type,n_bands,condition,cultivar_acc,cultivar_F1,GrainWeight_R2,Gsw_R2,PhiPS2_R2,Fertilizer_R2
+10082.4s 316 hyperspectral_204,hyperspectral,204,nominal,0.8679,0.7881,0.6503,0.24,0.5378,0.8488
+10082.4s 317 hyperspectral_204,hyperspectral,204,radiometric,0.8429,0.7594,0.6275,0.1792,0.4946,0.8245
+10082.4s 318 dji_p4_multispectral,uav_multispectral,5,nominal,0.2536,0.2581,0.0044,0.0365,-0.428,-0.1588
+10082.4s 319 dji_p4_multispectral,uav_multispectral,5,radiometric,0.2446,0.243,0.0433,-0.1267,-0.5128,-0.0863
+10082.4s 320 dji_p4_multispectral,uav_multispectral,5,drift+radio,0.2,0.2025,-0.1025,-0.2601,-1.6556,-0.3279
+10082.4s 321 generic_rgb,rgb,3,nominal,0.0357,0.0172,0.0222,-0.0694,-0.1175,-0.0155
+10082.4s 322 generic_rgb,rgb,3,radiometric,0.0357,0.0172,0.0229,-0.0749,-0.1375,-0.0132
+10082.4s 323 generic_rgb,rgb,3,drift+radio,0.0357,0.0172,0.0182,-0.0868,-0.1415,-0.0212
+10082.4s 324 generic_rgb_nir,rgb_nir,4,nominal,0.1125,0.1191,-0.0549,-0.0518,-0.1402,-0.1172
+10082.4s 325 generic_rgb_nir,rgb_nir,4,radiometric,0.2071,0.2027,-0.107,-0.1424,-0.3076,-0.1703
+10082.4s 326 generic_rgb_nir,rgb_nir,4,drift+radio,0.1786,0.1796,-0.105,-0.1542,-0.2906,-0.1939
+10082.4s 327 micasense_no_red_edge,control,4,nominal,0.2446,0.2723,0.2557,-0.1212,-0.2149,0.2854
+10082.4s 328 micasense_no_red_edge,control,4,radiometric,0.2571,0.2859,0.1892,-0.1727,-0.162,0.1926
+10082.4s 329 micasense_no_red_edge,control,4,drift+radio,0.2786,0.3081,0.2001,-0.1515,-0.1706,0.1565
+10082.4s 330 micasense_rededge_mx,uav_multispectral,5,nominal,0.2268,0.2467,0.381,-0.0688,-0.0535,0.4846
+10082.4s 331 micasense_rededge_mx,uav_multispectral,5,radiometric,0.2304,0.253,0.3063,-0.0673,-0.0892,0.3585
+10082.4s 332 micasense_rededge_mx,uav_multispectral,5,drift+radio,0.2411,0.2597,0.046,-0.026,-0.2438,-0.0591
+10082.4s 333 parrot_sequoia,uav_multispectral,4,nominal,0.0375,0.02,-0.0393,-0.0903,-0.1467,0.0345
+10082.4s 334 parrot_sequoia,uav_multispectral,4,radiometric,0.0536,0.0438,-0.0694,-0.1312,-0.1702,0.0052
+10082.4s 335 parrot_sequoia,uav_multispectral,4,drift+radio,0.0446,0.0308,-0.0728,-0.1245,-0.1995,0.056
+10082.4s 336 sentinel2a_vnir,satellite,10,nominal,0.5714,0.5087,0.5618,0.1202,0.4449,0.7367
+10082.4s 337 sentinel2a_vnir,satellite,10,radiometric,0.5054,0.4568,0.3185,-0.0205,0.2437,0.4364
+10082.4s 338 sentinel2a_vnir,satellite,10,drift+radio,0.5196,0.4696,0.2439,0.0405,0.2664,0.2716
+10082.4s 339 random_00,virtual,11,nominal,0.3179,0.2943,0.3733,-0.1231,0.1792,0.5517
+10082.4s 340 random_01,virtual,10,nominal,0.3036,0.2742,0.1041,-0.2261,-0.0432,0.1565
+10082.4s 341 random_02,virtual,4,nominal,0.0768,0.076,0.1403,-0.1529,-0.0136,0.3979
+10082.4s 342 random_03,virtual,11,nominal,0.2911,0.2667,0.254,-0.1429,0.1642,0.3977
+10082.4s 343 random_04,virtual,11,nominal,0.3571,0.3364,0.5397,-0.0741,0.2868,0.6873
+10082.4s 344 random_05,virtual,11,nominal,0.6321,0.5284,0.5914,-0.087,0.2748,0.66
+10082.4s 345 random_06,virtual,4,nominal,0.0357,0.0172,0.0512,-0.0654,-0.1734,0.004
+10082.4s 346 random_07,virtual,5,nominal,0.1375,0.1532,-0.1404,-0.0935,-0.244,-0.1482
+10082.4s 347 random_08,virtual,3,nominal,0.0411,0.0255,-0.0075,-0.1194,-0.1798,0.119
+10082.4s 348 random_09,virtual,12,nominal,0.1982,0.1963,0.2602,-0.049,0.1021,0.425
+10082.4s 349 random_10,virtual,5,nominal,0.2214,0.1943,-0.0728,-0.0643,-1.9186,-0.0906
+10082.4s 350 random_11,virtual,10,nominal,0.2464,0.2546,0.198,0.0243,-0.0938,0.3081
+10082.4s 351 random_12,virtual,10,nominal,0.3429,0.2725,-0.0946,0.0961,0.0263,-0.295
+10082.4s 352 random_13,virtual,8,nominal,0.0518,0.0415,-0.0633,-0.1381,-0.1929,0.1446
+10082.4s 353 random_14,virtual,6,nominal,0.0357,0.0172,0.0582,-0.0658,-0.1733,0.0046
+10082.4s 354 random_15,virtual,8,nominal,0.1786,0.2054,0.018,-0.046,-0.1456,-0.0771
+10082.4s 355 random_16,virtual,12,nominal,0.1196,0.1275,-0.1296,-0.0952,-0.219,-0.1225
+10082.4s 356 random_17,virtual,10,nominal,0.05,0.0411,0.1313,-0.1869,-0.406,-0.025
+10082.4s 357 random_18,virtual,5,nominal,0.0393,0.0228,0.0424,-0.0541,-0.716,-0.105
+10082.4s 358 random_19,virtual,9,nominal,0.1589,0.1641,-0.007,-0.1373,0.0176,0.2132
+10082.4s 359 dji_p4_multispectral,uav_multispectral,5,drift,0.2571,0.2526,0.0568,-0.0249,-0.7895,-0.0936
+10082.4s 360 generic_rgb,rgb,3,drift,0.0357,0.0172,0.0236,-0.0689,-0.1226,-0.0153
+10082.4s 361 generic_rgb_nir,rgb_nir,4,drift,0.1262,0.1329,-0.0554,-0.0426,-0.1479,-0.117
+10082.4s 362 micasense_no_red_edge,control,4,drift,0.2583,0.2855,0.261,-0.1063,-0.2057,0.2913
+10082.4s 363 micasense_rededge_mx,uav_multispectral,5,drift,0.2339,0.2475,0.2961,-0.1304,-0.0575,0.3387
+10082.4s 364 parrot_sequoia,uav_multispectral,4,drift,0.0375,0.02,-0.0352,-0.0885,-0.144,0.1052
+10082.4s 365 sentinel2a_vnir,satellite,10,drift,0.6196,0.5421,0.4524,0.1314,0.4436,0.6075
+10082.4s 366 END_CSV
+10273.4s 367 ... 170 min | GPU0 chansub_s0_f2: running | GPU1 calaug_s0_f2: running
+10873.4s 368 ... 180 min | GPU0 chansub_s0_f2: running | GPU1 calaug_s0_f2: running
+11473.5s 369 ... 190 min | GPU0 chansub_s0_f2: running | GPU1 calaug_s0_f2: running
+12073.5s 370 ... 200 min | GPU0 chansub_s0_f2: running | GPU1 calaug_s0_f2: running
+12673.5s 371 ... 210 min | GPU0 chansub_s0_f2: running | GPU1 calaug_s0_f2: running
+13273.5s 372 ... 220 min | GPU0 chansub_s0_f2: running | GPU1 calaug_s0_f2: running
+13767.5s 373 [GPU1] calaug_s0_f2 ok in 61 min
+13767.5s 374 RESULT calaug_s0_f2 | mean over 7 cameras:
+13767.5s 375 cultivar_acc  Fertilizer_R2  GrainWeight_R2  PhiPS2_R2
+13767.5s 376 condition
+13767.5s 377 drift              0.4228         0.2004          0.1028    -0.0818
+13767.5s 378 drift+radio        0.4420         0.0389         -0.0579    -0.1579
+13767.5s 379 nominal            0.4249         0.2509          0.1538    -0.0717
+13767.5s 380 radiometric        0.4379         0.0763         -0.0346    -0.1589
+13767.5s 381 RESULT_CSV calaug_s0_f2
+13767.5s 382 camera,type,n_bands,condition,cultivar_acc,cultivar_F1,GrainWeight_R2,Gsw_R2,PhiPS2_R2,Fertilizer_R2
+13767.5s 383 hyperspectral_204,hyperspectral,204,nominal,0.6773,0.6767,0.7702,0.1963,0.3466,0.8267
+13767.5s 384 hyperspectral_204,hyperspectral,204,radiometric,0.6545,0.658,0.7398,0.1475,0.3017,0.7889
+13767.5s 385 dji_p4_multispectral,uav_multispectral,5,nominal,0.4591,0.3904,0.3143,-0.0913,-0.137,0.2966
+13767.5s 386 dji_p4_multispectral,uav_multispectral,5,radiometric,0.4652,0.4337,0.0773,-0.0039,-0.0998,0.1098
+13767.5s 387 dji_p4_multispectral,uav_multispectral,5,drift+radio,0.4773,0.441,-0.0895,0.022,-0.1825,-0.0445
+13767.5s 388 generic_rgb,rgb,3,nominal,0.3879,0.3037,-0.1359,-0.0113,-0.1539,-0.1468
+13767.5s 389 generic_rgb,rgb,3,radiometric,0.3833,0.304,-0.1255,-0.0028,-0.1668,-0.1411
+13767.5s 390 generic_rgb,rgb,3,drift+radio,0.4061,0.3324,-0.1266,-0.0115,-0.1552,-0.1407
+13767.5s 391 generic_rgb_nir,rgb_nir,4,nominal,0.4379,0.3692,-0.0779,-0.0837,-0.0607,0.0732
+13767.5s 392 generic_rgb_nir,rgb_nir,4,radiometric,0.4561,0.3935,-0.0868,-0.0652,-0.1492,0.02
+13767.5s 393 generic_rgb_nir,rgb_nir,4,drift+radio,0.4591,0.3948,-0.1059,-0.0572,-0.1387,0.0295
+13767.5s 394 micasense_no_red_edge,control,4,nominal,0.3955,0.351,0.2386,-0.1965,0.0357,0.271
+13767.5s 395 micasense_no_red_edge,control,4,radiometric,0.4621,0.4514,-0.031,-0.0803,-0.1356,0.0796
+13767.5s 396 micasense_no_red_edge,control,4,drift+radio,0.4015,0.3837,0.0778,-0.0548,-0.0826,0.1401
+13767.5s 397 micasense_rededge_mx,uav_multispectral,5,nominal,0.3985,0.3526,0.6226,-0.0825,0.0114,0.6625
+13767.5s 398 micasense_rededge_mx,uav_multispectral,5,radiometric,0.4167,0.4032,0.2977,-0.0431,-0.0459,0.3604
+13767.5s 399 micasense_rededge_mx,uav_multispectral,5,drift+radio,0.4652,0.4499,0.2521,-0.0045,-0.1058,0.2722
+13767.5s 400 parrot_sequoia,uav_multispectral,4,nominal,0.3758,0.2859,-0.6445,-0.2147,-0.4418,-0.1502
+13767.5s 401 parrot_sequoia,uav_multispectral,4,radiometric,0.3894,0.3251,-0.7998,-0.2282,-0.6133,-0.328
+13767.5s 402 parrot_sequoia,uav_multispectral,4,drift+radio,0.3833,0.309,-0.8038,-0.2101,-0.5345,-0.3138
+13767.5s 403 sentinel2a_vnir,satellite,10,nominal,0.5197,0.5106,0.7594,0.1236,0.2445,0.7498
+13767.5s 404 sentinel2a_vnir,satellite,10,radiometric,0.4924,0.4896,0.4259,0.0545,0.098,0.4335
+13767.5s 405 sentinel2a_vnir,satellite,10,drift+radio,0.5015,0.4999,0.3904,0.0058,0.094,0.3294
+13767.5s 406 random_00,virtual,11,nominal,0.403,0.3625,0.2629,-0.1091,0.0514,0.3963
+13767.5s 407 random_01,virtual,10,nominal,0.3955,0.345,-0.0548,-0.1909,-0.0374,0.1567
+13767.5s 408 random_02,virtual,4,nominal,0.4985,0.4373,0.1712,-0.0269,0.0361,0.2704
+13767.5s 409 random_03,virtual,11,nominal,0.397,0.3588,-0.0084,-0.1078,-0.0023,0.1811
+13767.5s 410 random_04,virtual,11,nominal,0.4333,0.4191,0.3859,0.0402,0.1507,0.4739
+13767.5s 411 random_05,virtual,11,nominal,0.4894,0.4651,0.5043,-0.0968,0.2243,0.5285
+13767.5s 412 random_06,virtual,4,nominal,0.3803,0.2962,-0.1471,-0.0065,-0.1884,-0.1529
+13767.5s 413 random_07,virtual,5,nominal,0.45,0.3854,-0.0297,-0.043,-0.0513,0.1383
+13767.5s 414 random_08,virtual,3,nominal,0.4409,0.3845,-0.0258,-0.0025,0.0449,0.1347
+13767.5s 415 random_09,virtual,12,nominal,0.4061,0.3758,0.3436,-0.1053,-0.0514,0.5039
+13767.5s 416 random_10,virtual,5,nominal,0.4727,0.4189,-0.1416,-0.0086,-0.1445,0.0121
+13767.5s 417 random_11,virtual,10,nominal,0.4106,0.3542,0.3291,-0.19,-0.0114,0.3731
+13767.5s 418 random_12,virtual,10,nominal,0.5121,0.447,0.1411,0.0021,0.0931,0.0982
+13767.5s 419 random_13,virtual,8,nominal,0.3136,0.2224,-1.0509,-0.2441,-0.5696,-0.6633
+13767.5s 420 random_14,virtual,6,nominal,0.3818,0.2941,-0.1569,-0.0069,-0.1873,-0.1666
+13767.5s 421 random_15,virtual,8,nominal,0.4439,0.3797,0.1748,-0.0862,-0.21,0.1715
+13767.5s 422 random_16,virtual,12,nominal,0.4742,0.4114,0.0055,-0.049,-0.0824,0.1563
+13767.5s 423 random_17,virtual,10,nominal,0.4379,0.3829,0.2311,-0.0462,-0.1577,0.2404
+13767.5s 424 random_18,virtual,5,nominal,0.4712,0.4266,-0.01,0.0122,-0.2029,-0.0751
+13767.5s 425 random_19,virtual,9,nominal,0.3545,0.2889,-0.4081,-0.1522,-0.3883,-0.0569
+13767.5s 426 dji_p4_multispectral,uav_multispectral,5,drift,0.4364,0.3665,0.262,-0.1062,-0.162,0.2661
+13767.5s 427 generic_rgb,rgb,3,drift,0.3843,0.2985,-0.1389,-0.0106,-0.1546,-0.1498
+13767.5s 428 generic_rgb_nir,rgb_nir,4,drift,0.4379,0.3684,-0.0619,-0.0852,-0.0706,0.082
+13767.5s 429 micasense_no_red_edge,control,4,drift,0.402,0.3557,0.2625,-0.2041,0.0367,0.2868
+13767.5s 430 micasense_rededge_mx,uav_multispectral,5,drift,0.399,0.3558,0.4303,-0.072,0.0029,0.4673
+13767.5s 431 parrot_sequoia,uav_multispectral,4,drift,0.3646,0.2713,-0.734,-0.2296,-0.4843,-0.2093
+13767.5s 432 sentinel2a_vnir,satellite,10,drift,0.5354,0.5263,0.6996,0.1273,0.2592,0.6598
+13767.5s 433 END_CSV
+13873.4s 434 ... 230 min | GPU0 chansub_s0_f2: running | GPU1 all its jobs finished
+14473.4s 435 ... 240 min | GPU0 chansub_s0_f2: running | GPU1 all its jobs finished
+14918.5s 436 [GPU0] chansub_s0_f2 ok in 108 min
+14918.5s 437 RESULT chansub_s0_f2 | mean over 7 cameras:
+14918.5s 438 cultivar_acc  Fertilizer_R2  GrainWeight_R2  PhiPS2_R2
+14918.5s 439 condition
+14918.5s 440 drift              0.5395         0.5127          0.4471     0.3196
+14918.5s 441 drift+radio        0.5348         0.4891          0.4302     0.2957
+14918.5s 442 nominal            0.5394         0.5175          0.4550     0.3242
+14918.5s 443 radiometric        0.5426         0.4915          0.4259     0.2963
+14918.5s 444 RESULT_CSV chansub_s0_f2
+14918.5s 445 camera,type,n_bands,condition,cultivar_acc,cultivar_F1,GrainWeight_R2,Gsw_R2,PhiPS2_R2,Fertilizer_R2
+14918.5s 446 hyperspectral_204,hyperspectral,204,nominal,0.5818,0.535,0.5962,0.1743,0.4317,0.6522
+14918.5s 447 hyperspectral_204,hyperspectral,204,radiometric,0.5803,0.5343,0.5883,0.1646,0.4346,0.6347
+14918.5s 448 dji_p4_multispectral,uav_multispectral,5,nominal,0.5409,0.4886,0.6284,0.2481,0.4211,0.6756
+14918.5s 449 dji_p4_multispectral,uav_multispectral,5,radiometric,0.5439,0.4907,0.5752,0.2188,0.4004,0.6311
+14918.5s 450 dji_p4_multispectral,uav_multispectral,5,drift+radio,0.5167,0.4713,0.5706,0.2182,0.3996,0.6155
+14918.5s 451 generic_rgb,rgb,3,nominal,0.5197,0.5217,-0.1248,-0.3797,-0.1425,-0.0278
+14918.5s 452 generic_rgb,rgb,3,radiometric,0.5333,0.5305,-0.1193,-0.3906,-0.1322,-0.0262
+14918.5s 453 generic_rgb,rgb,3,drift+radio,0.5318,0.526,-0.0573,-0.3541,-0.1268,0.0314
+14918.5s 454 generic_rgb_nir,rgb_nir,4,nominal,0.5076,0.4403,0.5371,0.2285,0.367,0.5986
+14918.5s 455 generic_rgb_nir,rgb_nir,4,radiometric,0.5121,0.447,0.5275,0.199,0.362,0.5827
+14918.5s 456 generic_rgb_nir,rgb_nir,4,drift+radio,0.5182,0.4539,0.5224,0.1716,0.3656,0.5725
+14918.5s 457 micasense_no_red_edge,control,4,nominal,0.5667,0.508,0.4764,0.2204,0.4391,0.5753
+14918.5s 458 micasense_no_red_edge,control,4,radiometric,0.5591,0.5011,0.439,0.1961,0.4159,0.542
+14918.5s 459 micasense_no_red_edge,control,4,drift+radio,0.5561,0.5078,0.4472,0.1758,0.3979,0.5333
+14918.5s 460 micasense_rededge_mx,uav_multispectral,5,nominal,0.5697,0.5141,0.5715,0.2187,0.4021,0.6585
+14918.5s 461 micasense_rededge_mx,uav_multispectral,5,radiometric,0.55,0.4986,0.5161,0.1771,0.3658,0.6037
+14918.5s 462 micasense_rededge_mx,uav_multispectral,5,drift+radio,0.553,0.5016,0.5712,0.1673,0.3731,0.6259
+14918.5s 463 parrot_sequoia,uav_multispectral,4,nominal,0.5318,0.4796,0.5023,0.2095,0.3389,0.5088
+14918.5s 464 parrot_sequoia,uav_multispectral,4,radiometric,0.5652,0.5101,0.4987,0.1427,0.2467,0.5198
+14918.5s 465 parrot_sequoia,uav_multispectral,4,drift+radio,0.5455,0.488,0.472,0.1698,0.2544,0.5105
+14918.5s 466 sentinel2a_vnir,satellite,10,nominal,0.5394,0.493,0.5939,0.2145,0.4438,0.6333
+14918.5s 467 sentinel2a_vnir,satellite,10,radiometric,0.5348,0.4871,0.5438,0.19,0.4152,0.5874
+14918.5s 468 sentinel2a_vnir,satellite,10,drift+radio,0.5227,0.4764,0.4851,0.1481,0.406,0.5345
+14918.5s 469 random_00,virtual,11,nominal,0.5606,0.4988,0.533,0.218,0.3771,0.6218
+14918.5s 470 random_01,virtual,10,nominal,0.5439,0.48,0.3873,0.2324,0.3432,0.5169
+14918.5s 471 random_02,virtual,4,nominal,0.5197,0.4756,-0.1551,-0.1157,0.0598,0.2058
+14918.5s 472 random_03,virtual,11,nominal,0.5652,0.503,0.2689,0.194,0.3562,0.4475
+14918.5s 473 random_04,virtual,11,nominal,0.5818,0.5285,0.5696,0.2239,0.4249,0.6527
+14918.5s 474 random_05,virtual,11,nominal,0.6,0.5521,0.5488,0.2498,0.507,0.6525
+14918.5s 475 random_06,virtual,4,nominal,0.5333,0.5298,-0.163,-0.2226,0.1078,-0.0228
+14918.5s 476 random_07,virtual,5,nominal,0.4924,0.4517,0.3937,0.21,0.3506,0.392
+14918.5s 477 random_08,virtual,3,nominal,0.503,0.4593,0.4874,0.1751,0.322,0.5311
+14918.5s 478 random_09,virtual,12,nominal,0.5667,0.5101,0.616,0.2142,0.4483,0.6406
+14918.5s 479 random_10,virtual,5,nominal,0.4515,0.4196,-0.3747,0.1098,-0.2631,-0.218
+14918.5s 480 random_11,virtual,10,nominal,0.5742,0.5054,-0.0775,0.1689,0.3473,0.2415
+14918.5s 481 random_12,virtual,10,nominal,0.5515,0.5187,0.6119,0.2626,0.4557,0.656
+14918.5s 482 random_13,virtual,8,nominal,0.5424,0.4902,0.449,0.244,0.3696,0.4861
+14918.5s 483 random_14,virtual,6,nominal,0.5652,0.575,-0.2071,-0.3038,-0.0127,-0.0406
+14918.5s 484 random_15,virtual,8,nominal,0.5273,0.4733,0.6448,0.2341,0.4166,0.6638
+14918.5s 485 random_16,virtual,12,nominal,0.497,0.4515,0.596,0.2153,0.3349,0.5696
+14918.5s 486 random_17,virtual,10,nominal,0.5439,0.4834,0.3486,0.2215,0.3674,0.4961
+14918.5s 487 random_18,virtual,5,nominal,0.5,0.4367,0.4218,0.114,0.188,0.4938
+14918.5s 488 random_19,virtual,9,nominal,0.547,0.4864,0.3134,0.1873,0.2941,0.4323
+14918.5s 489 dji_p4_multispectral,uav_multispectral,5,drift,0.5414,0.4899,0.6159,0.2482,0.417,0.6664
+14918.5s 490 generic_rgb,rgb,3,drift,0.5232,0.5253,-0.1086,-0.373,-0.1533,-0.0104
+14918.5s 491 generic_rgb_nir,rgb_nir,4,drift,0.5015,0.4342,0.5595,0.2286,0.3599,0.6094
+14918.5s 492 micasense_no_red_edge,control,4,drift,0.5692,0.5083,0.4751,0.2225,0.4346,0.5766
+14918.5s 493 micasense_rededge_mx,uav_multispectral,5,drift,0.5621,0.5049,0.5441,0.2193,0.3971,0.6355
+14918.5s 494 parrot_sequoia,uav_multispectral,4,drift,0.5343,0.4801,0.4774,0.2124,0.3302,0.5015
+14918.5s 495 sentinel2a_vnir,satellite,10,drift,0.5449,0.5006,0.5664,0.221,0.4517,0.6096
+14918.5s 496 END_CSV
+15073.4s 497 all done in 250 min
+15076.5s 498 Mean (std over folds) of the mean over the 7 held-out camera profiles:
+15076.5s 499 cultivar_acc   Fertilizer_R2  GrainWeight_R2       PhiPS2_R2  n_folds
+15076.5s 500 method                       condition
+15076.5s 501 Calibration errors only      drift        0.357 (0.115)   0.036 (0.251)   0.085 (0.068)  -0.096 (0.045)        3
+15076.5s 502 drift+radio  0.354 (0.122)  -0.108 (0.207)  -0.028 (0.052)  -0.333 (0.168)        3
+15076.5s 503 nominal      0.350 (0.120)   0.055 (0.280)   0.104 (0.092)  -0.059 (0.043)        3
+15076.5s 504 radiometric  0.359 (0.121)  -0.001 (0.158)   0.018 (0.073)  -0.200 (0.069)        3
+15076.5s 505 Channel subsampling (no SRF) drift        0.614 (0.064)   0.395 (0.170)   0.305 (0.151)   0.273 (0.072)        3
+15076.5s 506 drift+radio  0.590 (0.048)   0.319 (0.216)   0.271 (0.164)   0.229 (0.079)        3
+15076.5s 507 nominal      0.616 (0.066)   0.408 (0.150)   0.315 (0.143)   0.274 (0.070)        3
+15076.5s 508 radiometric  0.587 (0.039)   0.353 (0.178)   0.282 (0.149)   0.236 (0.073)        3
+15076.5s 509 
+15076.5s 510 On the full 204-band data (nominal):
+15076.5s 511 cultivar_acc  Fertilizer_R2 GrainWeight_R2      PhiPS2_R2
+15076.5s 512 method
+15076.5s 513 Calibration errors only       0.729 (0.122)  0.810 (0.049)  0.656 (0.111)  0.446 (0.096)
+15076.5s 514 Channel subsampling (no SRF)  0.520 (0.197)  0.672 (0.046)  0.523 (0.065)  0.379 (0.170)
+15076.5s 515 
+15076.5s 516 Random unseen virtual cameras (SVCT runs only):
+15076.5s 517 cultivar_acc  Fertilizer_R2
+15076.5s 518 method                       condition
+15076.5s 519 Calibration errors only      nominal           0.338          0.049
+15076.5s 520 Channel subsampling (no SRF) nominal           0.613          0.319
+15076.5s 521 
+15076.5s 522 Per fold, nominal, mean over 7 cameras (cultivar acc | fertilizer R2):
+15076.6s 523 cultivar_acc                                        Fertilizer_R2
+15076.6s 524 method    Calibration errors only Channel subsampling (no SRF) Calibration errors only Channel subsampling (no SRF)
+15076.6s 525 seed fold
+15076.6s 526 0    0                      0.414                        0.656                  -0.266                        0.238
+15076.6s 527 1                      0.212                        0.652                   0.179                        0.470
+15076.6s 528 2                      0.425                        0.539                   0.251                        0.517
+15076.7s 529 === CV_PER_FOLD_CSV ===
+15076.7s 530 method,condition,seed,fold,cultivar_acc,Fertilizer_R2,GrainWeight_R2,PhiPS2_R2
+15076.7s 531 Calibration errors only,drift,0,0,0.4234234234234234,-0.2530579024805169,0.010846454850429676,-0.05876985622921395
+15076.7s 532 Calibration errors only,drift,0,1,0.2240646258503401,0.159540526546859,0.14276171727377937,-0.1462197001196259
+15076.7s 533 Calibration errors only,drift,0,2,0.4227994227994228,0.2004195975345235,0.1027885441136992,-0.08180568618263152
+15076.7s 534 Calibration errors only,drift+radio,0,0,0.40501930501930505,-0.3447939715412737,-0.057605535087558946,-0.4937235006620004
+15076.7s 535 Calibration errors only,drift+radio,0,1,0.21403061224489792,-0.016871128223131675,0.03256945239603956,-0.34787855401977386
+15076.7s 536 Calibration errors only,drift+radio,0,2,0.441991341991342,0.038888291711304424,-0.0579066268528768,-0.15788901764600677
+15076.7s 537 Calibration errors only,nominal,0,0,0.4138996138996139,-0.26554155657153683,-0.0021601822574514834,-0.011295222877063813
+15076.7s 538 Calibration errors only,nominal,0,1,0.21173469387755098,0.17850441206177528,0.16156040795029178,-0.09369459692856032
+15076.7s 539 Calibration errors only,nominal,0,2,0.4248917748917749,0.2508819928936073,0.15380989670809755,-0.07167655876560233
+15076.7s 540 Calibration errors only,radiometric,0,0,0.4185328185328185,-0.1828094221245587,-0.012554656536065658,-0.2801863694330756
+15076.7s 541 Calibration errors only,radiometric,0,1,0.21913265306122445,0.10327134615550652,0.10054602966870772,-0.16222610992937112
+15076.7s 542 Calibration errors only,radiometric,0,2,0.43787878787878787,0.0763230260635231,-0.03459641709770935,-0.15894051199192524
+15076.7s 543 Channel subsampling (no SRF),drift,0,0,0.6512226512226512,0.2000022649189608,0.14610062832028076,0.19037074894657832
+15076.7s 544 Channel subsampling (no SRF),drift,0,1,0.6503401360544218,0.47184129109996376,0.32135364895212276,0.30875497348893444
+15076.7s 545 Channel subsampling (no SRF),drift,0,2,0.5395382395382395,0.5126681798164012,0.44708697548659376,0.31960501932091895
+15076.7s 546 Channel subsampling (no SRF),drift+radio,0,0,0.623938223938224,0.07678228867278387,0.10287007559960114,0.14167846278255286
+15076.7s 547 Channel subsampling (no SRF),drift+radio,0,1,0.6099489795918368,0.39228043781031896,0.27924377390711147,0.25048174377252314
+15076.7s 548 Channel subsampling (no SRF),drift+radio,0,2,0.5348484848484849,0.48907846371863944,0.43017596218115983,0.29569306128403383
+15076.7s 549 Channel subsampling (no SRF),nominal,0,0,0.655984555984556,0.23785890563907333,0.16968797267197866,0.19433610170763777
+15076.7s 550 Channel subsampling (no SRF),nominal,0,1,0.6517857142857143,0.4699097082836842,0.31953405661105616,0.30406217474139474
+15076.7s 551 Channel subsampling (no SRF),nominal,0,2,0.5393939393939394,0.5174565457078031,0.4549732223898946,0.3241959930043582
+15076.7s 552 Channel subsampling (no SRF),radiometric,0,0,0.6177606177606177,0.1520959559605206,0.12864410287617403,0.15508003913287574
+15076.7s 553 Channel subsampling (no SRF),radiometric,0,1,0.6007653061224489,0.41519150683649503,0.2920662929707855,0.2555230536324901
+15076.7s 554 Channel subsampling (no SRF),radiometric,0,2,0.5426406926406926,0.4914893006174637,0.4258634701091835,0.2962727914695433
+15076.7s 555 
+15076.7s 556 === CV_ALL_CAMERAS_CSV ===
+15076.7s 557 camera,type,n_bands,condition,cultivar_acc,cultivar_F1,GrainWeight_R2,Gsw_R2,PhiPS2_R2,Fertilizer_R2,method,seed,fold
+15076.7s 558 hyperspectral_204,hyperspectral,204,nominal,0.5818181818181818,0.5349591118555062,0.5962464468632138,0.1742670759968193,0.4317405614818295,0.6521964852410276,Channel subsampling (no SRF),0,2
+15076.7s 559 hyperspectral_204,hyperspectral,204,radiometric,0.5803030303030303,0.5342757417102967,0.5883065783610195,0.1645546231868135,0.4345946959348644,0.6346565596060542,Channel subsampling (no SRF),0,2
+15076.7s 560 dji_p4_multispectral,uav_multispectral,5,nominal,0.5409090909090909,0.4885853795800666,0.6283732012161398,0.2481174832690109,0.4211015260489821,0.6755520401336315,Channel subsampling (no SRF),0,2
+15076.7s 561 dji_p4_multispectral,uav_multispectral,5,radiometric,0.543939393939394,0.4906795747883957,0.5752463397411964,0.2188031769348046,0.4004477210712268,0.6310585219348939,Channel subsampling (no SRF),0,2
+15076.7s 562 dji_p4_multispectral,uav_multispectral,5,drift+radio,0.5166666666666667,0.4712609534769423,0.570605710856238,0.2181643585186617,0.3996431451321093,0.6154849476328697,Channel subsampling (no SRF),0,2
+15076.7s 563 generic_rgb,rgb,3,nominal,0.5196969696969697,0.5217390027925566,-0.1248469955223081,-0.3797276009758767,-0.1424967029197554,-0.027844214805538,Channel subsampling (no SRF),0,2
+15076.7s 564 generic_rgb,rgb,3,radiometric,0.5333333333333333,0.5305337925115221,-0.1192727221515228,-0.3905687791167636,-0.1321575639248478,-0.0262403828964168,Channel subsampling (no SRF),0,2
+15076.7s 565 generic_rgb,rgb,3,drift+radio,0.5318181818181819,0.5259757611516208,-0.0573095433225363,-0.3541486079254423,-0.1267749614040958,0.0314043995205989,Channel subsampling (no SRF),0,2
+15076.7s 566 generic_rgb_nir,rgb_nir,4,nominal,0.5075757575757576,0.4403220538509501,0.537124252465264,0.2284801882287638,0.3669583033027971,0.5985756755085591,Channel subsampling (no SRF),0,2
+15076.7s 567 generic_rgb_nir,rgb_nir,4,radiometric,0.5121212121212121,0.4469638323458852,0.5274818019202276,0.1990463960363339,0.3619520311102133,0.5826717808803317,Channel subsampling (no SRF),0,2
+15076.7s 568 generic_rgb_nir,rgb_nir,4,drift+radio,0.5181818181818182,0.4539460856244667,0.5224485505658025,0.1716398130547034,0.3655723557451666,0.5724965420427082,Channel subsampling (no SRF),0,2
+15076.7s 569 micasense_no_red_edge,control,4,nominal,0.5666666666666667,0.508019348981078,0.4764411811068537,0.2203819461935932,0.4390755726882347,0.5753290733365068,Channel subsampling (no SRF),0,2
+15076.7s 570 micasense_no_red_edge,control,4,radiometric,0.5590909090909091,0.5010613059764775,0.4390413046944311,0.1960561064805104,0.4159367745747407,0.5420124038805026,Channel subsampling (no SRF),0,2
+15076.7s 571 micasense_no_red_edge,control,4,drift+radio,0.556060606060606,0.5078354565009585,0.4472288818255305,0.1757827028113764,0.3979146273850423,0.5332620467451663,Channel subsampling (no SRF),0,2
+15076.7s 572 micasense_rededge_mx,uav_multispectral,5,nominal,0.5696969696969697,0.5141264637309725,0.5715030988737096,0.2187083535128527,0.4020607645258547,0.6584709131859932,Channel subsampling (no SRF),0,2
+15076.7s 573 micasense_rededge_mx,uav_multispectral,5,radiometric,0.55,0.4986431082633243,0.516090032099396,0.1770803024421294,0.3658031485757073,0.6037011353028209,Channel subsampling (no SRF),0,2
+15076.7s 574 micasense_rededge_mx,uav_multispectral,5,drift+radio,0.553030303030303,0.5016150470898146,0.57121541787888,0.1673472390878653,0.3730655902437598,0.6259150812895407,Channel subsampling (no SRF),0,2
+15076.7s 575 parrot_sequoia,uav_multispectral,4,nominal,0.5318181818181819,0.4796103761422744,0.5022787823028845,0.2094864167916372,0.3388601508459612,0.5088295979933362,Channel subsampling (no SRF),0,2
+15076.7s 576 parrot_sequoia,uav_multispectral,4,radiometric,0.5651515151515152,0.5100871239693253,0.498670514433704,0.1426607386387562,0.2466983253944168,0.5197929891986461,Channel subsampling (no SRF),0,2
+15076.7s 577 parrot_sequoia,uav_multispectral,4,drift+radio,0.5454545454545454,0.4879809073927414,0.471959313039114,0.169793124420627,0.2544166773798152,0.5104752476968354,Channel subsampling (no SRF),0,2
+15076.7s 578 sentinel2a_vnir,satellite,10,nominal,0.5393939393939394,0.4929871784387106,0.5939390362867187,0.2145391929936992,0.4438123365384328,0.6332827346021328,Channel subsampling (no SRF),0,2
+15076.7s 579 sentinel2a_vnir,satellite,10,radiometric,0.5348484848484848,0.4871335564375501,0.5437870200268524,0.1900479360092145,0.4152291034853459,0.5874286560214674,Channel subsampling (no SRF),0,2
+15076.7s 580 sentinel2a_vnir,satellite,10,drift+radio,0.5227272727272727,0.4763558022178711,0.4850834044250903,0.1481127635245597,0.4060139945064395,0.5345109811027569,Channel subsampling (no SRF),0,2
+15076.7s 581 random_00,virtual,11,nominal,0.5606060606060606,0.4987901215413255,0.5330125013467225,0.2179517102057155,0.3771238061104902,0.6218381007742901,Channel subsampling (no SRF),0,2
+15076.7s 582 random_01,virtual,10,nominal,0.543939393939394,0.4800367477045922,0.3872767741834372,0.2324235282278532,0.3431790596045184,0.5169344105798105,Channel subsampling (no SRF),0,2
+15076.7s 583 random_02,virtual,4,nominal,0.5196969696969697,0.4755980638504715,-0.1551237758364849,-0.1156825961479415,0.0597540804460263,0.2057637092463067,Channel subsampling (no SRF),0,2
+15076.7s 584 random_03,virtual,11,nominal,0.5651515151515152,0.5030008046906551,0.2689137125967101,0.1940287223004896,0.3562018104507657,0.4474541848116333,Channel subsampling (no SRF),0,2
+15076.7s 585 random_04,virtual,11,nominal,0.5818181818181818,0.528533259040245,0.5696175464736464,0.2239363054018347,0.4248913487492538,0.6527105368976114,Channel subsampling (no SRF),0,2
+15076.7s 586 random_05,virtual,11,nominal,0.6,0.5520937869359379,0.5488018516323625,0.2497545229752638,0.5069847974797601,0.6524745524775345,Channel subsampling (no SRF),0,2
+15076.7s 587 random_06,virtual,4,nominal,0.5333333333333333,0.5297514255858482,-0.1630246498407304,-0.2225594126520065,0.1078222517060996,-0.0228165653068677,Channel subsampling (no SRF),0,2
+15076.7s 588 random_07,virtual,5,nominal,0.4924242424242424,0.4516927476167552,0.3936693799024177,0.2100160679686162,0.3505793057902311,0.3920192346237732,Channel subsampling (no SRF),0,2
+15076.7s 589 random_08,virtual,3,nominal,0.503030303030303,0.4593386886666949,0.4874485837578339,0.1750588662815323,0.3220036688357662,0.5311210232106536,Channel subsampling (no SRF),0,2
+15076.7s 590 random_09,virtual,12,nominal,0.5666666666666667,0.5100734875281778,0.6159555518098315,0.2141596396745378,0.448274108395932,0.6405983026917883,Channel subsampling (no SRF),0,2
+15076.7s 591 random_10,virtual,5,nominal,0.4515151515151515,0.4196061518890155,-0.374705370352538,0.1098370900923939,-0.2631450206841241,-0.218016033289413,Channel subsampling (no SRF),0,2
+15076.7s 592 random_11,virtual,10,nominal,0.5742424242424242,0.5054147603167833,-0.0774598945967264,0.1688877470771179,0.3473490918180768,0.2415459799295946,Channel subsampling (no SRF),0,2
+15076.7s 593 random_12,virtual,10,nominal,0.5515151515151515,0.5187297026738283,0.6118692669937409,0.2625922176148548,0.4557339877516393,0.6559984500670479,Channel subsampling (no SRF),0,2
+15076.7s 594 random_13,virtual,8,nominal,0.5424242424242425,0.4901591495738983,0.4490256070227415,0.2439767520285622,0.3696170054337201,0.4860636646063743,Channel subsampling (no SRF),0,2
+15076.7s 595 random_14,virtual,6,nominal,0.5651515151515152,0.5750207923254916,-0.2070720012836455,-0.3038279033578546,-0.0127199236126926,-0.040605382641927,Channel subsampling (no SRF),0,2
+15076.7s 596 random_15,virtual,8,nominal,0.5272727272727272,0.4732748207111721,0.644795956461133,0.2340847894320133,0.4165947000745984,0.6638009179494496,Channel subsampling (no SRF),0,2
+15076.7s 597 random_16,virtual,12,nominal,0.4969696969696969,0.4515064906371758,0.5960336440350702,0.2152554149578314,0.3348973548359588,0.5696262314069154,Channel subsampling (no SRF),0,2
+15076.7s 598 random_17,virtual,10,nominal,0.543939393939394,0.4834147889933284,0.3485953958663167,0.2214721462309959,0.3674133942876817,0.4960869168080479,Channel subsampling (no SRF),0,2
+15076.7s 599 random_18,virtual,5,nominal,0.5,0.4366980079567603,0.4218464461496489,0.1139561476843669,0.1879558523161026,0.4938494126261036,Channel subsampling (no SRF),0,2
+15076.7s 600 random_19,virtual,9,nominal,0.546969696969697,0.4863534134066152,0.313407519128284,0.1873227835808173,0.2941204251409475,0.4323262482678667,Channel subsampling (no SRF),0,2
+15076.7s 601 dji_p4_multispectral,uav_multispectral,5,drift,0.5414141414141415,0.4899439367614281,0.615883099554633,0.24816796772037,0.4169962852064999,0.6664479778990294,Channel subsampling (no SRF),0,2
+15076.7s 602 generic_rgb,rgb,3,drift,0.5232323232323233,0.5252503315073879,-0.1086121593141947,-0.3729786742669049,-0.1532602121871795,-0.0104405698365427,Channel subsampling (no SRF),0,2
+15076.7s 603 generic_rgb_nir,rgb_nir,4,drift,0.5015151515151515,0.4341910628040195,0.559452236352204,0.2285903028195948,0.359872189910575,0.6093542681183887,Channel subsampling (no SRF),0,2
+15076.7s 604 micasense_no_red_edge,control,4,drift,0.5691919191919191,0.5083122115599368,0.4751011487244149,0.2225079056780277,0.4346067714475209,0.5766289222860451,Channel subsampling (no SRF),0,2
+15076.7s 605 micasense_rededge_mx,uav_multispectral,5,drift,0.5621212121212121,0.5048781136668619,0.5440633866566347,0.2192962146869158,0.3970906868098209,0.6355150943295672,Channel subsampling (no SRF),0,2
+15076.7s 606 parrot_sequoia,uav_multispectral,4,drift,0.5343434343434343,0.4801358973947423,0.4773664697238216,0.2123676179232831,0.3302068847590063,0.5015450573975925,Channel subsampling (no SRF),0,2
+15076.7s 607 sentinel2a_vnir,satellite,10,drift,0.544949494949495,0.5006436826182138,0.5663546467086426,0.2210497786646968,0.4517225293001894,0.6096265085207285,Channel subsampling (no SRF),0,2
+15076.7s 608 hyperspectral_204,hyperspectral,204,nominal,0.8678571428571429,0.7881133342438118,0.6503249921540095,0.2399521872710459,0.5377869707422581,0.8487930424153258,Calibration errors only,0,1
+15076.7s 609 hyperspectral_204,hyperspectral,204,radiometric,0.8428571428571429,0.7594250707021828,0.6275168126788627,0.1791714622412676,0.4946431042322166,0.824529692525101,Calibration errors only,0,1
+15076.7s 610 dji_p4_multispectral,uav_multispectral,5,nominal,0.2535714285714285,0.2580754693953777,0.0044238132825242,0.0364672203513696,-0.4280263002388711,-0.15884892363317,Calibration errors only,0,1
+15076.7s 611 dji_p4_multispectral,uav_multispectral,5,radiometric,0.2446428571428571,0.2429844451747179,0.043310544383519,-0.1267352358991853,-0.5128027822065087,-0.0862681449397295,Calibration errors only,0,1
+15076.7s 612 dji_p4_multispectral,uav_multispectral,5,drift+radio,0.2,0.2024506274006467,-0.1024509987605666,-0.260102940190889,-1.655573293300197,-0.3279177854936468,Calibration errors only,0,1
+15076.7s 613 generic_rgb,rgb,3,nominal,0.0357142857142857,0.0172413793103448,0.0222154948826228,-0.0694229080839368,-0.1175301092270009,-0.0155337404195958,Calibration errors only,0,1
+15076.7s 614 generic_rgb,rgb,3,radiometric,0.0357142857142857,0.0172413793103448,0.0228867387183181,-0.0748512890444947,-0.1375008248021132,-0.0132311709695025,Calibration errors only,0,1
+15076.7s 615 generic_rgb,rgb,3,drift+radio,0.0357142857142857,0.0172413793103448,0.0182244681727853,-0.0868358007308847,-0.1414808418840809,-0.0212467500214237,Calibration errors only,0,1
+15076.7s 616 generic_rgb_nir,rgb_nir,4,nominal,0.1125,0.1191008042904764,-0.0549169454195059,-0.0518443615945354,-0.1402188578669361,-0.1171650693059311,Calibration errors only,0,1
+15076.7s 617 generic_rgb_nir,rgb_nir,4,radiometric,0.2071428571428571,0.2027020313894082,-0.1070078446489009,-0.142436588958094,-0.3075906952515583,-0.1702910001780146,Calibration errors only,0,1
+15076.7s 618 generic_rgb_nir,rgb_nir,4,drift+radio,0.1785714285714285,0.1795842859619103,-0.1050102352242317,-0.1541673725703249,-0.2905906168798859,-0.1939249631825648,Calibration errors only,0,1
+15076.7s 619 micasense_no_red_edge,control,4,nominal,0.2446428571428571,0.2722778225078954,0.2557018913356749,-0.1212267818100802,-0.2149015656304638,0.2853734626675748,Calibration errors only,0,1
+15076.7s 620 micasense_no_red_edge,control,4,radiometric,0.2571428571428571,0.2858828624847166,0.189211871946244,-0.1726985747833085,-0.1620240999990241,0.1926301874588152,Calibration errors only,0,1
+15076.7s 621 micasense_no_red_edge,control,4,drift+radio,0.2785714285714286,0.3081438665287085,0.2000511319306849,-0.1515484308788679,-0.1705990183132513,0.1565064504542642,Calibration errors only,0,1
+15076.7s 622 micasense_rededge_mx,uav_multispectral,5,nominal,0.2267857142857142,0.2466670824269508,0.3809906849305191,-0.0687587670133205,-0.0534532700155836,0.4845735503660946,Calibration errors only,0,1
+15076.7s 623 micasense_rededge_mx,uav_multispectral,5,radiometric,0.2303571428571428,0.2529920208503841,0.3062523007664423,-0.0672664375512468,-0.089167431931606,0.3584696821574826,Calibration errors only,0,1
+15076.7s 624 micasense_rededge_mx,uav_multispectral,5,drift+radio,0.2410714285714285,0.2597371965159839,0.046007798244793,-0.0259747269313725,-0.243805454339574,-0.059120381808126,Calibration errors only,0,1
+15076.7s 625 parrot_sequoia,uav_multispectral,4,nominal,0.0375,0.0200335881067567,-0.0392891077385093,-0.0903404062705033,-0.1466705033088609,0.0344784994127248,Calibration errors only,0,1
+15076.7s 626 parrot_sequoia,uav_multispectral,4,radiometric,0.0535714285714285,0.0438435586494371,-0.0693686734082725,-0.1312134346011986,-0.1701845878658179,0.005180758656243,Calibration errors only,0,1
+15076.7s 627 parrot_sequoia,uav_multispectral,4,drift+radio,0.0446428571428571,0.0307822449996185,-0.0727548884242312,-0.1244661553617683,-0.1995076283308334,0.0560241236104955,Calibration errors only,0,1
+15076.7s 628 sentinel2a_vnir,satellite,10,nominal,0.5714285714285714,0.5086624440077695,0.5617970243787167,0.1202352181305796,0.4449384277877942,0.7366531053447296,Calibration errors only,0,1
+15076.7s 629 sentinel2a_vnir,satellite,10,radiometric,0.5053571428571428,0.456791762334709,0.3185372699236041,-0.0205068005549595,0.2436876525510303,0.4364091109032515,Calibration errors only,0,1
+15076.7s 630 sentinel2a_vnir,satellite,10,drift+radio,0.5196428571428572,0.4695643904170963,0.2439188908330432,0.0405242943671902,0.2664069749094055,0.2715814088790799,Calibration errors only,0,1
+15076.7s 631 random_00,virtual,11,nominal,0.3178571428571428,0.2943183045875933,0.3733261764113518,-0.1231338954302783,0.1792092261524049,0.5517317150249812,Calibration errors only,0,1
+15076.7s 632 random_01,virtual,10,nominal,0.3035714285714285,0.2742167191267861,0.1040948738252954,-0.2260718430309114,-0.0431649745669817,0.1564523311881565,Calibration errors only,0,1
+15076.7s 633 random_02,virtual,4,nominal,0.0767857142857142,0.0759776994262404,0.1402517527715617,-0.1529139076670613,-0.0135869006517705,0.39792372639259,Calibration errors only,0,1
+15076.7s 634 random_03,virtual,11,nominal,0.2910714285714286,0.2667354027128848,0.2539715037740288,-0.1428829929802042,0.1642468097832534,0.3977343173796709,Calibration errors only,0,1
+15076.7s 635 random_04,virtual,11,nominal,0.3571428571428571,0.336441800602849,0.5396993706400031,-0.0741105404389554,0.2868217248142081,0.6873130424560037,Calibration errors only,0,1
+15076.7s 636 random_05,virtual,11,nominal,0.6321428571428571,0.5284258507401748,0.5913864897999981,-0.0870421126369276,0.2747973710127871,0.6600445235390211,Calibration errors only,0,1
+15076.7s 637 random_06,virtual,4,nominal,0.0357142857142857,0.0172413793103448,0.0512160963281443,-0.0653596174707182,-0.173446335790278,0.0040261173150553,Calibration errors only,0,1
+15076.7s 638 random_07,virtual,5,nominal,0.1375,0.1531855392948632,-0.1404206214049055,-0.0935236462667588,-0.2439914332687769,-0.1481654803132677,Calibration errors only,0,1
+15076.7s 639 random_08,virtual,3,nominal,0.0410714285714285,0.0254861189164887,-0.0075179141518486,-0.1194338510856325,-0.1798121024902279,0.1190089885151144,Calibration errors only,0,1
+15076.7s 640 random_09,virtual,12,nominal,0.1982142857142857,0.1963245224424945,0.2602176672414223,-0.0490077914172597,0.1021069010625426,0.4250045657451335,Calibration errors only,0,1
+15076.7s 641 random_10,virtual,5,nominal,0.2214285714285714,0.1943195804820905,-0.0728205070863228,-0.0643411262126132,-1.9185753983132847,-0.0906211410205202,Calibration errors only,0,1
+15076.7s 642 random_11,virtual,10,nominal,0.2464285714285714,0.2546156332505175,0.1979612606651641,0.0242522140982677,-0.0938301780865094,0.3081397629621002,Calibration errors only,0,1
+15076.7s 643 random_12,virtual,10,nominal,0.3428571428571428,0.2724528512950262,-0.0946051186359473,0.0961354466530021,0.0262601451400293,-0.2950147641259169,Calibration errors only,0,1
+15076.7s 644 random_13,virtual,8,nominal,0.0517857142857142,0.041530635557273,-0.0633266748311969,-0.1381298690216721,-0.1929407549460831,0.1446286343310358,Calibration errors only,0,1
+15076.7s 645 random_14,virtual,6,nominal,0.0357142857142857,0.0172413793103448,0.0582279188905523,-0.0657522976680007,-0.173250819718763,0.0045898483982701,Calibration errors only,0,1
+15076.7s 646 random_15,virtual,8,nominal,0.1785714285714285,0.2053709690501848,0.0180255818387343,-0.0459581309175283,-0.1455630281993014,-0.077123827831498,Calibration errors only,0,1
+15076.7s 647 random_16,virtual,12,nominal,0.1196428571428571,0.1275347889739356,-0.129647706070574,-0.0952450600204397,-0.2190290724658645,-0.1225294030042265,Calibration errors only,0,1
+15076.7s 648 random_17,virtual,10,nominal,0.05,0.0410964995821467,0.1312897911617737,-0.1869213000260825,-0.4060169428965077,-0.0250425073560804,Calibration errors only,0,1
+15076.7s 649 random_18,virtual,5,nominal,0.0392857142857142,0.0228070175438596,0.0424401761594752,-0.0541191912027902,-0.7160158484561476,-0.1050363033813761,Calibration errors only,0,1
+15076.7s 650 random_19,virtual,9,nominal,0.1589285714285714,0.1640919005783603,-0.0070280518917629,-0.1373033154003711,0.0175776615181826,0.2131779812269888,Calibration errors only,0,1
+15076.7s 651 dji_p4_multispectral,uav_multispectral,5,drift,0.2571428571428571,0.2526384542538846,0.0567748318151807,-0.0249198971515498,-0.7894505437657985,-0.0936498232499776,Calibration errors only,0,1
+15076.7s 652 generic_rgb,rgb,3,drift,0.0357142857142857,0.0172413793103448,0.0236121135316345,-0.0688567695395652,-0.122558299497515,-0.0152513993183632,Calibration errors only,0,1
+15076.7s 653 generic_rgb_nir,rgb_nir,4,drift,0.1261904761904762,0.1328606251241698,-0.0553855010078278,-0.0426340774590366,-0.1479453240263633,-0.1170150997385559,Calibration errors only,0,1
+15076.7s 654 micasense_no_red_edge,control,4,drift,0.2583333333333333,0.2854909725531072,0.2609688426790494,-0.1063264077737751,-0.2056750990340228,0.2913157935825922,Calibration errors only,0,1
+15076.7s 655 micasense_rededge_mx,uav_multispectral,5,drift,0.2339285714285714,0.247519913944836,0.2961240610654119,-0.1303956182466364,-0.0575326411422784,0.3387292325017544,Calibration errors only,0,1
+15076.7s 656 parrot_sequoia,uav_multispectral,4,drift,0.0375,0.0200335881067567,-0.0351564792447939,-0.0884911204910052,-0.1439648962104528,0.1051728756661494,Calibration errors only,0,1
+15076.7s 657 sentinel2a_vnir,satellite,10,drift,0.619642857142857,0.5421289752687458,0.4523941520778008,0.1314498352552604,0.4435889028390494,0.6074821063844135,Calibration errors only,0,1
+15076.7s 658 hyperspectral_204,hyperspectral,204,nominal,0.6772727272727272,0.6767092688031909,0.7701717040680124,0.1963003667521933,0.3465631364991541,0.82672192433093,Calibration errors only,0,2
+15076.7s 659 hyperspectral_204,hyperspectral,204,radiometric,0.6545454545454545,0.6579613061434946,0.7397780461106019,0.1474972795143058,0.3016888247903966,0.7888849398167407,Calibration errors only,0,2
+15076.7s 660 dji_p4_multispectral,uav_multispectral,5,nominal,0.4590909090909091,0.3904183307525371,0.3142587209981266,-0.0912894947674793,-0.1370005187361953,0.2965749231041261,Calibration errors only,0,2
+15076.7s 661 dji_p4_multispectral,uav_multispectral,5,radiometric,0.4651515151515151,0.4337044741003381,0.0773113953915533,-0.0039116032745307,-0.0997766509419011,0.1098308576144743,Calibration errors only,0,2
+15076.7s 662 dji_p4_multispectral,uav_multispectral,5,drift+radio,0.4772727272727273,0.4410200673877934,-0.0894654565511186,0.0220444821063845,-0.1825095984548146,-0.0445254436769964,Calibration errors only,0,2
+15076.7s 663 generic_rgb,rgb,3,nominal,0.3878787878787879,0.3036708375528513,-0.1358628800035966,-0.0113266710728037,-0.1538678370452428,-0.1467605218105885,Calibration errors only,0,2
+15076.7s 664 generic_rgb,rgb,3,radiometric,0.3833333333333333,0.3039588575033765,-0.125536321689657,-0.0027778467321912,-0.1668302061485045,-0.1410732826622942,Calibration errors only,0,2
+15076.7s 665 generic_rgb,rgb,3,drift+radio,0.406060606060606,0.3324297183757578,-0.1265723215986731,-0.0114625137163557,-0.1551506667004465,-0.1407384832005336,Calibration errors only,0,2
+15076.7s 666 generic_rgb_nir,rgb_nir,4,nominal,0.4378787878787878,0.3691716160350817,-0.077865998380076,-0.0837316449631637,-0.0606611748177523,0.0732361325713868,Calibration errors only,0,2
+15076.7s 667 generic_rgb_nir,rgb_nir,4,radiometric,0.456060606060606,0.3935410869641788,-0.0868261972303903,-0.0651730827183416,-0.1491737086276121,0.0200244046380435,Calibration errors only,0,2
+15076.7s 668 generic_rgb_nir,rgb_nir,4,drift+radio,0.4590909090909091,0.3947960646285608,-0.1058774747204316,-0.0571679456208762,-0.1386824970790545,0.0294801193032602,Calibration errors only,0,2
+15076.7s 669 micasense_no_red_edge,control,4,nominal,0.3954545454545454,0.3510171304908147,0.2386214733707606,-0.1965332565129094,0.035672179068259,0.2709986737480205,Calibration errors only,0,2
+15076.7s 670 micasense_no_red_edge,control,4,radiometric,0.4621212121212121,0.451399249144505,-0.0309633387601262,-0.0802595217904322,-0.1356099769959999,0.0795809740806441,Calibration errors only,0,2
+15076.7s 671 micasense_no_red_edge,control,4,drift+radio,0.4015151515151515,0.3836850612731212,0.0778214362166307,-0.054782950387533,-0.082584751892315,0.1401199035597888,Calibration errors only,0,2
+15076.7s 672 micasense_rededge_mx,uav_multispectral,5,nominal,0.3984848484848485,0.3526045841683808,0.6226087787136083,-0.0825491340050372,0.0113611456380984,0.6625350305563105,Calibration errors only,0,2
+15076.7s 673 micasense_rededge_mx,uav_multispectral,5,radiometric,0.4166666666666667,0.403159434280574,0.2977158504684957,-0.0431345332648178,-0.0459141219844143,0.3604383260251145,Calibration errors only,0,2
+15076.7s 674 micasense_rededge_mx,uav_multispectral,5,drift+radio,0.4651515151515151,0.4499281467716104,0.2521494370309495,-0.0045418183997887,-0.1058103613842851,0.2722470790456672,Calibration errors only,0,2
+15076.7s 675 parrot_sequoia,uav_multispectral,4,nominal,0.3757575757575757,0.2859257778030776,-0.6444528041901629,-0.2146901983801101,-0.4417797495200637,-0.1502036789384269,Calibration errors only,0,2
+15076.7s 676 parrot_sequoia,uav_multispectral,4,radiometric,0.3893939393939394,0.3250518324400304,-0.7998120579370529,-0.2281666975984282,-0.6132726668492889,-0.3280414388541952,Calibration errors only,0,2
+15076.7s 677 parrot_sequoia,uav_multispectral,4,drift+radio,0.3833333333333333,0.3090420798372743,-0.8038167436626238,-0.2100504597337367,-0.5344623371978932,-0.3137668335545807,Calibration errors only,0,2
+15076.7s 678 sentinel2a_vnir,satellite,10,nominal,0.5196969696969697,0.5105980787098143,0.7593619864480229,0.1236058127710578,0.2445400440536804,0.7497933910244223,Calibration errors only,0,2
+15076.7s 679 sentinel2a_vnir,satellite,10,radiometric,0.4924242424242424,0.4896047320798768,0.425935750073212,0.0544768342638185,0.0979937476042441,0.4335013416028747,Calibration errors only,0,2
+15076.7s 680 sentinel2a_vnir,satellite,10,drift+radio,0.5015151515151515,0.4999053281661977,0.3904147353151292,0.0057532422705303,0.0939770891867616,0.3294017005025255,Calibration errors only,0,2
+15076.7s 681 random_00,virtual,11,nominal,0.403030303030303,0.3624602242351066,0.2628512605105912,-0.1091430966744724,0.0514034333779368,0.3963370335427717,Calibration errors only,0,2
+15076.7s 682 random_01,virtual,10,nominal,0.3954545454545454,0.3450207904649335,-0.0548237836184217,-0.1909276864525282,-0.0374471464384993,0.1567303550833164,Calibration errors only,0,2
+15076.7s 683 random_02,virtual,4,nominal,0.4984848484848485,0.4373203423256948,0.1712202047534404,-0.0269441643661543,0.0360633484891754,0.2704005902936535,Calibration errors only,0,2
+15076.7s 684 random_03,virtual,11,nominal,0.396969696969697,0.3588151909170432,-0.0083687970388088,-0.1077659879436416,-0.0023285074099796,0.1810989334938518,Calibration errors only,0,2
+15076.7s 685 random_04,virtual,11,nominal,0.4333333333333333,0.4191458176756548,0.3859234100984771,0.0401523001568581,0.1506689348391624,0.4739158104644823,Calibration errors only,0,2
+15076.7s 686 random_05,virtual,11,nominal,0.4893939393939394,0.4650632957443192,0.5042950291095003,-0.0968236743787855,0.2243265787770825,0.5284537426021874,Calibration errors only,0,2
+15076.7s 687 random_06,virtual,4,nominal,0.3803030303030303,0.2962181730574152,-0.1470691419677445,-0.0065251643791162,-0.1884123633150429,-0.1529069107541885,Calibration errors only,0,2
+15076.7s 688 random_07,virtual,5,nominal,0.45,0.3854237047657481,-0.0297460402677882,-0.0430253246407599,-0.0513062005018374,0.1383034594157239,Calibration errors only,0,2
+15076.7s 689 random_08,virtual,3,nominal,0.4409090909090909,0.3844516592371284,-0.0257703162110023,-0.0025368353711101,0.0449480872239751,0.1347013103628224,Calibration errors only,0,2
+15076.7s 690 random_09,virtual,12,nominal,0.406060606060606,0.3758135595974037,0.3436354228378621,-0.1053142117270422,-0.0513906453618679,0.5038997733163693,Calibration errors only,0,2
+15076.7s 691 random_10,virtual,5,nominal,0.4727272727272727,0.418898226792787,-0.1416239158821539,-0.0085707827823191,-0.1444970492389161,0.01209845759032,Calibration errors only,0,2
+15076.7s 692 random_11,virtual,10,nominal,0.4106060606060606,0.3542027694291159,0.3291124606916652,-0.1899539517208155,-0.0114147889934339,0.3730710319784835,Calibration errors only,0,2
+15076.7s 693 random_12,virtual,10,nominal,0.5121212121212121,0.4469737227666521,0.1411113637328035,0.0021277777854857,0.0931215305281136,0.0982239345430057,Calibration errors only,0,2
+15076.7s 694 random_13,virtual,8,nominal,0.3136363636363636,0.2223731489350122,-1.0508644165119554,-0.2441290730770848,-0.569565900941446,-0.6633148606926991,Calibration errors only,0,2
+15076.7s 695 random_14,virtual,6,nominal,0.3818181818181818,0.2941441635442238,-0.1568930466138947,-0.0069194918770285,-0.1872875961855498,-0.1666015141876646,Calibration errors only,0,2
+15076.7s 696 random_15,virtual,8,nominal,0.4439393939393939,0.37974343551972,0.1748415896182227,-0.0861766382015762,-0.2099894272610292,0.1715189161892968,Calibration errors only,0,2
+15076.7s 697 random_16,virtual,12,nominal,0.4742424242424242,0.4114323476299813,0.0055370849588421,-0.0490238496451853,-0.0824429868585592,0.156252921314569,Calibration errors only,0,2
+15076.7s 698 random_17,virtual,10,nominal,0.4378787878787878,0.382890090487751,0.2310908861189646,-0.0461832839739566,-0.1577201557159699,0.2404143571728423,Calibration errors only,0,2
+15076.7s 699 random_18,virtual,5,nominal,0.4712121212121212,0.4265729645791851,-0.0099987723462016,0.012193489137831,-0.2028681454031575,-0.0751090848015278,Calibration errors only,0,2
+15076.7s 700 random_19,virtual,9,nominal,0.3545454545454545,0.2888669183386637,-0.4081067950171679,-0.1521909017950757,-0.3882932326853872,-0.0569220836433979,Calibration errors only,0,2
+15076.7s 701 dji_p4_multispectral,uav_multispectral,5,drift,0.4363636363636363,0.3664967104092083,0.2620298160176281,-0.1062233066256636,-0.1619816175451075,0.2660562243653218,Calibration errors only,0,2
+15076.7s 702 generic_rgb,rgb,3,drift,0.3843434343434344,0.2984964406408403,-0.1389115852502681,-0.01064202830061,-0.1546215384133708,-0.1498110629942689,Calibration errors only,0,2
+15076.7s 703 generic_rgb_nir,rgb_nir,4,drift,0.4378787878787879,0.3684258660742148,-0.0618664761829113,-0.0851502652916817,-0.0705698485055594,0.0820424590678789,Calibration errors only,0,2
+15076.7s 704 micasense_no_red_edge,control,4,drift,0.402020202020202,0.3557116638608935,0.2624670963512304,-0.2041094343172527,0.0367074158970299,0.286815185696182,Calibration errors only,0,2
+15076.7s 705 micasense_rededge_mx,uav_multispectral,5,drift,0.398989898989899,0.3557866054904317,0.4302532534858161,-0.0720285319774386,0.0029494643768613,0.4672903269999023,Calibration errors only,0,2
+15076.7s 706 parrot_sequoia,uav_multispectral,4,drift,0.3646464646464646,0.2713140178411974,-0.7340155453207261,-0.2296286679561281,-0.4842930626361707,-0.2092785714441779,Calibration errors only,0,2
+15076.7s 707 sentinel2a_vnir,satellite,10,drift,0.5353535353535354,0.526278738179026,0.6995632496951253,0.1272636503925317,0.2591693835478966,0.6598226210508263,Calibration errors only,0,2
+15076.7s 708 hyperspectral_204,hyperspectral,204,nominal,0.6405405405405405,0.6528814449798905,0.5486589875365913,0.088533160402648,0.4542385365776206,0.7553305028433235,Calibration errors only,0,0
+15076.7s 709 hyperspectral_204,hyperspectral,204,radiometric,0.6513513513513514,0.6624322479937342,0.5205500556653524,0.0362647052517403,0.4614289941413234,0.7037511586734986,Calibration errors only,0,0
+15076.7s 710 dji_p4_multispectral,uav_multispectral,5,nominal,0.3675675675675676,0.2381019636525661,-0.0757523506509265,-0.3951653114626643,0.0180512879876347,-0.774976245219301,Calibration errors only,0,0
+15076.7s 711 dji_p4_multispectral,uav_multispectral,5,radiometric,0.4135135135135135,0.3025822640433419,0.0540071706220255,-0.5684356216241317,-0.6271042877725339,-0.484134966903301,Calibration errors only,0,0
+15076.7s 712 dji_p4_multispectral,uav_multispectral,5,drift+radio,0.3756756756756756,0.2813685372009489,-0.0390461397533765,-0.9461303460516112,-1.6860581199945242,-0.708000049620015,Calibration errors only,0,0
+15076.7s 713 generic_rgb,rgb,3,nominal,0.4081081081081081,0.2377667881311816,-0.0776203310903573,-0.6151331145477954,-0.3056891547264193,0.0824217904686691,Calibration errors only,0,0
+15076.7s 714 generic_rgb,rgb,3,radiometric,0.427027027027027,0.2513163859539003,-0.0700606836905084,-0.6661798663810687,-0.3260711448595281,0.0709520521844274,Calibration errors only,0,0
+15076.7s 715 generic_rgb,rgb,3,drift+radio,0.4081081081081081,0.2428087023804105,-0.069099144888427,-0.694912554047735,-0.2887757310249452,0.0611167672321718,Calibration errors only,0,0
+15076.7s 716 generic_rgb_nir,rgb_nir,4,nominal,0.3810810810810811,0.3155121136991366,0.0779619481142593,-0.7494568124480367,0.0757003901655112,-0.0896047060316314,Calibration errors only,0,0
+15076.7s 717 generic_rgb_nir,rgb_nir,4,radiometric,0.4081081081081081,0.3411791644852877,-0.1208647650928749,-0.679640197063877,-0.2845344046997105,-0.2241484737169294,Calibration errors only,0,0
+15076.7s 718 generic_rgb_nir,rgb_nir,4,drift+radio,0.4189189189189189,0.3724585239943921,-0.0522294907525748,-0.8452795875203645,-0.3060559714122222,-0.1721043089543608,Calibration errors only,0,0
+15076.7s 719 micasense_no_red_edge,control,4,nominal,0.4378378378378378,0.3235377884838402,-0.0745417975614954,-0.1315088959001908,0.1976203985716347,-0.5822389026040704,Calibration errors only,0,0
+15076.7s 720 micasense_no_red_edge,control,4,radiometric,0.4297297297297297,0.3483428732664147,0.049306268549668,-0.2360342074763115,0.0790064697083338,-0.318800709435185,Calibration errors only,0,0
+15076.7s 721 micasense_no_red_edge,control,4,drift+radio,0.4405405405405405,0.3681107776944236,-0.0677725653077414,-0.3378476382623072,0.0293190276099875,-0.4572091914790619,Calibration errors only,0,0
+15076.7s 722 micasense_rededge_mx,uav_multispectral,5,nominal,0.4729729729729729,0.3594769698529392,0.0142620225603212,-0.1331506611908202,0.1998123632256068,-0.3455909003761461,Calibration errors only,0,0
+15076.7s 723 micasense_rededge_mx,uav_multispectral,5,radiometric,0.4054054054054054,0.3255229576437116,0.0814773797606509,-0.2592293021392131,-0.046332679692965,-0.134904358682308,Calibration errors only,0,0
+15076.7s 724 micasense_rededge_mx,uav_multispectral,5,drift+radio,0.4027027027027027,0.3279349046015712,-0.0596117110540159,-0.4607423554183667,-0.3590198300649023,-0.6758473292974421,Calibration errors only,0,0
+15076.7s 725 parrot_sequoia,uav_multispectral,4,nominal,0.2729729729729729,0.1104266019954751,-0.3585846815466391,-0.881166174772281,-0.6158754102893984,-0.4702026314841927,Calibration errors only,0,0
+15076.7s 726 parrot_sequoia,uav_multispectral,4,radiometric,0.2972972972972973,0.1684807714816628,-0.3684356507966875,-1.342047996948336,-1.009917757956463,-0.2846535768848299,Calibration errors only,0,0
+15076.7s 727 parrot_sequoia,uav_multispectral,4,drift+radio,0.2891891891891892,0.1725328212642509,-0.3058361460434273,-1.2161790549745295,-0.9484476179052896,-0.1711838029462786,Calibration errors only,0,0
+15076.7s 728 sentinel2a_vnir,satellite,10,nominal,0.5567567567567567,0.540689045422605,0.4791539143726774,-0.0878133996927896,0.3513135649259836,0.3214006992459145,Calibration errors only,0,0
+15076.7s 729 sentinel2a_vnir,satellite,10,radiometric,0.5486486486486486,0.5201748156720408,0.2866876848952668,-0.2232985585917857,0.2536492192413373,0.096024078566215,Calibration errors only,0,0
+15076.7s 730 sentinel2a_vnir,satellite,10,drift+radio,0.5,0.4071639256014255,0.1903564521866503,-0.1781311968719767,0.1029737381578933,-0.2903298857239296,Calibration errors only,0,0
+15076.7s 731 random_00,virtual,11,nominal,0.4324324324324324,0.3308637468373777,0.2521433231173881,-0.2969079001994568,0.2839347581287957,0.3382892689307843,Calibration errors only,0,0
+15076.7s 732 random_01,virtual,10,nominal,0.4324324324324324,0.3000605195354389,-0.2982071207268477,-0.6487684063534731,0.0075222201293877,0.0179544016586649,Calibration errors only,0,0
+15076.7s 733 random_02,virtual,4,nominal,0.3405405405405405,0.2130140362903908,-0.0847717299129959,-0.3641840325767993,0.4065550032362411,-0.3005195583301725,Calibration errors only,0,0
+15076.7s 734 random_03,virtual,11,nominal,0.4378378378378378,0.3302254254137185,0.1431612134718809,-0.4288877128932769,0.1782237818531881,0.3578487069968481,Calibration errors only,0,0
+15076.7s 735 random_04,virtual,11,nominal,0.5324324324324324,0.4159720833030236,0.4160048171356719,-0.1459573534705209,0.3110505623071415,0.4773232906432243,Calibration errors only,0,0
+15076.7s 736 random_05,virtual,11,nominal,0.5837837837837838,0.4893660834588254,0.3788718777209348,-0.0771742612766057,0.4088822827077666,0.5504747937765166,Calibration errors only,0,0
+15076.7s 737 random_06,virtual,4,nominal,0.4324324324324324,0.2600251753281783,-0.0452842120570378,-0.7503749199839593,-0.4511690041135583,0.0866012973816203,Calibration errors only,0,0
+15076.7s 738 random_07,virtual,5,nominal,0.372972972972973,0.3109592311205215,-0.3226748304131126,-0.454279897206737,-0.0054016246962014,-0.167572657482893,Calibration errors only,0,0
+15076.7s 739 random_08,virtual,3,nominal,0.2702702702702703,0.110039969858795,-0.1300437270595626,-0.2196449819724855,0.1970825366982168,-0.6627170766127326,Calibration errors only,0,0
+15076.7s 740 random_09,virtual,12,nominal,0.3783783783783784,0.2590931827276365,0.1073410045213908,-0.2246371918319787,0.1844324112009814,-0.2012898005839047,Calibration errors only,0,0
+15076.7s 741 random_10,virtual,5,nominal,0.2972972972972973,0.311224090870709,-0.1626707463803443,-0.0943472471334101,-0.7558877363911882,-0.052921349072077,Calibration errors only,0,0
+15076.7s 742 random_11,virtual,10,nominal,0.4189189189189189,0.2739116011115169,-0.0078851650327249,-0.500330724581943,0.2229973893584239,-0.2924383189753095,Calibration errors only,0,0
+15076.7s 743 random_12,virtual,10,nominal,0.3891891891891892,0.2651165866071939,-0.2783150887253081,-0.1067222014157491,0.034079972060331,-1.2391363701928726,Calibration errors only,0,0
+15076.7s 744 random_13,virtual,8,nominal,0.3027027027027027,0.1572585612219758,-0.1947959819119011,-0.6243160804667394,-0.4446635293818217,-0.0283711171522174,Calibration errors only,0,0
+15076.7s 745 random_14,virtual,6,nominal,0.4297297297297297,0.2565524022649442,0.0367395702525963,-0.6209809738224579,-0.2467962497324516,0.0864014379000525,Calibration errors only,0,0
+15076.7s 746 random_15,virtual,8,nominal,0.3297297297297297,0.1900520527068451,-0.2806145999657221,-0.2655589086535315,-0.0034290689750591,-0.9693639436499706,Calibration errors only,0,0
+15076.7s 747 random_16,virtual,12,nominal,0.3513513513513513,0.2920956320661123,-0.197164708301885,-0.5823847442817265,-0.0791984545265813,-0.1023475676079364,Calibration errors only,0,0
+15076.7s 748 random_17,virtual,10,nominal,0.4702702702702703,0.2959880662636414,-0.2917211478660719,-0.3455160424298558,0.1358231581161983,-0.8857026622829436,Calibration errors only,0,0
+15076.7s 749 random_18,virtual,5,nominal,0.3216216216216216,0.1819234035558721,-0.1605472229150952,-1.1905490615274852,-0.1114848878058307,-0.2046176129930352,Calibration errors only,0,0
+15076.7s 750 random_19,virtual,9,nominal,0.354054054054054,0.2254617142136868,-0.0889420731826344,-0.652409140646437,-0.2715913568709733,0.2301110265767492,Calibration errors only,0,0
+15076.7s 751 dji_p4_multispectral,uav_multispectral,5,drift,0.3936936936936936,0.2626839443106408,-0.0267800341629336,-0.442165216101919,-0.2035386616041073,-0.7151832954453946,Calibration errors only,0,0
+15076.7s 752 generic_rgb,rgb,3,drift,0.4045045045045045,0.236236034443055,-0.0677555543862469,-0.6207235458231638,-0.2799536907458218,0.0782525188184365,Calibration errors only,0,0
+15076.7s 753 generic_rgb_nir,rgb_nir,4,drift,0.3927927927927928,0.3530637339536093,0.0671278877312378,-0.6949621986125688,0.0222323604429705,-0.1010842807539287,Calibration errors only,0,0
+15076.7s 754 micasense_no_red_edge,control,4,drift,0.4387387387387387,0.3246559994546302,-0.0729592705344635,-0.1327869854825856,0.2051519668166631,-0.5781857386971563,Calibration errors only,0,0
+15076.7s 755 micasense_rededge_mx,uav_multispectral,5,drift,0.481981981981982,0.3638562564206564,0.0481129513288027,-0.166090992123346,0.1432311036126718,-0.325674707356592,Calibration errors only,0,0
+15076.7s 756 parrot_sequoia,uav_multispectral,4,drift,0.2846846846846846,0.1269418367814322,-0.2966318530342682,-0.8317760073295566,-0.6373296500120996,-0.2677299219123951,Calibration errors only,0,0
+15076.7s 757 sentinel2a_vnir,satellite,10,drift,0.5675675675675675,0.5662972592875126,0.4248110570108794,-0.0424558077911011,0.3388175778852257,0.138200107983412,Calibration errors only,0,0
+15076.7s 758 hyperspectral_204,hyperspectral,204,nominal,0.3,0.2891310736873714,0.4734035657572265,-0.0522448038101299,0.189159176599628,0.63889808062939,Channel subsampling (no SRF),0,0
+15076.7s 759 hyperspectral_204,hyperspectral,204,radiometric,0.3621621621621622,0.3554555462402156,0.4820234461651859,-0.0232232002935564,0.1876112876889397,0.606929863410115,Channel subsampling (no SRF),0,0
+15076.7s 760 dji_p4_multispectral,uav_multispectral,5,nominal,0.7,0.6159877415269994,0.448541797292095,-0.0382452624949418,0.2056261280428555,0.495928925207278,Channel subsampling (no SRF),0,0
+15076.7s 761 dji_p4_multispectral,uav_multispectral,5,radiometric,0.6621621621621622,0.5844489993054517,0.3731801290086975,-0.0668396391766728,0.1376241815793606,0.3162886536924285,Channel subsampling (no SRF),0,0
+15076.7s 762 dji_p4_multispectral,uav_multispectral,5,drift+radio,0.6621621621621622,0.6004511650376844,0.2225108845372301,-0.0268604392128914,0.2178337110496541,0.0064339351686261,Channel subsampling (no SRF),0,0
+15076.7s 763 generic_rgb,rgb,3,nominal,0.6081081081081081,0.3662465426200654,-0.2575355178961815,-0.022740682147661,-0.0039030800369375,-0.3587595362152262,Channel subsampling (no SRF),0,0
+15076.7s 764 generic_rgb,rgb,3,radiometric,0.6189189189189189,0.3762814454279742,-0.248639880423491,-0.0186935357098825,-8.426411729911543e-05,-0.3181013677864823,Channel subsampling (no SRF),0,0
+15076.7s 765 generic_rgb,rgb,3,drift+radio,0.6,0.3616709841831469,-0.2474271573799933,-0.0254273154949464,-0.0067439140008229,-0.3165898214073184,Channel subsampling (no SRF),0,0
+15076.7s 766 generic_rgb_nir,rgb_nir,4,nominal,0.754054054054054,0.693356829988196,0.2988292078041364,-0.002689845716272,0.3166003014440613,0.1655924858929172,Channel subsampling (no SRF),0,0
+15076.7s 767 generic_rgb_nir,rgb_nir,4,radiometric,0.6945945945945946,0.5847208497019264,0.2600859703751861,-0.0274346066584927,0.2507694708151735,0.1537151770303635,Channel subsampling (no SRF),0,0
+15076.7s 768 generic_rgb_nir,rgb_nir,4,drift+radio,0.6972972972972973,0.6097863159980064,0.223397706630516,-0.0782997761614825,0.2344403167809148,0.1180544990999625,Channel subsampling (no SRF),0,0
+15076.7s 769 micasense_no_red_edge,control,4,nominal,0.6783783783783783,0.5592492549820606,0.076989470695148,-0.0586925574039765,0.2659052108964962,0.2706929202901709,Channel subsampling (no SRF),0,0
+15076.7s 770 micasense_no_red_edge,control,4,radiometric,0.5783783783783784,0.4442352785015502,0.1214865465059551,-0.0704029429895005,0.2396067734838894,0.2061922627804423,Channel subsampling (no SRF),0,0
+15076.7s 771 micasense_no_red_edge,control,4,drift+radio,0.6027027027027027,0.4746143890851346,0.0778451874941199,-0.0622183522486394,0.1912755490519692,0.1638463243596459,Channel subsampling (no SRF),0,0
+15076.7s 772 micasense_rededge_mx,uav_multispectral,5,nominal,0.654054054054054,0.5309109512738545,0.3253796972982914,-0.0475472056623815,0.2712285964283089,0.5429123755348522,Channel subsampling (no SRF),0,0
+15076.7s 773 micasense_rededge_mx,uav_multispectral,5,radiometric,0.5945945945945946,0.4608591721267777,0.2406467238918213,-0.0175549610433833,0.1791571497356313,0.3903140313406691,Channel subsampling (no SRF),0,0
+15076.7s 774 micasense_rededge_mx,uav_multispectral,5,drift+radio,0.6189189189189189,0.5236069176781301,0.358664121794918,-0.0802508060935922,0.2009009406217176,0.3885245039844187,Channel subsampling (no SRF),0,0
+15076.7s 775 parrot_sequoia,uav_multispectral,4,nominal,0.6351351351351351,0.4604026317902315,-0.1256600825384026,-0.0742918172602231,0.1589345266029693,-0.0130392265228753,Channel subsampling (no SRF),0,0
+15076.7s 776 parrot_sequoia,uav_multispectral,4,radiometric,0.6378378378378379,0.460508658008658,-0.1748865941563151,-0.0962424437605868,0.1109346298324933,-0.0880514545066664,Channel subsampling (no SRF),0,0
+15076.7s 777 parrot_sequoia,uav_multispectral,4,drift+radio,0.6351351351351351,0.4575285782458543,-0.1538593519574742,-0.0745080861742089,0.0871225698839306,-0.0697721021056967,Channel subsampling (no SRF),0,0
+15076.7s 778 sentinel2a_vnir,satellite,10,nominal,0.5621621621621622,0.4990594622862064,0.4212712360487639,-0.0565705644074299,0.1459610285757108,0.5616843952863966,Channel subsampling (no SRF),0,0
+15076.7s 779 sentinel2a_vnir,satellite,10,radiometric,0.5378378378378378,0.4778669838437902,0.3286358249313644,-0.0604890316679711,0.1675523326008812,0.4043143891728895,Channel subsampling (no SRF),0,0
+15076.7s 780 sentinel2a_vnir,satellite,10,drift+radio,0.5513513513513514,0.4867945612804231,0.2389591380778915,-0.0442458275930242,0.0669200660905067,0.246978681609849,Channel subsampling (no SRF),0,0
+15076.7s 781 random_00,virtual,11,nominal,0.6783783783783783,0.5611820734463185,0.257912960218056,-0.046569879799974,0.3014593584264131,0.4477774755207792,Channel subsampling (no SRF),0,0
+15076.7s 782 random_01,virtual,10,nominal,0.7054054054054054,0.6253509602576851,0.2305828957188719,-0.036258242810375,0.2727522408253023,0.4184497279805708,Channel subsampling (no SRF),0,0
+15076.7s 783 random_02,virtual,4,nominal,0.6918918918918919,0.5741172223182945,0.0269483498716873,-0.0171289137251933,0.2367797890134979,0.2025066407753237,Channel subsampling (no SRF),0,0
+15076.7s 784 random_03,virtual,11,nominal,0.6837837837837838,0.5731845615653711,0.0589947579307074,-0.0554565872008321,0.2649776350736333,0.2513651472342237,Channel subsampling (no SRF),0,0
+15076.7s 785 random_04,virtual,11,nominal,0.6486486486486487,0.5248334190787456,0.1951697835186582,-0.057988602214402,0.2726594277056388,0.4002989949651885,Channel subsampling (no SRF),0,0
+15076.7s 786 random_05,virtual,11,nominal,0.6405405405405405,0.560997150997151,0.2245098737306604,-0.0925993754089158,0.2156675271960576,0.4811589405387714,Channel subsampling (no SRF),0,0
+15076.7s 787 random_06,virtual,4,nominal,0.6297297297297297,0.3775614540294645,-0.3523971508188217,-0.0303492561603777,0.0190421497643336,-0.4564022653336441,Channel subsampling (no SRF),0,0
+15076.7s 788 random_07,virtual,5,nominal,0.7135135135135136,0.5519635831800531,0.2173727099234508,-0.0111165513233835,0.2107492928761161,-0.2320395836183004,Channel subsampling (no SRF),0,0
+15076.7s 789 random_08,virtual,3,nominal,0.6675675675675675,0.4297963572689462,0.0258161966696021,-0.0436987454224586,0.2806061179279254,0.1505323563027427,Channel subsampling (no SRF),0,0
+15076.7s 790 random_09,virtual,12,nominal,0.6891891891891891,0.5723487922699709,0.3585930566767663,-0.0471551405644719,0.2911898584784206,0.4921179401460586,Channel subsampling (no SRF),0,0
+15076.7s 791 random_10,virtual,5,nominal,0.572972972972973,0.4363592369367554,-0.2225036734028618,-0.028327086355824,-0.2974628908104728,-1.1509496720700452,Channel subsampling (no SRF),0,0
+15076.7s 792 random_11,virtual,10,nominal,0.654054054054054,0.5476165126165126,-0.0121961299836637,-0.0510687243000487,0.1983682439105343,0.2479686598176027,Channel subsampling (no SRF),0,0
+15076.7s 793 random_12,virtual,10,nominal,0.6594594594594595,0.6112389184406214,0.3948115689165663,-0.0314098908023305,0.1316806424799614,0.406686305828248,Channel subsampling (no SRF),0,0
+15076.7s 794 random_13,virtual,8,nominal,0.6243243243243243,0.4207289055973267,-0.3570648017622948,-0.0707635197448479,0.1502125964161815,-0.235109611174495,Channel subsampling (no SRF),0,0
+15076.7s 795 random_14,virtual,6,nominal,0.6189189189189189,0.3718390624510387,-0.2969580221743566,-0.0377931935090622,-0.0143024395400255,-0.4115802682861873,Channel subsampling (no SRF),0,0
+15076.7s 796 random_15,virtual,8,nominal,0.6783783783783783,0.5679289291433147,0.4614871410657264,-0.0439359728321102,0.3037145762095006,0.5879928349424748,Channel subsampling (no SRF),0,0
+15076.7s 797 random_16,virtual,12,nominal,0.7351351351351352,0.5676228455030905,0.2721185297126872,-0.0225317985567772,0.2627106670159073,-0.0792339826110393,Channel subsampling (no SRF),0,0
+15076.7s 798 random_17,virtual,10,nominal,0.6378378378378379,0.440891358895946,0.0993306612387195,-0.0961713003176198,0.2327676808530481,0.3707515056535213,Channel subsampling (no SRF),0,0
+15076.7s 799 random_18,virtual,5,nominal,0.5378378378378378,0.3745986514706174,0.3846227858026713,-0.083167171784015,0.0046849584239682,0.1106437178485519,Channel subsampling (no SRF),0,0
+15076.7s 800 random_19,virtual,9,nominal,0.6513513513513514,0.4705894082318658,-0.1568640078321443,-0.0521330786175844,0.2007410473936534,0.0103854967013203,Channel subsampling (no SRF),0,0
+15076.7s 801 dji_p4_multispectral,uav_multispectral,5,drift,0.6909909909909909,0.618113108763636,0.3962292631326541,-0.0443744691525432,0.2057901153990183,0.4150013954310265,Channel subsampling (no SRF),0,0
+15076.7s 802 generic_rgb,rgb,3,drift,0.6072072072072072,0.3657273900344522,-0.2417752457841259,-0.0208773512965403,-0.0058493382156877,-0.330746187437156,Channel subsampling (no SRF),0,0
+15076.7s 803 generic_rgb_nir,rgb_nir,4,drift,0.7549549549549549,0.6906482884781648,0.2981635008829056,-0.0019847046968011,0.316695658710507,0.1307144369225025,Channel subsampling (no SRF),0,0
+15076.7s 804 micasense_no_red_edge,control,4,drift,0.6738738738738738,0.5506176440563854,0.0906082016445401,-0.0582974263108391,0.2695965241183032,0.2914635961619679,Channel subsampling (no SRF),0,0
+15076.7s 805 micasense_rededge_mx,uav_multispectral,5,drift,0.6558558558558558,0.5340262416090028,0.2588944427305997,-0.0456467818545845,0.2634998503577253,0.4493367921685256,Channel subsampling (no SRF),0,0
+15076.7s 806 parrot_sequoia,uav_multispectral,4,drift,0.6378378378378379,0.4567234024400945,-0.1755311600682793,-0.0724911743050064,0.1630832930207208,-0.048972209435292,Channel subsampling (no SRF),0,0
+15076.7s 807 sentinel2a_vnir,satellite,10,drift,0.5378378378378378,0.4858166185555097,0.396115395703671,-0.0576338305913119,0.1197791392354615,0.4932180306211512,Channel subsampling (no SRF),0,0
+15076.7s 808 hyperspectral_204,hyperspectral,204,nominal,0.6785714285714286,0.5813731140370321,0.4990190094754519,0.1207912614118743,0.5165703459190343,0.7245670465301501,Channel subsampling (no SRF),0,1
+15076.7s 809 hyperspectral_204,hyperspectral,204,radiometric,0.6339285714285714,0.5347284987916956,0.4932644369631702,0.1052286089103662,0.49007154647145,0.7071978114808435,Channel subsampling (no SRF),0,1
+15076.7s 810 dji_p4_multispectral,uav_multispectral,5,nominal,0.7946428571428571,0.7198092918477841,0.3953207570546196,0.1676043251295101,0.4569953082369689,0.6127122659218074,Channel subsampling (no SRF),0,1
+15076.7s 811 dji_p4_multispectral,uav_multispectral,5,radiometric,0.6803571428571429,0.6027969773794811,0.3557595560332702,0.1325244694942329,0.3875058842544792,0.5372444266649263,Channel subsampling (no SRF),0,1
+15076.7s 812 dji_p4_multispectral,uav_multispectral,5,drift+radio,0.6678571428571428,0.5950793188712833,0.3242048904086976,0.0940434500686846,0.3625006262237066,0.4939538415992237,Channel subsampling (no SRF),0,1
+15076.7s 813 generic_rgb,rgb,3,nominal,0.3178571428571428,0.217717420838253,0.0126801329135363,-0.2439294854356146,-0.0695870489476482,-0.1610554189775226,Channel subsampling (no SRF),0,1
+15076.7s 814 generic_rgb,rgb,3,radiometric,0.3178571428571428,0.2214829072635485,0.0246187755805078,-0.2378752949437994,-0.0744303822325287,-0.1412697242243958,Channel subsampling (no SRF),0,1
+15076.7s 815 generic_rgb,rgb,3,drift+radio,0.3214285714285714,0.2223562338886463,0.036754308009521,-0.2366417003241541,-0.0726985709168237,-0.1407828953850232,Channel subsampling (no SRF),0,1
+15076.7s 816 generic_rgb_nir,rgb_nir,4,nominal,0.7642857142857142,0.6891167497277435,0.4122968670251863,0.1231588380604908,0.3927968841412649,0.599452322901163,Channel subsampling (no SRF),0,1
+15076.7s 817 generic_rgb_nir,rgb_nir,4,radiometric,0.6875,0.6142226036793161,0.3309452230362203,0.0824543359993759,0.3557409090523631,0.4888134268993349,Channel subsampling (no SRF),0,1
+15076.7s 818 generic_rgb_nir,rgb_nir,4,drift+radio,0.6928571428571428,0.617054779484158,0.3512341072814027,0.0811568976186958,0.3127593601524021,0.4946558106800632,Channel subsampling (no SRF),0,1
+15076.7s 819 micasense_no_red_edge,control,4,nominal,0.6732142857142858,0.5958293518076127,0.3506496671803785,0.1210587863508233,0.3749023461796503,0.5623075003000879,Channel subsampling (no SRF),0,1
+15076.7s 820 micasense_no_red_edge,control,4,radiometric,0.6339285714285714,0.5802555004701792,0.3408009505706088,0.075690882497779,0.3062055998831016,0.5110787260139061,Channel subsampling (no SRF),0,1
+15076.7s 821 micasense_no_red_edge,control,4,drift+radio,0.6535714285714286,0.5810067146413385,0.3369361144846255,0.0978556960142462,0.3359507519588324,0.5038811243017,Channel subsampling (no SRF),0,1
+15076.7s 822 micasense_rededge_mx,uav_multispectral,5,nominal,0.6857142857142857,0.5984590039985711,0.4066866802438106,0.1222728662088925,0.3795984352329096,0.6249791393298415,Channel subsampling (no SRF),0,1
+15076.7s 823 micasense_rededge_mx,uav_multispectral,5,radiometric,0.6357142857142857,0.5640175953079178,0.3965388505604965,0.0642093770063255,0.3424977523835294,0.5836549206639305,Channel subsampling (no SRF),0,1
+15076.7s 824 micasense_rededge_mx,uav_multispectral,5,drift+radio,0.6535714285714286,0.5811193075046979,0.3419974114721961,0.0972608993862481,0.3372849387384701,0.5213786593605572,Channel subsampling (no SRF),0,1
+15076.7s 825 parrot_sequoia,uav_multispectral,4,nominal,0.5821428571428572,0.471609125336959,0.2287831517192059,0.0575554505092938,0.1145751079976806,0.397532115591685,Channel subsampling (no SRF),0,1
+15076.7s 826 parrot_sequoia,uav_multispectral,4,radiometric,0.5660714285714286,0.4667902406442783,0.2112560068316263,0.0205550337965753,0.0795279061800712,0.3425290778211659,Channel subsampling (no SRF),0,1
+15076.7s 827 parrot_sequoia,uav_multispectral,4,drift+radio,0.6071428571428571,0.5148724678111161,0.2302374753680829,0.0377618433198261,0.0724477633681537,0.361587648696226,Channel subsampling (no SRF),0,1
+15076.7s 828 sentinel2a_vnir,satellite,10,nominal,0.7446428571428572,0.6338463522177058,0.4303211401406558,0.1177519635961715,0.479154190348937,0.6534400329187273,Channel subsampling (no SRF),0,1
+15076.7s 829 sentinel2a_vnir,satellite,10,radiometric,0.6839285714285714,0.5707029169716433,0.3845446881827686,0.0654632070042858,0.3916137059064148,0.5842896940165971,Channel subsampling (no SRF),0,1
+15076.7s 830 sentinel2a_vnir,satellite,10,drift+radio,0.6732142857142858,0.5634070753807596,0.3333421103252547,0.0898018468156266,0.4051273368829206,0.511288875419486,Channel subsampling (no SRF),0,1
+15076.7s 831 random_00,virtual,11,nominal,0.7571428571428571,0.6311779702732728,0.4772407972619469,0.1365886379911939,0.4234347096231504,0.6565924796849902,Channel subsampling (no SRF),0,1
+15076.7s 832 random_01,virtual,10,nominal,0.7321428571428571,0.64197948758222,0.3675440193711863,0.1079066528829552,0.3789021272570609,0.4788407697853359,Channel subsampling (no SRF),0,1
+15076.7s 833 random_02,virtual,4,nominal,0.6464285714285715,0.5515267017800823,0.3432672879228488,0.0917931368327528,0.4226067932460559,0.4397892640189531,Channel subsampling (no SRF),0,1
+15076.7s 834 random_03,virtual,11,nominal,0.7553571428571428,0.6387383106435989,0.3913147597156495,0.1116165178227176,0.4111276116090384,0.5080051743524996,Channel subsampling (no SRF),0,1
+15076.7s 835 random_04,virtual,11,nominal,0.7125,0.6399253429897971,0.4574700684569358,0.1177382840988593,0.4279135931979826,0.6708183056927557,Channel subsampling (no SRF),0,1
+15076.7s 836 random_05,virtual,11,nominal,0.7089285714285715,0.618389420249432,0.4119779410196456,0.1251472392362569,0.4947746463853639,0.6002589265583995,Channel subsampling (no SRF),0,1
+15076.7s 837 random_06,virtual,4,nominal,0.3214285714285714,0.2207742048401873,0.0151854794621918,-0.2349594433887345,-0.0419069699484992,-0.2989201314006402,Channel subsampling (no SRF),0,1
+15076.7s 838 random_07,virtual,5,nominal,0.6285714285714286,0.5481091333759125,0.2363061758076323,0.1074441364389641,0.2425626696140261,0.3956729132934752,Channel subsampling (no SRF),0,1
+15076.7s 839 random_08,virtual,3,nominal,0.7321428571428571,0.6169999798121384,0.4048791044531528,0.1265074411429271,0.2900569845151517,0.6333856985549733,Channel subsampling (no SRF),0,1
+15076.7s 840 random_09,virtual,12,nominal,0.6678571428571428,0.5738695106600586,0.4415007379931295,0.152144846057857,0.3504331179798567,0.6684035189406887,Channel subsampling (no SRF),0,1
+15076.7s 841 random_10,virtual,5,nominal,0.4928571428571429,0.3989517612721197,-0.0866310632206155,0.0541402811120151,-0.3524467977377254,-0.2136400294070686,Channel subsampling (no SRF),0,1
+15076.7s 842 random_11,virtual,10,nominal,0.7321428571428571,0.6575227242886723,0.3205715226445897,0.1147782655180982,0.3989711872796062,0.4289226286504268,Channel subsampling (no SRF),0,1
+15076.7s 843 random_12,virtual,10,nominal,0.8017857142857143,0.7089029752963845,0.346752592454688,0.1797969421488383,0.476723163946056,0.558949073416117,Channel subsampling (no SRF),0,1
+15076.7s 844 random_13,virtual,8,nominal,0.6178571428571429,0.5190118730082898,0.3350393217151988,0.083389222784475,0.1518511284013266,0.4808650312012903,Channel subsampling (no SRF),0,1
+15076.7s 845 random_14,virtual,6,nominal,0.3142857142857143,0.2083613865009314,0.0626819437006888,-0.2353919411801224,-0.0753100665516559,-0.101810368549837,Channel subsampling (no SRF),0,1
+15076.7s 846 random_15,virtual,8,nominal,0.7553571428571428,0.6809812138884186,0.3463110141921973,0.1374600248124128,0.3733463078570892,0.5605792421013109,Channel subsampling (no SRF),0,1
+15076.7s 847 random_16,virtual,12,nominal,0.6375,0.5514059992243955,0.3822193589075057,0.1097420352036335,0.3201462914231102,0.5943440177686131,Channel subsampling (no SRF),0,1
+15076.7s 848 random_17,virtual,10,nominal,0.7,0.5982309413642158,0.4090119787200312,0.0754218178471274,0.3190898142842721,0.5927579236927965,Channel subsampling (no SRF),0,1
+15076.7s 849 random_18,virtual,5,nominal,0.4982142857142857,0.3857082784822369,0.3349721650346159,-0.029798911490307,0.0866988330095166,0.5705234198114548,Channel subsampling (no SRF),0,1
+15076.7s 850 random_19,virtual,9,nominal,0.7071428571428572,0.6025213464308603,0.3639216837218592,0.105800511698709,0.3040073584169599,0.4913861285223672,Channel subsampling (no SRF),0,1
+15076.7s 851 dji_p4_multispectral,uav_multispectral,5,drift,0.780952380952381,0.7015615224571343,0.3827806926722156,0.1642375187385674,0.4546983798927327,0.5940676389671596,Channel subsampling (no SRF),0,1
+15076.7s 852 generic_rgb,rgb,3,drift,0.319047619047619,0.2189567687631742,0.0282400281079215,-0.2387201799995236,-0.0698085575001038,-0.1275919449539492,Channel subsampling (no SRF),0,1
+15076.7s 853 generic_rgb_nir,rgb_nir,4,drift,0.7607142857142857,0.6780079890438696,0.4141840143708885,0.1257240768637218,0.3951595477879127,0.604120042111098,Channel subsampling (no SRF),0,1
+15076.7s 854 micasense_no_red_edge,control,4,drift,0.6749999999999999,0.6023149042824344,0.3559131045654939,0.1254042349174371,0.3879056918468366,0.5675056078582238,Channel subsampling (no SRF),0,1
+15076.7s 855 micasense_rededge_mx,uav_multispectral,5,drift,0.6875,0.6106081678248007,0.3959776265220241,0.1239187084580457,0.3900378035665325,0.6076355497833213,Channel subsampling (no SRF),0,1
+15076.7s 856 parrot_sequoia,uav_multispectral,4,drift,0.5898809523809524,0.4795098503920569,0.2651603452115647,0.0637631613282281,0.1298333341051007,0.4306536519766594,Channel subsampling (no SRF),0,1
+15076.7s 857 sentinel2a_vnir,satellite,10,drift,0.7392857142857143,0.6391845683145102,0.4072197312147511,0.1164268913071916,0.4734586147235295,0.6264984919572333,Channel subsampling (no SRF),0,1
+15076.7s 858 
+15080.4s 859 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+15080.4s 860 cells[i][c] = re.sub('\\\\\|', '|', cell)
+15080.7s 861 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+15080.7s 862 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+15082.8s 863 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+15082.9s 864 [NbConvertApp] Writing 114362 bytes to __notebook__.ipynb
+15085.5s 865 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+15086.3s 866 [NbConvertApp] Writing 381272 bytes to __results__.html

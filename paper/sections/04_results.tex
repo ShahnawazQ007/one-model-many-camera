@@ -191,11 +191,30 @@ seeds). $^\S$Trained on simulated MicaSense bands. $^\ast$Trained on labelled re
 
 \subsection{Physically simulated cameras versus generic augmentation}
 \label{sec:ablation1d}
-Table~\ref{tab:ablation1d} separates the components of SVCT on the two spectral datasets (fruit- and leaf-grouped
-five-fold cross-validation, three seeds, 15 paired runs per comparison). Calibration errors alone do not transfer to
-broad-band cameras (fruit accuracy 0.460, Estrada crop accuracy 0.519): exposure to many band layouts is the
-essential ingredient. Among the ways of providing that exposure, physically simulated cameras are clearly superior to
-physics-free channel subsampling. On broad-band cameras SVCT is better in 15 of 15 paired runs for every task on both
+\textbf{HyperLeaf images.} Table~\ref{tab:ablationhl} compares the training distributions on the main benchmark
+with the same five folds. Calibration errors alone leave the model camera-bound (cultivar accuracy 0.364 on the
+unseen cameras), so exposure to many band layouts is the essential ingredient. Physically simulated cameras provide
+that exposure better than physics-free channel subsampling: with the same interpolation model, SVCT is ahead in 5 of
+5 folds for cultivar accuracy ($+0.089$; paired $p=0.020$, corrected $p=0.068$) and fertilizer $R^2$ ($+0.103$), and in 4 of 5 for grain
+weight; under drift and calibration error the cultivar gain is $+0.086$ (5 of 5 folds, corrected $p=0.038$).
+$\Phi_{PSII}$ is predicted equally well by both (0.286 and 0.287). SVCT is also markedly more stable across folds
+(standard deviation of cultivar accuracy 0.040 vs.\ 0.081; fertilizer $R^2$ 0.052 vs.\ 0.140), and it preserves the
+original hyperspectral camera far better (cultivar accuracy 0.674 and 0.749 vs.\ 0.590 with channel subsampling).
+
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{What makes SVCT work on HyperLeaf2024: training alternatives with the same model, settings and plot-grouped
+five folds (mean $\pm$ s.d.\ over folds of the mean over the seven unseen cameras; last column: the original
+hyperspectral camera). Bold: best among the augmented models.}
+\label{tab:ablationhl}
+\resizebox{\linewidth}{!}{\input{tables/tab_ablation_hl}}
+\end{table}
+
+\textbf{Spectral datasets.} Table~\ref{tab:ablation1d} separates the components of SVCT on the two spectral datasets (fruit- and leaf-grouped
+five-fold cross-validation, three seeds, 15 paired runs per comparison). The same pattern holds with more paired runs. Calibration errors
+alone do not transfer to broad-band cameras (fruit accuracy 0.460, Estrada crop accuracy 0.519), and physically
+simulated cameras are clearly superior to physics-free channel subsampling. On broad-band cameras SVCT is better in 15 of 15 paired runs for every task on both
 datasets: fruit accuracy $+0.083$, sugar $R^2$ $+0.215$ and firmness $R^2$ $+0.544$ on DeepHS (corrected
 $p\le0.025$), and crop accuracy $+0.032$, chlorophyll $R^2$ $+0.061$ and water $R^2$ $+0.050$ on Estrada (corrected
 $p\le0.0004$). With wavelength tokens, the configuration of any-sensor foundation models, SVCT beats channel

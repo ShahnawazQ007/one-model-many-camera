@@ -1,0 +1,308 @@
+{
+ "nominal": {
+  "204-band baseline": {
+   "cultivar_acc": 0.383,
+   "Fertilizer_R2": -0.018,
+   "GrainWeight_R2": -0.364,
+   "PhiPS2_R2": -0.324
+  },
+  "Calibration errors only": {
+   "cultivar_acc": 0.364,
+   "Fertilizer_R2": 0.077,
+   "GrainWeight_R2": 0.008,
+   "PhiPS2_R2": -0.039
+  },
+  "Channel subsampling (no SRF)": {
+   "cultivar_acc": 0.634,
+   "Fertilizer_R2": 0.427,
+   "GrainWeight_R2": 0.351,
+   "PhiPS2_R2": 0.287
+  },
+  "SVCT (interp)": {
+   "cultivar_acc": 0.723,
+   "Fertilizer_R2": 0.53,
+   "GrainWeight_R2": 0.398,
+   "PhiPS2_R2": 0.286
+  },
+  "SVCT (wavelength stem)": {
+   "cultivar_acc": 0.722,
+   "Fertilizer_R2": 0.554,
+   "GrainWeight_R2": 0.41,
+   "PhiPS2_R2": 0.325
+  }
+ },
+ "nominal|SVCT (interp)|Channel subsampling (no SRF)|cultivar_acc": {
+  "gain": 0.089,
+  "wins": "5/5",
+  "p": 0.0204,
+  "p_corr": 0.0679
+ },
+ "nominal|SVCT (interp)|Channel subsampling (no SRF)|Fertilizer_R2": {
+  "gain": 0.103,
+  "wins": "5/5",
+  "p": 0.0792,
+  "p_corr": 0.1935
+ },
+ "nominal|SVCT (interp)|Channel subsampling (no SRF)|GrainWeight_R2": {
+  "gain": 0.047,
+  "wins": "4/5",
+  "p": 0.1637,
+  "p_corr": 0.3196
+ },
+ "nominal|SVCT (interp)|Channel subsampling (no SRF)|PhiPS2_R2": {
+  "gain": -0.001,
+  "wins": "1/5",
+  "p": 0.9823,
+  "p_corr": 0.9882
+ },
+ "nominal|SVCT (interp)|Calibration errors only|cultivar_acc": {
+  "gain": 0.358,
+  "wins": "5/5",
+  "p": 0.0013,
+  "p_corr": 0.006
+ },
+ "nominal|SVCT (interp)|Calibration errors only|Fertilizer_R2": {
+  "gain": 0.452,
+  "wins": "5/5",
+  "p": 0.0058,
+  "p_corr": 0.023
+ },
+ "nominal|SVCT (interp)|Calibration errors only|GrainWeight_R2": {
+  "gain": 0.39,
+  "wins": "5/5",
+  "p": 0.0056,
+  "p_corr": 0.0226
+ },
+ "nominal|SVCT (interp)|Calibration errors only|PhiPS2_R2": {
+  "gain": 0.326,
+  "wins": "5/5",
+  "p": 0.0022,
+  "p_corr": 0.0095
+ },
+ "nominal|SVCT (wavelength stem)|Channel subsampling (no SRF)|cultivar_acc": {
+  "gain": 0.088,
+  "wins": "5/5",
+  "p": 0.0564,
+  "p_corr": 0.1509
+ },
+ "nominal|SVCT (wavelength stem)|Channel subsampling (no SRF)|Fertilizer_R2": {
+  "gain": 0.127,
+  "wins": "5/5",
+  "p": 0.0391,
+  "p_corr": 0.1142
+ },
+ "nominal|SVCT (wavelength stem)|Channel subsampling (no SRF)|GrainWeight_R2": {
+  "gain": 0.058,
+  "wins": "4/5",
+  "p": 0.162,
+  "p_corr": 0.3173
+ },
+ "nominal|SVCT (wavelength stem)|Channel subsampling (no SRF)|PhiPS2_R2": {
+  "gain": 0.038,
+  "wins": "3/5",
+  "p": 0.4356,
+  "p_corr": 0.5949
+ },
+ "nominal|SVCT (wavelength stem)|Calibration errors only|cultivar_acc": {
+  "gain": 0.357,
+  "wins": "5/5",
+  "p": 0.0002,
+  "p_corr": 0.0009
+ },
+ "nominal|SVCT (wavelength stem)|Calibration errors only|Fertilizer_R2": {
+  "gain": 0.476,
+  "wins": "5/5",
+  "p": 0.0053,
+  "p_corr": 0.0213
+ },
+ "nominal|SVCT (wavelength stem)|Calibration errors only|GrainWeight_R2": {
+  "gain": 0.402,
+  "wins": "5/5",
+  "p": 0.0024,
+  "p_corr": 0.0102
+ },
+ "nominal|SVCT (wavelength stem)|Calibration errors only|PhiPS2_R2": {
+  "gain": 0.364,
+  "wins": "5/5",
+  "p": 0.0004,
+  "p_corr": 0.0018
+ },
+ "drift+radio": {
+  "204-band baseline": {
+   "cultivar_acc": 0.366,
+   "Fertilizer_R2": -0.32,
+   "GrainWeight_R2": -0.702,
+   "PhiPS2_R2": -0.473
+  },
+  "Calibration errors only": {
+   "cultivar_acc": 0.366,
+   "Fertilizer_R2": -0.14,
+   "GrainWeight_R2": -0.205,
+   "PhiPS2_R2": -0.217
+  },
+  "Channel subsampling (no SRF)": {
+   "cultivar_acc": 0.613,
+   "Fertilizer_R2": 0.348,
+   "GrainWeight_R2": 0.293,
+   "PhiPS2_R2": 0.242
+  },
+  "SVCT (interp)": {
+   "cultivar_acc": 0.699,
+   "Fertilizer_R2": 0.481,
+   "GrainWeight_R2": 0.348,
+   "PhiPS2_R2": 0.25
+  },
+  "SVCT (wavelength stem)": {
+   "cultivar_acc": 0.698,
+   "Fertilizer_R2": 0.44,
+   "GrainWeight_R2": 0.33,
+   "PhiPS2_R2": 0.287
+  }
+ },
+ "drift+radio|SVCT (interp)|Channel subsampling (no SRF)|cultivar_acc": {
+  "gain": 0.086,
+  "wins": "5/5",
+  "p": 0.0103,
+  "p_corr": 0.0383
+ },
+ "drift+radio|SVCT (interp)|Channel subsampling (no SRF)|Fertilizer_R2": {
+  "gain": 0.133,
+  "wins": "4/5",
+  "p": 0.1363,
+  "p_corr": 0.2826
+ },
+ "drift+radio|SVCT (interp)|Channel subsampling (no SRF)|GrainWeight_R2": {
+  "gain": 0.055,
+  "wins": "4/5",
+  "p": 0.2077,
+  "p_corr": 0.3735
+ },
+ "drift+radio|SVCT (interp)|Channel subsampling (no SRF)|PhiPS2_R2": {
+  "gain": 0.008,
+  "wins": "2/5",
+  "p": 0.8706,
+  "p_corr": 0.9134
+ },
+ "drift+radio|SVCT (interp)|Calibration errors only|cultivar_acc": {
+  "gain": 0.333,
+  "wins": "5/5",
+  "p": 0.0018,
+  "p_corr": 0.0078
+ },
+ "drift+radio|SVCT (interp)|Calibration errors only|Fertilizer_R2": {
+  "gain": 0.621,
+  "wins": "5/5",
+  "p": 0.0015,
+  "p_corr": 0.0065
+ },
+ "drift+radio|SVCT (interp)|Calibration errors only|GrainWeight_R2": {
+  "gain": 0.553,
+  "wins": "5/5",
+  "p": 0.0087,
+  "p_corr": 0.0332
+ },
+ "drift+radio|SVCT (interp)|Calibration errors only|PhiPS2_R2": {
+  "gain": 0.467,
+  "wins": "5/5",
+  "p": 0.0112,
+  "p_corr": 0.0411
+ },
+ "drift+radio|SVCT (wavelength stem)|Channel subsampling (no SRF)|cultivar_acc": {
+  "gain": 0.085,
+  "wins": "5/5",
+  "p": 0.0453,
+  "p_corr": 0.1279
+ },
+ "drift+radio|SVCT (wavelength stem)|Channel subsampling (no SRF)|Fertilizer_R2": {
+  "gain": 0.092,
+  "wins": "4/5",
+  "p": 0.1593,
+  "p_corr": 0.3138
+ },
+ "drift+radio|SVCT (wavelength stem)|Channel subsampling (no SRF)|GrainWeight_R2": {
+  "gain": 0.038,
+  "wins": "3/5",
+  "p": 0.4948,
+  "p_corr": 0.6432
+ },
+ "drift+radio|SVCT (wavelength stem)|Channel subsampling (no SRF)|PhiPS2_R2": {
+  "gain": 0.045,
+  "wins": "3/5",
+  "p": 0.4585,
+  "p_corr": 0.6139
+ },
+ "drift+radio|SVCT (wavelength stem)|Calibration errors only|cultivar_acc": {
+  "gain": 0.332,
+  "wins": "5/5",
+  "p": 0.0003,
+  "p_corr": 0.0014
+ },
+ "drift+radio|SVCT (wavelength stem)|Calibration errors only|Fertilizer_R2": {
+  "gain": 0.58,
+  "wins": "5/5",
+  "p": 0.0008,
+  "p_corr": 0.0035
+ },
+ "drift+radio|SVCT (wavelength stem)|Calibration errors only|GrainWeight_R2": {
+  "gain": 0.535,
+  "wins": "5/5",
+  "p": 0.0058,
+  "p_corr": 0.0232
+ },
+ "drift+radio|SVCT (wavelength stem)|Calibration errors only|PhiPS2_R2": {
+  "gain": 0.504,
+  "wins": "5/5",
+  "p": 0.0056,
+  "p_corr": 0.0223
+ },
+ "orig": {
+  "204-band baseline": {
+   "cultivar_acc": 0.765,
+   "Fertilizer_R2": 0.829,
+   "GrainWeight_R2": 0.629,
+   "PhiPS2_R2": 0.508
+  },
+  "Calibration errors only": {
+   "cultivar_acc": 0.745,
+   "Fertilizer_R2": 0.798,
+   "GrainWeight_R2": 0.605,
+   "PhiPS2_R2": 0.44
+  },
+  "Channel subsampling (no SRF)": {
+   "cultivar_acc": 0.59,
+   "Fertilizer_R2": 0.63,
+   "GrainWeight_R2": 0.535,
+   "PhiPS2_R2": 0.398
+  },
+  "SVCT (interp)": {
+   "cultivar_acc": 0.674,
+   "Fertilizer_R2": 0.669,
+   "GrainWeight_R2": 0.566,
+   "PhiPS2_R2": 0.345
+  },
+  "SVCT (wavelength stem)": {
+   "cultivar_acc": 0.749,
+   "Fertilizer_R2": 0.349,
+   "GrainWeight_R2": 0.229,
+   "PhiPS2_R2": 0.125
+  }
+ },
+ "random": {
+  "Calibration errors only": {
+   "cultivar_acc": 0.354,
+   "Fertilizer_R2": -0.016
+  },
+  "Channel subsampling (no SRF)": {
+   "cultivar_acc": 0.628,
+   "Fertilizer_R2": 0.31
+  },
+  "SVCT (interp)": {
+   "cultivar_acc": 0.674,
+   "Fertilizer_R2": 0.343
+  },
+  "SVCT (wavelength stem)": {
+   "cultivar_acc": 0.674,
+   "Fertilizer_R2": 0.369
+  }
+ }
+}

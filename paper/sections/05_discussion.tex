@@ -31,7 +31,8 @@ on exact response curves.
 $+0.34$, fertilizer $R^2$ $+0.55$) come from defining the augmentation family by sensor physics rather than by
 heuristics, and the ablation confirms that the physics matters: generic calibration noise does not transfer to
 broad-band cameras, and physics-free channel subsampling is beaten on broad-band cameras in 15 of 15 paired runs on every task of
-both spectral datasets (Section~\ref{sec:ablation1d}). The gains are obtained with empirical risk minimisation, which remains the method to beat in domain
+both spectral datasets and in 5 of 5 folds for cultivar and fertilizer on HyperLeaf images, with half the
+fold-to-fold variation (Section~\ref{sec:ablation1d}). The gains are obtained with empirical risk minimisation, which remains the method to beat in domain
 generalisation when model selection is done correctly \citep{gulrajani2021search}. A recipe that needs no new
 architecture, no target data and no pre-training is easy to adopt in existing plant phenotyping pipelines.
 

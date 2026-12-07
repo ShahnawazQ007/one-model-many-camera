@@ -157,8 +157,10 @@ token of its value and the Fourier features above with 8 frequencies, a shared t
 pooling over bands, then a 256-unit layer), trained only on the original sensor; MicaSense digital
 numbers are converted to reflectance by a per-band empirical line fitted on training leaves.
 
-\textbf{Augmentation baselines.} To test which part of SVCT carries the effect, the two spectral datasets are also
-trained with four alternatives that share every other setting: no augmentation; \emph{calibration errors only}
+\textbf{Augmentation baselines.} To test which part of SVCT carries the effect, models are also trained with
+alternatives that share every other setting. On HyperLeaf, the interpolation model is trained with \emph{calibration
+errors only} and with \emph{channel subsampling}, using the final SVCT settings and the same five folds. The two
+spectral datasets are trained with four alternatives: no augmentation; \emph{calibration errors only}
 (gain, offset and noise on the full spectrum, no virtual cameras); \emph{channel subsampling} (with the same
 $p_{\text{full}}$, 3--12 randomly chosen native narrow bands of the training sensor are kept, without spectral-response
 integration, plus the same calibration errors); and \emph{SVCT without calibration errors}. Channel subsampling is the

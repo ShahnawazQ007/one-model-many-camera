@@ -17,7 +17,7 @@ cultivar accuracy on the unseen cameras from 0.38 to 0.72 and fertilizer $R^2$ f
 every trait in every fold (corrected $p\le0.023$ for cultivar and fertilizer), and keeps 0.70 accuracy under band drift
 and calibration error. A standard ResNet18 with interpolated bands performs as well as a wavelength-conditioned stem, and
 physically simulated cameras beat physics-free channel subsampling, the training principle of any-sensor foundation
-models, in 15 of 15 paired runs on broad-band cameras. On a real second hyperspectral camera (fruit, Specim FX10
+models, on all three datasets. On a real second hyperspectral camera (fruit, Specim FX10
 $\rightarrow$ Corning microHSI 410), SVCT trained only on FX10 predicts sugar content as accurately as a model trained on
 labelled Corning data ($R^2$ 0.794 vs.\ 0.793) and raises fruit-type accuracy from 0.838 to 0.971. SVCT makes a
 standard pretrained CNN camera-agnostic without large-scale pre-training.
@@ -34,7 +34,7 @@ spectral configuration shift \sep domain randomization \sep hyperspectral imagin
 \item Training with random physically simulated cameras: one model for unseen cameras.
 \item Cultivar accuracy 0.72 vs.\ 0.38 on seven unseen cameras, in 5 of 5 CV folds.
 \item On a real second camera, sugar prediction matches a camera-specific model.
-\item Physics-based cameras beat channel subsampling in 15 of 15 paired runs.
+\item Physically simulated cameras beat channel subsampling on all three datasets.
 \item Standard ResNet18, no large-scale pre-training; open code and benchmark.
 \end{itemize}
 
