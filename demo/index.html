@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnyCam: one model, any camera</title>
+<style>
+  :root{
+    --blue:#2E3092; --navy:#1E2063; --tint:#E8EAF6; --tint2:#F4F5FB; --ink:#1F1F24; --muted:#5A5B66;
+    --line:#D9DBEA; --good:#1B8A5A; --bad:#B3261E; --warn:#B55A00; --bg:#FFFFFF; --card:#FFFFFF;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  header{background:var(--navy);color:#fff;padding:22px 28px 20px}
+  header .row{max-width:1240px;margin:0 auto;display:flex;gap:24px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+  header h1{margin:0;font-size:26px;letter-spacing:.3px;font-weight:700}
+  header p{margin:6px 0 0;color:#C9CCF0;max-width:720px}
+  header .tag{font-size:12px;color:#C9CCF0;text-align:right}
+  main{max-width:1240px;margin:0 auto;padding:22px 28px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:22px}
+  @media (max-width:980px){main{grid-template-columns:1fr}}
+  section.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  h2{font-size:13px;letter-spacing:.8px;text-transform:uppercase;color:var(--blue);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  h2 .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-size:12px;letter-spacing:0}
+  .leaves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .leaf{border:1.5px solid var(--line);border-radius:9px;padding:6px;cursor:pointer;background:#fff;text-align:left}
+  .leaf:hover{border-color:#9EA3D6}
+  .leaf.sel{border-color:var(--blue);background:var(--tint2);box-shadow:0 0 0 2px var(--tint)}
+  .leaf canvas{width:100%;height:auto;display:block;border-radius:4px;background:#fff;image-rendering:pixelated}
+  .leaf .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+  .leaf .meta b{color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;color:var(--ink)}
+  .chip:hover{border-color:#9EA3D6}
+  .chip.sel{background:var(--blue);border-color:var(--blue);color:#fff}
+  .chip small{opacity:.75}
+  .custom{margin-top:10px;display:none}
+  .custom.on{display:block}
+  table.bands{width:100%;border-collapse:collapse;font-size:13px}
+  table.bands th{color:var(--muted);font-weight:600;text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+  table.bands td{padding:3px 6px}
+  table.bands input{width:90px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;font:inherit}
+  .btn{border:0;border-radius:8px;padding:8px 14px;font:600 14px/1 inherit;cursor:pointer;background:var(--tint);color:var(--blue)}
+  .btn.primary{background:var(--blue);color:#fff;padding:11px 18px;font-size:15px}
+  .btn:disabled{opacity:.5;cursor:default}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted);padding:5px 9px;font-size:12px}
+  .opts{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+  .opts label{display:flex;align-items:center;gap:6px;cursor:pointer}
+  .err{color:var(--bad);font-size:13px;margin-top:6px;min-height:1em}
+  svg text{font-family:inherit}
+  .viewwrap{margin-top:12px}
+  .viewwrap canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;image-rendering:pixelated;background:#fff}
+  .bandtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-top:10px}
+  .bandtiles figure{margin:0}
+  .bandtiles canvas{width:100%;height:auto;display:block;border-radius:4px;image-rendering:pixelated;background:#000}
+  .bandtiles figcaption{font-size:11px;color:var(--muted);margin-top:2px;font-family:var(--mono)}
+  .caption{font-size:12px;color:var(--muted);margin-top:6px}
+  .results{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:640px){.results{grid-template-columns:1fr}}
+  .res{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+  .res.svct{background:var(--tint2);border-color:#C9CCE8}
+  .res h3{margin:0 0 2px;font-size:15px}
+  .res .sub{font-size:12px;color:var(--muted);margin-bottom:10px}
+  .verdict{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;margin:4px 0 8px}
+  .pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 9px;color:#fff}
+  .pill.ok{background:var(--good)} .pill.no{background:var(--bad)}
+  .bar{display:grid;grid-template-columns:78px 1fr 46px;align-items:center;gap:8px;font-size:12.5px;margin:3px 0}
+  .bar .track{height:10px;background:#ECEDF5;border-radius:5px;overflow:hidden}
+  .bar .fill{height:100%;background:#9EA3D6;border-radius:5px}
+  .bar.top .fill{background:var(--blue)}
+  .bar.truth .lab{font-weight:700}
+  .bar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  table.traits{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px}
+  table.traits th,table.traits td{padding:4px 4px;border-top:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+  table.traits th:first-child,table.traits td:first-child{text-align:left}
+  table.traits th{color:var(--muted);font-weight:600;border-top:0}
+  .measured{margin-top:10px;font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
+  .measured b{color:var(--ink)}
+  .status{font-size:13px;color:var(--muted);margin-left:10px}
+  .spin{display:inline-block;width:14px;height:14px;border:2px solid var(--tint);border-top-color:var(--blue);border-radius:50%;animation:s 0.8s linear infinite;vertical-align:-2px;margin-right:6px}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .how{grid-column:1/-1}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;font-size:13px}
+  @media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+  .steps div{background:var(--tint2);border-radius:8px;padding:10px 12px}
+  .steps b{display:block;color:var(--blue);margin-bottom:2px}
+  footer{max-width:1240px;margin:0 auto;padding:0 28px 30px;font-size:12px;color:var(--muted)}
+  .empty{color:var(--muted);font-size:14px;padding:18px 4px}
+  code{font-family:var(--mono);font-size:12px;background:var(--tint2);padding:1px 4px;border-radius:4px}
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <div>
+      <h1>AnyCam &mdash; one model, any camera</h1>
+      <p>Pick a wheat leaf and a camera. The page simulates what that camera would record and runs two trained models in your browser: the usual 204-band model and the same network trained with Stochastic Virtual Camera Training (SVCT).</p>
+    </div>
+    <div class="tag">HyperLeaf2024 &middot; ResNet18 &middot; runs locally, nothing is uploaded<br>Shahnawaz Qureshi &middot; Sukkur IBA University</div>
+  </div>
+</header>
+
+<main>
+  <div style="display:flex;flex-direction:column;gap:22px">
+    <section class="panel">
+      <h2><span class="n">1</span>Choose a leaf</h2>
+      <div class="leaves" id="leaves"><div class="empty"><span class="spin"></span>Loading leaves&hellip;</div></div>
+      <div class="caption">Leaves from the official test plots, never used in training. RGB rendering of the 204-band image (640 / 550 / 460 nm).</div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="n">2</span>Choose a camera</h2>
+      <div class="chips" id="cams"></div>
+      <div class="custom" id="custom">
+        <table class="bands" id="bandtable">
+          <thead><tr><th>Band</th><th>Centre (nm)</th><th>Width, FWHM (nm)</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn ghost" id="addband">+ Add band</button>
+          <button class="btn ghost" id="randcam">Random camera</button>
+        </div>
+      </div>
+      <div class="opts">
+        <label><input type="checkbox" id="calib"> Add calibration error (gain, offset, noise)</label>
+        <button class="btn ghost" id="redraw" disabled>New draw</button>
+      </div>
+      <div class="err" id="camerr"></div>
+      <svg id="srf" viewBox="0 0 560 190" width="100%" role="img" aria-label="Camera bands over the leaf spectrum"></svg>
+      <div class="caption">Grey: mean spectrum of the selected leaf. Blue: the camera's band responses (Gaussian, from centre and width).</div>
+    </section>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:22px">
+    <section class="panel">
+      <h2><span class="n">3</span>What the camera records</h2>
+      <div class="viewwrap"><canvas id="view"></canvas></div>
+      <div class="caption" id="viewcap"></div>
+      <div class="bandtiles" id="tiles"></div>
+    </section>
+
+    <section class="panel">
+      <h2><span class="n">4</span>Predictions <button class="btn primary" id="run" style="margin-left:auto" disabled>Run both models</button></h2>
+      <div id="status" class="status"></div>
+      <div id="out"><div class="empty">Choose a leaf and a camera, then run the models.</div></div>
+    </section>
+  </div>
+
+  <section class="panel how">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><b>1. Camera bands</b>Each band is a Gaussian response with the published centre and width.</div>
+      <div><b>2. Simulate</b>The camera image is y = M x: a weighted average of the leaf's 204 narrow bands.</div>
+      <div><b>3. Calibration error</b>Optional per-band gain 0.8&ndash;1.25, offset &plusmn;0.02 and noise at 20&ndash;50 dB SNR.</div>
+      <div><b>4. Back to 204</b>Bands are interpolated to the 204 training wavelengths and normalised.</div>
+      <div><b>5. Predict</b>Both ResNet18 models read the same input; only their training differs.</div>
+    </div>
+  </section>
+</main>
+<footer>
+  The 204-band model was trained only on the full hyperspectral camera; the SVCT model saw a new random virtual camera in every mini-batch, with the seven camera profiles above held out. Both were trained on the HyperLeaf2024 official split; weights are stored as 8-bit integers. Code: <a href="https://github.com/ShahnawazQ007/one-model-many-camera">github.com/ShahnawazQ007/one-model-many-camera</a>.
+</footer>
+
+<script>
+// ---------------------------------------------------------------- configuration
+const ORT_BASE = (window.ANYCAM_ORT_BASE) || "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
+const CAM_ORDER = ["generic_rgb","generic_rgb_nir","dji_p4_multispectral","micasense_rededge_mx","micasense_no_red_edge","parrot_sequoia","sentinel2a_vnir"];
+const CAM_LABEL = {generic_rgb:"Phone RGB",generic_rgb_nir:"RGB + NIR",dji_p4_multispectral:"DJI P4 Multispectral",
+  micasense_rededge_mx:"MicaSense RedEdge",micasense_no_red_edge:"MicaSense, no red edge",parrot_sequoia:"Parrot Sequoia",
+  sentinel2a_vnir:"Sentinel-2",hyperspectral_204:"Full 204-band camera",custom:"Custom bands"};
+const TRAIT_LABEL = {Fertilizer:"Fertilizer level",PhiPS2:"ΦPSII",GrainWeight:"Grain weight",Gsw:"Stomatal conductance"};
+const TRAIT_ORDER = ["Fertilizer","PhiPS2","GrainWeight","Gsw"];
+const FWHM_TO_SIGMA = 1/(2*Math.sqrt(2*Math.log(2)));
+
+const S = {meta:null, leaves:{}, leafId:null, cam:"generic_rgb", custom:[[460,80],[540,80],[610,70]],
+           calib:false, seed:1, sessions:{}, ort:null, lastInput:null};
+const $ = id => document.getElementById(id);
+
+// ---------------------------------------------------------------- loading
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error("could not load "+src));document.head.appendChild(s);});}
+
+async function gunzip(buf){
+  const ds = new DecompressionStream("gzip");
+  const stream = new Blob([buf]).stream().pipeThrough(ds);
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+async function loadLeaf(entry){
+  const r = await fetch(entry.file); if(!r.ok) throw new Error("leaf "+entry.id);
+  const u8 = await gunzip(await r.arrayBuffer());
+  const hdr = new Uint32Array(u8.buffer, 0, 3); const H=hdr[0], W=hdr[1], P=hdr[2];
+  const mask = u8.slice(12, 12+H*W);
+  const raw = new Uint16Array(u8.buffer.slice(12+H*W, 12+H*W+P*204*2));
+  const x = new Float32Array(P*204); for(let i=0;i<x.length;i++) x[i]=raw[i]/65535;   // (P,204) reflectance
+  const idx = new Int32Array(P); let k=0; for(let i=0;i<H*W;i++) if(mask[i]) idx[k++]=i;
+  let r0=H,r1=0,c0=W,c1=0; for(const i of idx){const r=(i/W)|0, c=i%W; if(r<r0)r0=r; if(r>r1)r1=r; if(c<c0)c0=c; if(c>c1)c1=c;}
+  const box={r0:Math.max(0,r0-2), c0:Math.max(0,c0-3)}; box.h=Math.min(H,r1+3)-box.r0; box.w=Math.min(W,c1+4)-box.c0;
+  const mean = new Float64Array(204); for(let p=0;p<P;p++) for(let c=0;c<204;c++) mean[c]+=x[p*204+c]; for(let c=0;c<204;c++) mean[c]/=P;
+  return {H,W,P,idx,x,mean,entry,box};
+}
+
+// ---------------------------------------------------------------- camera physics (mirrors anycam/simulate.py, camera_tf.py, svct.py)
+function erf(x){const t=1/(1+0.3275911*Math.abs(x));const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return x>=0?y:-y;}
+function coverage(wl,c,f){const step=median(diff(wl));const lo=wl[0]-step/2, hi=wl[wl.length-1]+step/2;const s=Math.max(f*FWHM_TO_SIGMA,1e-6);const cdf=v=>0.5*(1+erf((v-c)/(s*Math.SQRT2)));return cdf(hi)-cdf(lo);}
+function diff(a){const d=[];for(let i=1;i<a.length;i++)d.push(a[i]-a[i-1]);return d;}
+function median(a){const b=[...a].sort((p,q)=>p-q);const m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2;}
+function srfMatrix(wl, bands){
+  return bands.map(([c,f],i)=>{
+    const cov = coverage(wl,c,f);
+    if(cov<0.9) throw new Error(`Band ${i+1} (${c} nm, FWHM ${f} nm) lies mostly outside the leaf camera's range (${Math.round(wl[0])}–${Math.round(wl[wl.length-1])} nm).`);
+    const s=Math.max(f*FWHM_TO_SIGMA,1e-6); let w=wl.map(l=>Math.exp(-0.5*((l-c)/s)**2)); let sum=w.reduce((p,q)=>p+q,0);
+    if(sum<1e-8){w=wl.map(()=>0);let best=0;wl.forEach((l,j)=>{if(Math.abs(l-c)<Math.abs(wl[best]-c))best=j;});w[best]=1;sum=1;}
+    return Float64Array.from(w.map(v=>v/sum));
+  });
+}
+function backToFull(wl, centres){
+  const B=centres.length, order=[...centres.keys()].sort((a,b)=>centres[a]-centres[b]); const cs=order.map(i=>centres[i]);
+  const Wm=wl.map(()=>new Float64Array(B));
+  wl.forEach((lam,i)=>{
+    if(B===1||lam<=cs[0]) Wm[i][order[0]]=1;
+    else if(lam>=cs[B-1]) Wm[i][order[B-1]]=1;
+    else{ let k=0; while(k<B&&cs[k]<lam)k++; k-=1;      // np.searchsorted(side='left') - 1
+      const lo=order[k], hi=order[k+1]; const t=(lam-centres[lo])/(centres[hi]-centres[lo]); Wm[i][lo]=1-t; Wm[i][hi]=t; }
+  });
+  return Wm;
+}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function gauss(r){let u=0,v=0;while(u===0)u=r();while(v===0)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);}
+
+function currentBands(){
+  const m=S.meta;
+  if(S.cam==="hyperspectral_204") return null;
+  if(S.cam==="custom") return S.custom.map(([c,f])=>[+c,+f]);
+  return m.cameras[S.cam].bands.map(b=>[b.center,b.fwhm]);
+}
+
+// camera bands for every leaf pixel: returns {B, y: Float32Array(P*B), centres}
+function simulate(leaf){
+  const wl=S.meta.wavelengths, bands=currentBands();
+  const P=leaf.P, x=leaf.x;
+  let B, y, centres;
+  if(!bands){ B=204; y=new Float32Array(x); centres=wl.slice(); }
+  else{
+    const cs=bands.map(b=>b[0]); if(new Set(cs).size!==cs.length) throw new Error("Two bands have the same centre; give each band its own centre.");
+    if(bands.some(([c,f])=>!(isFinite(c)&&isFinite(f)&&f>0))) throw new Error("Every band needs a centre and a positive width.");
+    const M=srfMatrix(wl,bands); B=M.length; y=new Float32Array(P*B); centres=cs;
+    for(let p=0;p<P;p++){const o=p*204; for(let b=0;b<B;b++){let s=0;const r=M[b];for(let c=0;c<204;c++)s+=r[c]*x[o+c];y[p*B+b]=s;}}
+  }
+  if(S.calib){   // per-band gain/offset + sensor noise (svct.GPURenderer.render, radiometric=1)
+    const r=mulberry32(S.seed*9973+leaf.entry.id);
+    const g=Array.from({length:B},()=>0.8+0.45*r()), off=Array.from({length:B},()=>0.02*(2*r()-1)), snr=20+30*r();
+    let ss=0; for(let p=0;p<P;p++)for(let b=0;b<B;b++){const v=y[p*B+b]*g[b]+off[b];y[p*B+b]=v;ss+=v*v;}
+    ss+= (leaf.H*leaf.W-P)*off.reduce((a,o)=>a+o*o,0);              // background pixels hold the offset
+    const rms=Math.sqrt(ss/(leaf.H*leaf.W*B)), sd=rms/Math.pow(10,snr/20);
+    for(let i=0;i<y.length;i++) y[i]+=gauss(r)*sd;
+    S.calibInfo={gain:g,offset:off,snr};
+  } else S.calibInfo=null;
+  return {B,y,centres};
+}
+
+// model input (1,204,H,W): back to 204 bands, clamp, normalise, mask
+function modelInput(leaf, sim, key){
+  const wl=S.meta.wavelengths, mm=S.meta.models[key], H=leaf.H, Wd=leaf.W, HW=H*Wd;
+  const out=new Float32Array(204*HW); const mean=mm.spectral_mean, std=mm.spectral_std;
+  const identity = sim.B===204 && currentBands()===null;
+  const Wm = identity?null:backToFull(wl, sim.centres);
+  for(let p=0;p<leaf.P;p++){
+    const pix=leaf.idx[p], yo=p*sim.B;
+    for(let c=0;c<204;c++){
+      let v;
+      if(identity) v=sim.y[yo+c];
+      else{const row=Wm[c]; v=0; for(let b=0;b<sim.B;b++) if(row[b]) v+=row[b]*sim.y[yo+b];}
+      v=Math.max(v,1e-6);
+      out[c*HW+pix]=(v-mean[c])/std[c];
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------- drawing
+function leafRGB(leaf, canvas){
+  const wl=S.meta.wavelengths, near=nm=>wl.reduce((bi,l,i)=>Math.abs(l-nm)<Math.abs(wl[bi]-nm)?i:bi,0);
+  const ch=[near(640),near(550),near(460)];
+  const vals=[]; for(let p=0;p<leaf.P;p++) for(const c of ch) vals.push(leaf.x[p*204+c]);
+  const s=[...vals].sort((a,b)=>a-b); const lo=s[Math.floor(s.length*0.01)], hi=s[Math.floor(s.length*0.995)];
+  drawComposite(canvas, leaf, p=>ch.map(c=>leaf.x[p*204+c]), lo, hi);
+}
+function boxIndex(leaf,p){const b=leaf.box, i=leaf.idx[p]; return (((i/leaf.W)|0)-b.r0)*b.w + (i%leaf.W - b.c0);}
+function drawComposite(canvas, leaf, getRGB, lo, hi, bg=255){
+  const b=leaf.box; canvas.width=b.w; canvas.height=b.h; const ctx=canvas.getContext("2d"); const im=ctx.createImageData(b.w,b.h);
+  for(let i=0;i<b.w*b.h;i++){im.data[i*4]=bg;im.data[i*4+1]=bg;im.data[i*4+2]=bg;im.data[i*4+3]=255;}
+  for(let p=0;p<leaf.P;p++){const v=getRGB(p), o=boxIndex(leaf,p)*4; for(let k=0;k<3;k++) im.data[o+k]=Math.max(0,Math.min(255,Math.round(255*Math.pow(Math.max(0,(v[k]-lo)/(hi-lo||1)),0.8))));}
+  ctx.putImageData(im,0,0);
+}
+function drawView(leaf, sim){
+  const c=$("view"), cs=sim.centres, B=sim.B;
+  const pick=nm=>cs.reduce((bi,l,i)=>Math.abs(l-nm)<Math.abs(cs[bi]-nm)?i:bi,0);
+  let ch, cap;
+  if(B>=3){ const vis=cs.map((v,i)=>[v,i]).filter(([v])=>v<700);
+    if(vis.length>=3){ch=[pick(640),pick(550),pick(460)];cap=`Colour image from the bands nearest 640 / 550 / 460 nm (${ch.map(i=>Math.round(cs[i])).join(" / ")} nm).`;}
+    else{ch=[0,1,2].map(k=>Math.min(k,B-1));cap="False colour from the first three bands.";}
+  } else {ch=[0,0,0];cap="Single-band image.";}
+  const vals=[]; for(let p=0;p<leaf.P;p++) for(const k of ch) vals.push(sim.y[p*B+k]);
+  const s=[...vals].sort((a,b)=>a-b); const lo=s[Math.floor(s.length*0.01)], hi=s[Math.floor(s.length*0.995)];
+  drawComposite(c, leaf, p=>ch.map(k=>sim.y[p*B+k]), lo, hi);
+  $("viewcap").textContent = `${B} band${B>1?"s":""} recorded. ${cap}` + (S.calibInfo?` Calibration error on: SNR ${S.calibInfo.snr.toFixed(0)} dB.`:"");
+  const tiles=$("tiles"); tiles.innerHTML="";
+  if(B>12){ tiles.innerHTML=`<div class="caption">The full camera records 204 narrow bands; tiles are shown for cameras with up to 12 bands.</div>`; return; }
+  for(let b=0;b<B;b++){
+    const fig=document.createElement("figure"), cv=document.createElement("canvas"), cap2=document.createElement("figcaption");
+    const v=[];for(let p=0;p<leaf.P;p++)v.push(sim.y[p*B+b]); const ss=[...v].sort((a,b2)=>a-b2);
+    const lo2=ss[Math.floor(ss.length*0.01)], hi2=ss[Math.floor(ss.length*0.995)];
+    drawComposite(cv, leaf, p=>[v[p],v[p],v[p]], lo2, hi2, 20);
+    const bands=currentBands(); cap2.textContent=`${Math.round(cs[b])} nm · width ${Math.round(bands[b][1])}`;
+    fig.append(cv,cap2); tiles.append(fig);
+  }
+}
+function drawSRF(leaf){
+  const svg=$("srf"), wl=S.meta.wavelengths, W=560,H=190,L=40,R=12,T=12,Bm=30;
+  const xs=v=>L+(v-400)/(1000-400)*(W-L-R), ys=v=>T+(1-v)*(H-T-Bm);
+  let h=`<rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-Bm}" fill="#F7F8FC"/>`;
+  for(let v=400;v<=1000;v+=100){h+=`<line x1="${xs(v)}" x2="${xs(v)}" y1="${T}" y2="${H-Bm}" stroke="#E6E7F0"/><text x="${xs(v)}" y="${H-Bm+16}" font-size="11" text-anchor="middle" fill="#5A5B66">${v}</text>`;}
+  h+=`<text x="${(W+L)/2}" y="${H-2}" font-size="11" text-anchor="middle" fill="#5A5B66">wavelength (nm)</text>`;
+  if(leaf){const mx=Math.max(...leaf.mean)*1.05; const pts=wl.map((l,i)=>`${xs(l).toFixed(1)},${ys(leaf.mean[i]/mx).toFixed(1)}`).join(" ");
+    h+=`<polyline points="${pts}" fill="none" stroke="#9A9BA6" stroke-width="2"/>`;}
+  const bands=currentBands();
+  if(bands){ bands.forEach(([c,f])=>{const s=Math.max(f*FWHM_TO_SIGMA,0.5);const pts=[];for(let v=400;v<=1000;v+=1.5){pts.push(`${xs(v).toFixed(1)},${ys(0.92*Math.exp(-0.5*((v-c)/s)**2)).toFixed(1)}`);}
+      h+=`<polygon points="${xs(400)},${ys(0)} ${pts.join(" ")} ${xs(1000)},${ys(0)}" fill="rgba(46,48,146,0.18)" stroke="#2E3092" stroke-width="1.5"/>`;});
+  } else {for(let i=0;i<204;i+=3)h+=`<line x1="${xs(wl[i])}" x2="${xs(wl[i])}" y1="${ys(0)}" y2="${ys(0.92)}" stroke="#2E3092" stroke-opacity="0.35"/>`;}
+  h+=`<line x1="${L}" x2="${W-R}" y1="${ys(0)}" y2="${ys(0)}" stroke="#A5A7B4"/>`;
+  svg.innerHTML=h;
+}
+
+// ---------------------------------------------------------------- UI
+function renderCamChips(){
+  const box=$("cams"); box.innerHTML="";
+  const keys=[...CAM_ORDER.filter(k=>S.meta.cameras[k]),"hyperspectral_204","custom"];
+  for(const k of keys){
+    const b=document.createElement("button"); b.className="chip"+(S.cam===k?" sel":"");
+    const nb = k==="hyperspectral_204"?204:(k==="custom"?S.custom.length:S.meta.cameras[k].bands.length);
+    b.innerHTML=`${CAM_LABEL[k]||k} <small>${nb}</small>`; b.onclick=()=>{S.cam=k;renderCamChips();refresh();};
+    box.append(b);
+  }
+  $("custom").classList.toggle("on",S.cam==="custom");
+  if(S.cam==="custom") renderBandTable();
+}
+function renderBandTable(){
+  const tb=$("bandtable").querySelector("tbody"); tb.innerHTML="";
+  S.custom.forEach((bd,i)=>{
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td>${i+1}</td><td><input type="number" step="1" min="400" max="1000" value="${bd[0]}"></td><td><input type="number" step="1" min="1" max="300" value="${bd[1]}"></td><td><button class="btn ghost">Remove</button></td>`;
+    const [ci,fi]=tr.querySelectorAll("input");
+    ci.onchange=()=>{S.custom[i][0]=+ci.value;refresh();}; fi.onchange=()=>{S.custom[i][1]=+fi.value;refresh();};
+    tr.querySelector("button").onclick=()=>{if(S.custom.length>1){S.custom.splice(i,1);renderCamChips();refresh();}};
+    tb.append(tr);
+  });
+}
+function clearResults(msg){ $("out").innerHTML=`<div class="empty">${msg||"Run the models to see predictions for this leaf and camera."}</div>`; }
+
+let simCache=null;
+function refresh(){
+  $("camerr").textContent="";
+  const leaf=S.leaves[S.leafId]; drawSRF(leaf||null);
+  if(!leaf){$("run").disabled=true;return;}
+  try{ simCache=simulate(leaf); drawView(leaf,simCache); $("run").disabled=false; }
+  catch(e){ $("camerr").textContent=e.message; simCache=null; $("run").disabled=true; $("tiles").innerHTML=""; }
+  $("redraw").disabled=!S.calib;
+  clearResults();
+}
+
+async function ensureSessions(){
+  if(S.sessions.svct && S.sessions.base) return;
+  if(!window.ort){ await loadScript(ORT_BASE+"ort.min.js"); }
+  ort.env.wasm.wasmPaths = ORT_BASE;
+  ort.env.wasm.numThreads = (self.crossOriginIsolated && navigator.hardwareConcurrency) ? Math.min(4,navigator.hardwareConcurrency) : 1;
+  for(const key of ["base","svct"]){
+    if(S.sessions[key]) continue;
+    setStatus(`Loading the ${key==="svct"?"SVCT":"204-band"} model (${(S.meta.models[key].bytes/1e6).toFixed(1)} MB)…`);
+    S.sessions[key]=await ort.InferenceSession.create(S.meta.models[key].file,{executionProviders:["wasm"],graphOptimizationLevel:"all"});
+  }
+}
+function setStatus(t,spin=true){$("status").innerHTML=t?(spin?'<span class="spin"></span>':'')+t:"";}
+function softmax(a){const m=Math.max(...a);const e=a.map(v=>Math.exp(v-m));const s=e.reduce((p,q)=>p+q,0);return e.map(v=>v/s);}
+
+async function runModels(){
+  const leaf=S.leaves[S.leafId]; if(!leaf||!simCache) return;
+  $("run").disabled=true;
+  try{
+    await ensureSessions();
+    const res={};
+    for(const key of ["base","svct"]){
+      setStatus(`Running the ${key==="svct"?"SVCT":"204-band"} model…`);
+      await new Promise(r=>setTimeout(r,20));
+      const inp=modelInput(leaf,simCache,key);
+      const t0=performance.now();
+      const o=await S.sessions[key].run({cube:new ort.Tensor("float32",inp,[1,204,leaf.H,leaf.W])});
+      const ms=performance.now()-t0;
+      const logits=Array.from(o.logits.data), reg=Array.from(o.reg.data);
+      res[key]={probs:softmax(logits), reg:reg.map((v,j)=>v*S.meta.target_std[j]+S.meta.target_mean[j]), ms};
+    }
+    S.last=res; window.__anycam_last=res;
+    showResults(leaf,res); setStatus("",false);
+  }catch(e){ setStatus(""); $("out").innerHTML=`<div class="err">${e.message||e}</div>`; console.error(e);}
+  $("run").disabled=false;
+}
+
+function fmtTrait(t,v){ if(t==="GrainWeight") return Math.round(v).toLocaleString(); if(t==="Gsw") return v.toFixed(3); return v.toFixed(2); }
+function showResults(leaf,res){
+  const m=S.meta, truth=leaf.entry.cultivar, ti=m.cultivars.indexOf(truth);
+  const card=(key,title,sub)=>{
+    const r=res[key], top=r.probs.indexOf(Math.max(...r.probs)), ok=top===ti;
+    const bars=m.cultivars.map((c,i)=>`<div class="bar ${i===top?"top":""} ${i===ti?"truth":""}"><span class="lab">${c}${i===ti?" ✓":""}</span><div class="track"><div class="fill" style="width:${(100*r.probs[i]).toFixed(1)}%"></div></div><span class="v">${(100*r.probs[i]).toFixed(0)}%</span></div>`).join("");
+    const rows=TRAIT_ORDER.map(t=>{const j=m.targets.indexOf(t);return `<tr><td>${TRAIT_LABEL[t]}</td><td>${fmtTrait(t,r.reg[j])}</td><td>${fmtTrait(t,leaf.entry.targets[t])}</td></tr>`;}).join("");
+    let measured="";
+    const ev=m.models[key].official_test_eval||{}; const ck=S.cam==="hyperspectral_204"?"hyperspectral_204":S.cam;
+    if(ev[ck]&&!S.calib) measured=`<div class="measured">On all ${m.n_test_leaves.toLocaleString()} official test leaves with this camera: cultivar accuracy <b>${ev[ck].cultivar_acc.toFixed(3)}</b>, fertilizer R² <b>${ev[ck].Fertilizer_R2.toFixed(2)}</b>.</div>`;
+    return `<div class="res ${key}"><h3>${title}</h3><div class="sub">${sub} · ${r.ms<1000?Math.round(r.ms)+" ms":(r.ms/1000).toFixed(1)+" s"}</div>
+      <div class="verdict">${m.cultivars[top]} <span class="pill ${ok?"ok":"no"}">${ok?"correct":"wrong"}</span></div>${bars}
+      <table class="traits"><thead><tr><th>Trait</th><th>Predicted</th><th>Measured</th></tr></thead><tbody>${rows}</tbody></table>${measured}</div>`;
+  };
+  $("out").innerHTML=`<div class="results">${card("base","204-band model","trained on the full camera only")}${card("svct","SVCT model","trained on random virtual cameras")}</div>
+    <div class="caption" style="margin-top:8px">True cultivar: <b>${truth}</b>. Trait values are in the dataset's units; fertilizer level is 0, 0.5 or 1.</div>`;
+}
+
+// ---------------------------------------------------------------- start
+async function init(){
+  S.meta=await (await fetch("meta.json")).json();
+  const box=$("leaves"); box.innerHTML="";
+  const entries=S.meta.leaves;
+  const loaded=await Promise.all(entries.map(loadLeaf));
+  loaded.forEach(l=>{S.leaves[l.entry.id]=l;
+    const b=document.createElement("button"); b.className="leaf"; b.dataset.id=l.entry.id;
+    const cv=document.createElement("canvas"); leafRGB(l,cv);
+    const mt=document.createElement("div"); mt.className="meta"; mt.innerHTML=`<b>${l.entry.cultivar}</b><span>leaf ${l.entry.id}</span>`;
+    b.append(cv,mt); b.onclick=()=>{S.leafId=l.entry.id;document.querySelectorAll(".leaf").forEach(e=>e.classList.toggle("sel",+e.dataset.id===S.leafId));refresh();};
+    box.append(b);
+  });
+  S.leafId=loaded[0].entry.id; box.firstChild.classList.add("sel");
+  renderCamChips(); refresh();
+  $("run").onclick=runModels;
+  $("calib").onchange=e=>{S.calib=e.target.checked;refresh();};
+  $("redraw").onclick=()=>{S.seed++;refresh();};
+  $("addband").onclick=()=>{const last=S.custom[S.custom.length-1]||[700,40];S.custom.push([Math.min(980,last[0]+60),last[1]]);renderCamChips();refresh();};
+  $("randcam").onclick=()=>{const r=mulberry32(Date.now()%1e9);const k=3+Math.floor(r()*6);const cs=new Set();while(cs.size<k)cs.add(Math.round(430+r()*520));
+    S.custom=[...cs].sort((a,b)=>a-b).map(c=>[c,Math.round(15+r()*70)]);renderCamChips();refresh();};
+  window.__anycam={S,simulate,modelInput,ensureSessions,currentBands,runModels};
+}
+init().catch(e=>{$("leaves").innerHTML=`<div class="err">Could not load the demo data: ${e.message}</div>`;console.error(e);});
+</script>
+</body>
+</html>
