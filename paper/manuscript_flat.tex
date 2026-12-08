@@ -431,26 +431,27 @@ interpolation, selected at epochs 21 and 100+.}
 
 \subsection{One SVCT model on seven unseen cameras}
 \label{sec:main}
-Table~\ref{tab:cv} and Fig.~\ref{fig:percamera} show the five-fold results. Applied to the unseen cameras, the 204-band
-model reaches 0.383 cultivar accuracy (0.253 for the phone, close to the 0.25 expected from uniform guessing among four
-cultivars) and negative $R^2$ for fertilizer, grain weight and $\Phi_{PSII}$. One SVCT model reaches 0.72 cultivar
-accuracy and a fertilizer $R^2$ of 0.53--0.55. SVCT is better in every fold on every trait (Table~\ref{tab:stats}). The
-gains for cultivar ($+0.34$, $d_z=3.2$--3.6) and fertilizer ($+0.55$ to $+0.57$, $d_z=2.4$--3.4) are significant after
+The five-fold results are displayed in Table~\ref{tab:cv} and Fig.~\ref{fig:percamera}. When applied to the unseen cameras,
+the 204-band model has a cultivar accuracy of 0.383, and on the phone it reaches only 0.253, close to the 0.25 expected
+from uniform guessing among four cultivars. Its $R^2$ values for fertilizer, grain weight and $\Phi_{PSII}$ are negative,
+meaning its predictions are worse than simply predicting the mean. The single SVCT model reaches 0.72 cultivar accuracy
+and a fertilizer $R^2$ of 0.53--0.55. SVCT performs better in every fold for every trait (Table~\ref{tab:stats}). The
+gains for cultivar ($+0.34$, $d_z=3.2$--3.6) and fertilizer ($+0.55$ to $+0.57$, $d_z=2.4$--3.4) remain significant after
 the cross-validation correction (corrected $p\le0.0084$ and $p\le0.0226$); those for grain weight and $\Phi_{PSII}$ are
 not individually significant over five folds (corrected $p=0.199$--0.217 and 0.051--0.072), and the repeated
-cross-validation below resolves $\Phi_{PSII}$. The phone camera rises from 0.253 to
-0.737, and every camera reaches a positive fertilizer $R^2$ (Table~\ref{tab:cvpc}). The drone cameras benefit most: with
-the stem, DJI P4M and MicaSense reach 0.802 and 0.813 cultivar accuracy, above the models trained on their own simulated
-bands (0.782 and 0.760). On the official split (Table~\ref{tab:official}), where models trained separately for each
-camera reach 0.757 cultivar accuracy and a fertilizer $R^2$ of 0.765, one SVCT model reaches 0.670 and 0.582 (stem) and
-0.732 and 0.468 (interpolation). SVCT thus closes 63--90\% of the cultivar gap and 74--84\% of the fertilizer gap between
-the 204-band model and camera-specific models, and 80--88\% of the gap for grain weight and $\Phi_{PSII}$.
+cross-validation below resolves $\Phi_{PSII}$. The phone camera rises from 0.253 to 0.737, and every camera obtains a
+positive fertilizer $R^2$ (Table~\ref{tab:cvpc}). The drone cameras benefit most: with the stem, DJI P4M and MicaSense
+reach 0.802 and 0.813 cultivar accuracy, higher than the models trained on their own simulated bands (0.782 and 0.760).
+On the official split (Table~\ref{tab:official}), where separate models trained for each camera reach 0.757 cultivar
+accuracy and a fertilizer $R^2$ of 0.765, one SVCT model reaches 0.670 and 0.582 (stem) and 0.732 and 0.468
+(interpolation). SVCT therefore closes 63--90\% of the cultivar gap and 74--84\% of the fertilizer gap between the
+204-band model and the camera-specific models, and 80--88\% of the gap for grain weight and $\Phi_{PSII}$.
 
 \begin{table*}[t]
 \centering\scriptsize
 \setlength{\tabcolsep}{2.5pt}
-\caption{Plot-grouped five-fold cross-validation on HyperLeaf2024: mean $\pm$ s.d.\ over folds of the mean over the seven
-unseen cameras, and on the original camera.}
+\caption{Plot-grouped five-fold cross-validation on HyperLeaf2024, presented as mean $\pm$ s.d.\ over folds of the mean
+over the seven unseen cameras, and on the original camera.}
 \label{tab:cv}
 \resizebox{\linewidth}{!}{\input{tables/tab_cv}}
 \end{table*}
@@ -458,15 +459,15 @@ unseen cameras, and on the original camera.}
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{fig4_cv_per_camera.pdf}
-\caption{Per-camera results, five-fold cross-validation (mean $\pm$ s.d.). Hatched: one model trained per camera
-(official split; needs labelled data from that camera). One SVCT model approaches the camera-specific models across the
+\caption{Per-camera results (mean $\pm$ s.d., five-fold cross-validation). Hatched: one model for each camera (official
+split; needs labelled data from that camera). One SVCT model comes close to the camera-specific models across the
 cameras.}
 \label{fig:percamera}
 \end{figure*}
 
 \begin{table*}[t]
 \centering\scriptsize
-\caption{SVCT vs.\ the 204-band model over five folds (mean over the seven unseen cameras). Corrected = resampled
+\caption{SVCT vs.\ the 204-band model (mean across the seven unseen cameras) over five folds. Corrected = resampled
 $t$-test of \citet{nadeau2003inference}; $d_z$ = mean gain / s.d.\ of the gains.}
 \label{tab:stats}
 \resizebox{\linewidth}{!}{\input{tables/tab_stats}}
@@ -475,8 +476,8 @@ $t$-test of \citet{nadeau2003inference}; $d_z$ = mean gain / s.d.\ of the gains.
 \begin{table*}[t]
 \centering\scriptsize
 \setlength{\tabcolsep}{3pt}
-\caption{Per-camera results, five-fold cross-validation (ideal conditions, mean over folds). Bold: best SVCT variant.
-$^\dagger$One model per camera, official split.}
+\caption{Per-camera results (five-fold cross-validation, ideal conditions, mean over folds). Bold: best SVCT variant.
+$^\dagger$Official split, one model per camera.}
 \label{tab:cvpc}
 \begin{adjustbox}{max width=\linewidth}\input{tables/tab_cv_per_camera}\end{adjustbox}
 \end{table*}
@@ -484,8 +485,8 @@ $^\dagger$One model per camera, official split.}
 \begin{table*}[t]
 \centering\small
 \setlength{\tabcolsep}{3.5pt}
-\caption{Official split: mean over the seven unseen cameras, with the share of the gap to camera-specific models closed
-by SVCT. $^\ast$Trained on the simulated bands of each camera with the same labels.}
+\caption{Official split: mean across the seven unseen cameras, with the share of the gap to the camera-specific models
+closed by SVCT. $^\ast$Trained on the simulated bands of each camera with the same labels.}
 \label{tab:official}
 \resizebox{\linewidth}{!}{\input{tables/tab_main}}
 \end{table*}
